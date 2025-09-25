@@ -102,6 +102,7 @@ class ProfileProvider extends ChangeNotifier {
           deliveryCharge: _rider!.deliveryCharge,
           accountDetails: _rider!.accountDetails,
           wallet: _rider!.wallet,
+          status: _rider!.status
         );
         
         // Save to SharedPreferences

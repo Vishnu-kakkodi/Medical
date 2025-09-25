@@ -15,10 +15,31 @@ class ApiConstant {
   static const String acceptedorderApi = 'api/rider/acceptedorders';
   static const String pickedupordersapi = 'api/rider/pickeduporders';
   static const String ordertodeliverapi = 'api/rider/deliver-order';
+  static const String signupApi = 'api/rider/signup';
+  static const String forgotpasswordApi = 'api/rider/forgot-password';
+  static const String notificationApi = 'api/rider/notifications';
+  static const String documentApi = 'api/rider/driving-license';
+  static const String singlestatusApi =
+      'api/rider/orders/:riderId?status=Pending';
+  static const String chartapi = 'api/rider/earnings-graph';
+  static const String createQuery='api/rider/createQuery';
+
+
+
+  // static String addUserLocation() => '$baseUrl/users/add-location';
+
+
+  static const String updatelocationApi='api/rider/update-location';
 
   static String getDashboardUrl(String riderId) {
     return '$baseUrl$dashboardEndpoint/$riderId';
   }
+
+
+    static String getuserlocation(String riderId) {
+    return '$baseUrl$updatelocationApi/$riderId';
+  }
+
 
   static String getNewOrder(String riderId) {
     return '$baseUrl$neworderapi/$riderId';
@@ -70,5 +91,17 @@ class ApiConstant {
 
   static String updatedeliverorder(String riderId, String orderId) {
     return '$baseUrl$ordertodeliverapi/$riderId/$orderId';
+  }
+
+  static String notification(String riderId) {
+    return '$baseUrl$notificationApi/$riderId';
+  }
+
+  static String documents(String riderId) {
+    return '$baseUrl$documentApi/$riderId';
+  }
+
+  static String getchartapi(String riderId, {String filter = 'thisWeek'}) {
+    return '$baseUrl$chartapi/$riderId?filter=$filter';
   }
 }

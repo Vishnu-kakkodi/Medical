@@ -464,13 +464,23 @@ class NewOrderResponse {
 
   NewOrderResponse({required this.newOrders});
 
+  // factory NewOrderResponse.fromJson(Map<String, dynamic> json) {
+  //   return NewOrderResponse(
+  //     newOrders: (json['newOrders'] as List)
+  //         .map((order) => NewOrderItem.fromJson(order))
+  //         .toList(),
+  //   );
+  // }
+
+
   factory NewOrderResponse.fromJson(Map<String, dynamic> json) {
-    return NewOrderResponse(
-      newOrders: (json['newOrders'] as List)
-          .map((order) => NewOrderItem.fromJson(order))
-          .toList(),
-    );
-  }
+  return NewOrderResponse(
+    newOrders: (json['newOrders'] as List<dynamic>? ?? [])
+        .map((order) => NewOrderItem.fromJson(order))
+        .toList(),
+  );
+}
+
 
   Map<String, dynamic> toJson() {
     return {

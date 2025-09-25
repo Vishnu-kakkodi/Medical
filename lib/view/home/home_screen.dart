@@ -1,1462 +1,15 @@
-// // // ignore_for_file: deprecated_member_use
-
-// // import 'package:flutter/material.dart';
-// // import 'package:medical_delivery_app/widget/home_chart_widget.dart';
-// // import 'package:medical_delivery_app/widget/order_modal.dart';
-
-// // class HomeScreen extends StatelessWidget {
-// //   const HomeScreen({super.key});
-
-// //   @override
-// //   Widget build(BuildContext context) {
-// //     return Scaffold(
-// //       backgroundColor: Colors.grey[50],
-// //       appBar: AppBar(
-// //         backgroundColor: Colors.white,
-// //         elevation: 0,
-// //         leading: Container(
-// //           margin: const EdgeInsets.all(8),
-// //           decoration: const BoxDecoration(
-// //             color: Colors.orange,
-// //             shape: BoxShape.circle,
-// //           ),
-// //           child: const Center(
-// //             child: Image(image: AssetImage('assets/homeprofile.png')),
-// //           ),
-// //         ),
-// //         title: const Column(
-// //           crossAxisAlignment: CrossAxisAlignment.start,
-// //           children: [
-// //             Text(
-// //               'Hello',
-// //               style: TextStyle(
-// //                 color: Colors.grey,
-// //                 fontSize: 14,
-// //                 fontWeight: FontWeight.normal,
-// //               ),
-// //             ),
-// //             Text(
-// //               'Manoj Kumar',
-// //               style: TextStyle(
-// //                 color: Colors.black,
-// //                 fontSize: 16,
-// //                 fontWeight: FontWeight.w600,
-// //               ),
-// //             ),
-// //           ],
-// //         ),
-// //         actions: [
-// //           Container(
-// //             margin: const EdgeInsets.only(right: 16),
-// //             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-// //             decoration: BoxDecoration(
-// //               border: Border.all(
-// //                 color: Colors.grey
-// //               ),
-// //               color: const Color.fromARGB(255, 179, 178, 178),
-// //               borderRadius: BorderRadius.circular(20),
-// //             ),
-// //             child: const Row(
-// //               mainAxisSize: MainAxisSize.min,
-// //               children: [
-// //                 Icon(Icons.circle, color: Colors.white, size: 28),
-// //                 SizedBox(width: 4),
-// //                 Text(
-// //                   'Offline',
-// //                   style: TextStyle(
-// //                     color: Colors.white,
-// //                     fontSize: 13,
-// //                     fontWeight: FontWeight.bold,
-// //                   ),
-// //                 ),
-// //               ],
-// //             ),
-// //           ),
-// //           Stack(
-// //             children: [
-// //               Container(
-// //                 width: 40,
-// //                 height: 40,
-// //                 decoration: BoxDecoration(
-// //                   borderRadius: BorderRadius.circular(11),
-// //                   border: Border.all(
-// //                     color: const Color.fromARGB(255, 194, 193, 193),
-// //                   ),
-// //                 ),
-// //                 child: const Icon(
-// //                   Icons.notifications_outlined,
-// //                   color: Colors.black,
-// //                 ),
-// //               ),
-// //               Positioned(
-// //                 right: 10,
-// //                 top: 10,
-// //                 child: Container(
-// //                   width: 8,
-// //                   height: 8,
-// //                   decoration: const BoxDecoration(
-// //                     color: Colors.red,
-// //                     shape: BoxShape.circle,
-// //                   ),
-// //                 ),
-// //               ),
-// //             ],
-// //           ),
-
-// //           const SizedBox(width: 16),
-// //         ],
-// //       ),
-// //       body: Padding(
-// //         padding: const EdgeInsets.all(16),
-// //         child: Column(
-// //           children: [
-// //             // Order Statistics Grid
-// //             Row(
-// //               children: [
-// //                 Expanded(
-// //                   child: Container(
-// //                     padding: const EdgeInsets.all(16),
-// //                     decoration: BoxDecoration(
-// //                       color: Colors.white,
-// //                       border: Border.all(),
-// //                       borderRadius: BorderRadius.circular(12),
-// //                       boxShadow: [
-// //                         BoxShadow(
-// //                           color: Colors.grey.withOpacity(0.1),
-// //                           spreadRadius: 1,
-// //                           blurRadius: 3,
-// //                           offset: const Offset(0, 1),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                     child: Column(
-// //                       children: const [
-// //                         Text(
-// //                           'Today Orders',
-// //                           style: TextStyle(
-// //                             color: Colors.black,
-// //                             fontSize: 15,
-// //                             fontWeight: FontWeight.bold,
-// //                           ),
-// //                         ),
-// //                         SizedBox(height: 8),
-// //                         Text(
-// //                           '15',
-// //                           style: TextStyle(
-// //                             color: Colors.black,
-// //                             fontSize: 24,
-// //                             fontWeight: FontWeight.bold,
-// //                           ),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                   ),
-// //                 ),
-// //                 const SizedBox(width: 12),
-// //                 Expanded(
-// //                   child: Container(
-// //                     padding: const EdgeInsets.all(16),
-// //                     decoration: BoxDecoration(
-// //                       color: Colors.orange[50],
-// //                       border: Border.all(),
-
-// //                       borderRadius: BorderRadius.circular(12),
-// //                       boxShadow: [
-// //                         BoxShadow(
-// //                           color: Colors.grey.withOpacity(0.1),
-// //                           spreadRadius: 1,
-// //                           blurRadius: 3,
-// //                           offset: const Offset(0, 1),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                     child: Column(
-// //                       children: const [
-// //                         Text(
-// //                           'Pending',
-// //                           style: TextStyle(
-// //                             color: Colors.black,
-// //                             fontSize: 15,
-// //                             fontWeight: FontWeight.bold,
-// //                           ),
-// //                         ),
-// //                         SizedBox(height: 8),
-// //                         Text(
-// //                           '15',
-// //                           style: TextStyle(
-// //                             color: Colors.orange,
-// //                             fontSize: 24,
-// //                             fontWeight: FontWeight.bold,
-// //                           ),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                   ),
-// //                 ),
-// //               ],
-// //             ),
-// //             const SizedBox(height: 12),
-// //             Row(
-// //               children: [
-// //                 Expanded(
-// //                   child: Container(
-// //                     padding: const EdgeInsets.all(16),
-// //                     decoration: BoxDecoration(
-// //                       color: Colors.red[50],
-// //                       border: Border.all(),
-
-// //                       borderRadius: BorderRadius.circular(12),
-// //                       boxShadow: [
-// //                         BoxShadow(
-// //                           color: Colors.grey.withOpacity(0.1),
-// //                           spreadRadius: 1,
-// //                           blurRadius: 3,
-// //                           offset: const Offset(0, 1),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                     child: Column(
-// //                       children: const [
-// //                         Text(
-// //                           'Cancelled',
-// //                           style: TextStyle(
-// //                             color: Colors.black,
-// //                             fontSize: 15,
-// //                             fontWeight: FontWeight.bold,
-// //                           ),
-// //                         ),
-// //                         SizedBox(height: 8),
-// //                         Text(
-// //                           '15',
-// //                           style: TextStyle(
-// //                             color: Colors.red,
-// //                             fontSize: 24,
-// //                             fontWeight: FontWeight.bold,
-// //                           ),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                   ),
-// //                 ),
-// //                 const SizedBox(width: 12),
-// //                 Expanded(
-// //                   child: Container(
-// //                     padding: const EdgeInsets.all(16),
-// //                     decoration: BoxDecoration(
-// //                       color: Colors.green[50],
-// //                       border: Border.all(),
-
-// //                       borderRadius: BorderRadius.circular(12),
-// //                       boxShadow: [
-// //                         BoxShadow(
-// //                           color: Colors.grey.withOpacity(0.1),
-// //                           spreadRadius: 1,
-// //                           blurRadius: 3,
-// //                           offset: const Offset(0, 1),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                     child: Column(
-// //                       children: const [
-// //                         Text(
-// //                           'Completed',
-// //                           style: TextStyle(
-// //                             color: Colors.black,
-// //                             fontSize: 15,
-// //                             fontWeight: FontWeight.bold,
-// //                           ),
-// //                         ),
-// //                         SizedBox(height: 8),
-// //                         Text(
-// //                           '15',
-// //                           style: TextStyle(
-// //                             color: Colors.green,
-// //                             fontSize: 24,
-// //                             fontWeight: FontWeight.bold,
-// //                           ),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                   ),
-// //                 ),
-// //               ],
-// //             ),
-// //             const SizedBox(height: 20),
-// //             Container(
-// //               width: double.infinity,
-// //               padding: const EdgeInsets.all(16),
-// //               decoration: BoxDecoration(
-// //                 border: Border.all(),
-// //                 color: const Color(0xFFF6FAFD),
-// //                 borderRadius: BorderRadius.circular(12),
-// //                 boxShadow: [
-// //                   BoxShadow(
-// //                     color: Colors.grey.withOpacity(0.1),
-// //                     spreadRadius: 1,
-// //                     blurRadius: 3,
-// //                     offset: const Offset(0, 1),
-// //                   ),
-// //                 ],
-// //               ),
-// //               child: Row(
-// //                 children: [
-// //                   Expanded(
-// //                     child: Column(
-// //                       crossAxisAlignment: CrossAxisAlignment.start,
-// //                       children: const [
-// //                         Text(
-// //                           'Update Order Details!',
-// //                           style: TextStyle(
-// //                             color: Colors.black,
-// //                             fontSize: 16,
-// //                             fontWeight: FontWeight.w700,
-// //                           ),
-// //                         ),
-// //                         SizedBox(height: 4),
-// //                         Text(
-// //                           'Manoj Kumar',
-// //                           style: TextStyle(
-// //                             color: Colors.black,
-// //                             fontSize: 14,
-// //                             fontWeight: FontWeight.w500,
-// //                           ),
-// //                         ),
-// //                         SizedBox(height: 2),
-// //                         Text(
-// //                           'Order: 123456789',
-// //                           style: TextStyle(color: Colors.grey, fontSize: 13),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                   ),
-// //                   GestureDetector(
-// //                     onTap: () {
-// //                       showModalBottomSheet(
-// //                         context: context,
-// //                         isScrollControlled: true,
-// //                         backgroundColor: Colors.transparent,
-// //                         builder: (context) => const OrderModal(),
-// //                       );
-// //                     },
-// //                     child: Container(
-// //                       padding: const EdgeInsets.all(16),
-// //                       decoration: const BoxDecoration(
-// //                         color: Color(0xFF5A35EB),
-// //                         shape: BoxShape.circle,
-// //                       ),
-// //                       child: const Icon(
-// //                         Icons.double_arrow_rounded,
-// //                         color: Colors.white,
-// //                         size: 22,
-// //                       ),
-// //                     ),
-// //                   ),
-// //                 ],
-// //               ),
-// //             ),
-
-// //             const SizedBox(height: 20),
-
-// //             // Earnings Chart
-// //             Expanded(
-// //               child: Container(
-// //                 width: double.infinity,
-// //                 padding: const EdgeInsets.all(16),
-// //                 decoration: BoxDecoration(
-// //                   color: Colors.white,
-// //                   borderRadius: BorderRadius.circular(12),
-// //                   boxShadow: [
-// //                     BoxShadow(
-// //                       color: Colors.grey.withOpacity(0.1),
-// //                       spreadRadius: 1,
-// //                       blurRadius: 3,
-// //                       offset: const Offset(0, 1),
-// //                     ),
-// //                   ],
-// //                 ),
-// //                 child: Column(
-// //                   crossAxisAlignment: CrossAxisAlignment.start,
-// //                   children: [
-// //                     Row(
-// //                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-// //                       children:  [
-// //                         Text(
-// //                           'Your Earnings',
-// //                           style: TextStyle(
-// //                             color: Colors.black,
-// //                             fontSize: 17,
-// //                             fontWeight: FontWeight.bold,
-// //                           ),
-// //                         ),
-// //                         Container(
-// //                           width: 94,
-// //                           height: 30,
-// //                           decoration: BoxDecoration(
-// //                             border: Border.all(),
-// //                             borderRadius: BorderRadius.circular(16)
-// //                           ),
-// //                           child: Row(
-// //                             children: [
-// //                               Padding(
-// //                                 padding: const EdgeInsets.all(5.0),
-// //                                 child: Text(
-// //                                   'This Week',
-// //                                   style: TextStyle(
-// //                                     color: Colors.black,
-// //                                     fontSize: 12,
-// //                                   ),
-// //                                 ),
-// //                               ),
-// //                               Icon(
-// //                                 Icons.keyboard_arrow_down,
-// //                                 color: Colors.black,
-// //                                 size: 16,
-// //                               ),
-// //                             ],
-// //                           ),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                     const SizedBox(height: 20),
-// //                     const Expanded(child: CustomLineChart()),
-// //                   ],
-// //                 ),
-// //               ),
-// //             ),
-// //           ],
-// //         ),
-// //       ),
-// //     );
-// //   }
-// // }
-
-// // // ignore_for_file: deprecated_member_use
-
-// // import 'package:flutter/material.dart';
-// // import 'package:medical_delivery_app/utils/helper_function.dart';
-// // import 'package:provider/provider.dart';
-// // import 'package:medical_delivery_app/providers/dashboard_provider.dart';
-// // import 'package:medical_delivery_app/widget/home_chart_widget.dart';
-// // import 'package:medical_delivery_app/widget/order_modal.dart';
-
-// // class HomeScreen extends StatefulWidget {
-// //   const HomeScreen({super.key});
-
-// //   @override
-// //   State<HomeScreen> createState() => _HomeScreenState();
-// // }
-
-// // class _HomeScreenState extends State<HomeScreen> {
-// //   String riderName = 'Rider';
-
-// //   @override
-// //   void initState() {
-// //     super.initState();
-// //     _loadRiderData();
-// //     _fetchDashboardData();
-// //   }
-
-// //   Future<void> _loadRiderData() async {
-// //     final rider = await SharedPreferenceService.getRiderData();
-// //     if (rider != null) {
-// //       setState(() {
-// //         riderName = rider.name;
-// //       });
-// //     }
-// //   }
-
-// //   Future<void> _fetchDashboardData() async {
-// //     final dashboardProvider = Provider.of<DashboardProvider>(context, listen: false);
-// //     await dashboardProvider.fetchDashboardData();
-// //   }
-
-// //   @override
-// //   Widget build(BuildContext context) {
-// //     return Scaffold(
-// //       backgroundColor: Colors.grey[50],
-// //       appBar: AppBar(
-// //         backgroundColor: Colors.white,
-// //         elevation: 0,
-// //         leading: Container(
-// //           margin: const EdgeInsets.all(8),
-// //           decoration: const BoxDecoration(
-// //             color: Colors.orange,
-// //             shape: BoxShape.circle,
-// //           ),
-// //           child: const Center(
-// //             child: Image(image: AssetImage('assets/homeprofile.png')),
-// //           ),
-// //         ),
-// //         title: Column(
-// //           crossAxisAlignment: CrossAxisAlignment.start,
-// //           children: [
-// //             const Text(
-// //               'Hello',
-// //               style: TextStyle(
-// //                 color: Colors.grey,
-// //                 fontSize: 14,
-// //                 fontWeight: FontWeight.normal,
-// //               ),
-// //             ),
-// //             Text(
-// //               riderName,
-// //               style: const TextStyle(
-// //                 color: Colors.black,
-// //                 fontSize: 16,
-// //                 fontWeight: FontWeight.w600,
-// //               ),
-// //             ),
-// //           ],
-// //         ),
-// //         actions: [
-// //           Container(
-// //             margin: const EdgeInsets.only(right: 16),
-// //             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-// //             decoration: BoxDecoration(
-// //               border: Border.all(color: Colors.grey),
-// //               color: const Color.fromARGB(255, 179, 178, 178),
-// //               borderRadius: BorderRadius.circular(20),
-// //             ),
-// //             child: const Row(
-// //               mainAxisSize: MainAxisSize.min,
-// //               children: [
-// //                 Icon(Icons.circle, color: Colors.white, size: 28),
-// //                 SizedBox(width: 4),
-// //                 Text(
-// //                   'Offline',
-// //                   style: TextStyle(
-// //                     color: Colors.white,
-// //                     fontSize: 13,
-// //                     fontWeight: FontWeight.bold,
-// //                   ),
-// //                 ),
-// //               ],
-// //             ),
-// //           ),
-// //           Stack(
-// //             children: [
-// //               Container(
-// //                 width: 40,
-// //                 height: 40,
-// //                 decoration: BoxDecoration(
-// //                   borderRadius: BorderRadius.circular(11),
-// //                   border: Border.all(
-// //                     color: const Color.fromARGB(255, 194, 193, 193),
-// //                   ),
-// //                 ),
-// //                 child: const Icon(
-// //                   Icons.notifications_outlined,
-// //                   color: Colors.black,
-// //                 ),
-// //               ),
-// //               Positioned(
-// //                 right: 10,
-// //                 top: 10,
-// //                 child: Container(
-// //                   width: 8,
-// //                   height: 8,
-// //                   decoration: const BoxDecoration(
-// //                     color: Colors.red,
-// //                     shape: BoxShape.circle,
-// //                   ),
-// //                 ),
-// //               ),
-// //             ],
-// //           ),
-// //           const SizedBox(width: 16),
-// //         ],
-// //       ),
-// //       body: Consumer<DashboardProvider>(
-// //         builder: (context, dashboardProvider, child) {
-// //           if (dashboardProvider.isLoading && !dashboardProvider.hasData) {
-// //             return const Center(
-// //               child: CircularProgressIndicator(),
-// //             );
-// //           }
-
-// //           return RefreshIndicator(
-// //             onRefresh: () async {
-// //               await dashboardProvider.refreshDashboard();
-// //             },
-// //             child: SingleChildScrollView(
-// //               physics: const AlwaysScrollableScrollPhysics(),
-// //               padding: const EdgeInsets.all(16),
-// //               child: Column(
-// //                 children: [
-// //                   // Error message if any
-// //                   if (dashboardProvider.errorMessage != null)
-// //                     Container(
-// //                       width: double.infinity,
-// //                       padding: const EdgeInsets.all(12),
-// //                       margin: const EdgeInsets.only(bottom: 16),
-// //                       decoration: BoxDecoration(
-// //                         color: Colors.red[50],
-// //                         borderRadius: BorderRadius.circular(8),
-// //                         border: Border.all(color: Colors.red[200]!),
-// //                       ),
-// //                       child: Text(
-// //                         dashboardProvider.errorMessage!,
-// //                         style: TextStyle(color: Colors.red[700]),
-// //                       ),
-// //                     ),
-
-// //                   // Order Statistics Grid
-// //                   Row(
-// //                     children: [
-// //                       Expanded(
-// //                         child: _buildStatCard(
-// //                           title: 'Today Orders',
-// //                           value: dashboardProvider.todayOrders.toString(),
-// //                           color: Colors.white,
-// //                           textColor: Colors.black,
-// //                         ),
-// //                       ),
-// //                       const SizedBox(width: 12),
-// //                       Expanded(
-// //                         child: _buildStatCard(
-// //                           title: 'Pending',
-// //                           value: dashboardProvider.pendingOrders.toString(),
-// //                           color: Colors.orange[50]!,
-// //                           textColor: Colors.orange,
-// //                         ),
-// //                       ),
-// //                     ],
-// //                   ),
-// //                   const SizedBox(height: 12),
-// //                   Row(
-// //                     children: [
-// //                       Expanded(
-// //                         child: _buildStatCard(
-// //                           title: 'Cancelled',
-// //                           value: dashboardProvider.cancelledOrders.toString(),
-// //                           color: Colors.red[50]!,
-// //                           textColor: Colors.red,
-// //                         ),
-// //                       ),
-// //                       const SizedBox(width: 12),
-// //                       Expanded(
-// //                         child: _buildStatCard(
-// //                           title: 'Completed',
-// //                           value: dashboardProvider.completedOrders.toString(),
-// //                           color: Colors.green[50]!,
-// //                           textColor: Colors.green,
-// //                         ),
-// //                       ),
-// //                     ],
-// //                   ),
-// //                   const SizedBox(height: 20),
-
-// //                   // Order Update Section
-// //                   Container(
-// //                     width: double.infinity,
-// //                     padding: const EdgeInsets.all(16),
-// //                     decoration: BoxDecoration(
-// //                       border: Border.all(),
-// //                       color: const Color(0xFFF6FAFD),
-// //                       borderRadius: BorderRadius.circular(12),
-// //                       boxShadow: [
-// //                         BoxShadow(
-// //                           color: Colors.grey.withOpacity(0.1),
-// //                           spreadRadius: 1,
-// //                           blurRadius: 3,
-// //                           offset: const Offset(0, 1),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                     child: Row(
-// //                       children: [
-// //                         Expanded(
-// //                           child: Column(
-// //                             crossAxisAlignment: CrossAxisAlignment.start,
-// //                             children: [
-// //                               const Text(
-// //                                 'Update Order Details!',
-// //                                 style: TextStyle(
-// //                                   color: Colors.black,
-// //                                   fontSize: 16,
-// //                                   fontWeight: FontWeight.w700,
-// //                                 ),
-// //                               ),
-// //                               const SizedBox(height: 4),
-// //                               Text(
-// //                                 riderName,
-// //                                 style: const TextStyle(
-// //                                   color: Colors.black,
-// //                                   fontSize: 14,
-// //                                   fontWeight: FontWeight.w500,
-// //                                 ),
-// //                               ),
-// //                               const SizedBox(height: 2),
-// //                               const Text(
-// //                                 'Order: 123456789',
-// //                                 style: TextStyle(color: Colors.grey, fontSize: 13),
-// //                               ),
-// //                             ],
-// //                           ),
-// //                         ),
-// //                         GestureDetector(
-// //                           onTap: () {
-// //                             showModalBottomSheet(
-// //                               context: context,
-// //                               isScrollControlled: true,
-// //                               backgroundColor: Colors.transparent,
-// //                               builder: (context) => const OrderModal(orderId: ,),
-// //                             );
-// //                           },
-// //                           child: Container(
-// //                             padding: const EdgeInsets.all(16),
-// //                             decoration: const BoxDecoration(
-// //                               color: Color(0xFF5A35EB),
-// //                               shape: BoxShape.circle,
-// //                             ),
-// //                             child: const Icon(
-// //                               Icons.double_arrow_rounded,
-// //                               color: Colors.white,
-// //                               size: 22,
-// //                             ),
-// //                           ),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                   ),
-
-// //                   const SizedBox(height: 20),
-
-// //                   // Earnings Chart
-// //                   Container(
-// //                     width: double.infinity,
-// //                     height: 400, // Fixed height for proper scrolling
-// //                     padding: const EdgeInsets.all(16),
-// //                     decoration: BoxDecoration(
-// //                       color: Colors.white,
-// //                       borderRadius: BorderRadius.circular(12),
-// //                       boxShadow: [
-// //                         BoxShadow(
-// //                           color: Colors.grey.withOpacity(0.1),
-// //                           spreadRadius: 1,
-// //                           blurRadius: 3,
-// //                           offset: const Offset(0, 1),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                     child: Column(
-// //                       crossAxisAlignment: CrossAxisAlignment.start,
-// //                       children: [
-// //                         Row(
-// //                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-// //                           children: [
-// //                             Column(
-// //                               crossAxisAlignment: CrossAxisAlignment.start,
-// //                               children: [
-// //                                 const Text(
-// //                                   'Your Earnings',
-// //                                   style: TextStyle(
-// //                                     color: Colors.black,
-// //                                     fontSize: 17,
-// //                                     fontWeight: FontWeight.bold,
-// //                                   ),
-// //                                 ),
-// //                                 // Text(
-// //                                 //   '₹${dashboardProvider.totalEarnings.toStringAsFixed(2)}',
-// //                                 //   style: const TextStyle(
-// //                                 //     color: Colors.green,
-// //                                 //     fontSize: 14,
-// //                                 //     fontWeight: FontWeight.w600,
-// //                                 //   ),
-// //                                 // ),
-// //                               ],
-// //                             ),
-// //                             Container(
-// //                               width: 94,
-// //                               height: 30,
-// //                               decoration: BoxDecoration(
-// //                                 border: Border.all(),
-// //                                 borderRadius: BorderRadius.circular(16),
-// //                               ),
-// //                               child: Row(
-// //                                 children: [
-// //                                   Padding(
-// //                                     padding: const EdgeInsets.all(5.0),
-// //                                     child: Text(
-// //                                       dashboardProvider.filterUsed.isNotEmpty
-// //                                           ? _formatFilterText(dashboardProvider.filterUsed)
-// //                                           : 'This Week',
-// //                                       style: const TextStyle(
-// //                                         color: Colors.black,
-// //                                         fontSize: 12,
-// //                                       ),
-// //                                     ),
-// //                                   ),
-// //                                   const Icon(
-// //                                     Icons.keyboard_arrow_down,
-// //                                     color: Colors.black,
-// //                                     size: 16,
-// //                                   ),
-// //                                 ],
-// //                               ),
-// //                             ),
-// //                           ],
-// //                         ),
-// //                         const SizedBox(height: 20),
-// //                         Expanded(
-// //                           child: CustomLineChart(
-// //                             // earningsData: dashboardProvider.earningsPerDay,
-// //                           ),
-// //                         ),
-// //                       ],
-// //                     ),
-// //                   ),
-// //                   const SizedBox(height: 20), // Extra space for better scrolling
-// //                 ],
-// //               ),
-// //             ),
-// //           );
-// //         },
-// //       ),
-// //     );
-// //   }
-
-// //   Widget _buildStatCard({
-// //     required String title,
-// //     required String value,
-// //     required Color color,
-// //     required Color textColor,
-// //   }) {
-// //     return Container(
-// //       padding: const EdgeInsets.all(16),
-// //       decoration: BoxDecoration(
-// //         color: color,
-// //         border: Border.all(),
-// //         borderRadius: BorderRadius.circular(12),
-// //         boxShadow: [
-// //           BoxShadow(
-// //             color: Colors.grey.withOpacity(0.1),
-// //             spreadRadius: 1,
-// //             blurRadius: 3,
-// //             offset: const Offset(0, 1),
-// //           ),
-// //         ],
-// //       ),
-// //       child: Column(
-// //         children: [
-// //           Text(
-// //             title,
-// //             style: const TextStyle(
-// //               color: Colors.black,
-// //               fontSize: 15,
-// //               fontWeight: FontWeight.bold,
-// //             ),
-// //           ),
-// //           const SizedBox(height: 8),
-// //           Text(
-// //             value,
-// //             style: TextStyle(
-// //               color: textColor,
-// //               fontSize: 24,
-// //               fontWeight: FontWeight.bold,
-// //             ),
-// //           ),
-// //         ],
-// //       ),
-// //     );
-// //   }
-
-// //   String _formatFilterText(String filter) {
-// //     switch (filter.toLowerCase()) {
-// //       case 'thisweek':
-// //         return 'This Week';
-// //       case 'thismonth':
-// //         return 'This Month';
-// //       case 'today':
-// //         return 'Today';
-// //       default:
-// //         return filter;
-// //     }
-// //   }
-// // }
-
-// // ignore_for_file: deprecated_member_use
-
-// import 'package:flutter/material.dart';
-// import 'package:medical_delivery_app/providers/profile_provider.dart';
-// import 'package:medical_delivery_app/utils/helper_function.dart';
-// import 'package:medical_delivery_app/view/notifications/notification_screen.dart';
-// import 'package:provider/provider.dart';
-// import 'package:medical_delivery_app/providers/dashboard_provider.dart';
-// import 'package:medical_delivery_app/providers/new_order_provider.dart';
-// import 'package:medical_delivery_app/widget/home_chart_widget.dart';
-// import 'package:medical_delivery_app/widget/order_modal.dart';
-
-// class HomeScreen extends StatefulWidget {
-//   const HomeScreen({super.key});
-
-//   @override
-//   State<HomeScreen> createState() => _HomeScreenState();
-// }
-
-// class _HomeScreenState extends State<HomeScreen> {
-//   String riderName = 'Rider';
-//   String status='';
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     _loadRiderData();
-//     _fetchDashboardData();
-//     _fetchNewOrders();
-//   }
-
-//   Future<void> _loadRiderData() async {
-//     final rider = await SharedPreferenceService.getRiderData();
-//     if (rider != null) {
-//       setState(() {
-//         riderName = rider.name;
-//       });
-//     }
-//   }
-
-//   Future<void> _fetchDashboardData() async {
-//     final dashboardProvider = Provider.of<DashboardProvider>(
-//       context,
-//       listen: false,
-//     );
-//     await dashboardProvider.fetchDashboardData();
-//   }
-
-//   Future<void> _fetchNewOrders() async {
-//     final newOrderProvider = Provider.of<NewOrderProvider>(
-//       context,
-//       listen: false,
-//     );
-//     await newOrderProvider.fetchNewOrders();
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       backgroundColor: Colors.grey[50],
-//       appBar: AppBar(
-//         backgroundColor: Colors.white,
-//         elevation: 0,
-//         leading: Container(
-//           margin: const EdgeInsets.all(8),
-//           decoration: const BoxDecoration(
-//             color: Colors.orange,
-//             shape: BoxShape.circle,
-//           ),
-//           child: const Center(
-//             child: Image(image: AssetImage('assets/homeprofile.png')),
-//           ),
-//         ),
-//         title: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             const Text(
-//               'Hello',
-//               style: TextStyle(
-//                 color: Colors.grey,
-//                 fontSize: 14,
-//                 fontWeight: FontWeight.normal,
-//               ),
-//             ),
-//             Text(
-//               riderName,
-//               style: const TextStyle(
-//                 color: Colors.black,
-//                 fontSize: 16,
-//                 fontWeight: FontWeight.w600,
-//               ),
-//             ),
-//           ],
-//         ),
-//         actions: [
-//           Container(
-//             margin: const EdgeInsets.only(right: 16),
-//             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-//             decoration: BoxDecoration(
-//               border: Border.all(color: Colors.grey),
-//               color: const Color.fromARGB(255, 179, 178, 178),
-//               borderRadius: BorderRadius.circular(20),
-//             ),
-//             child: const Row(
-//               mainAxisSize: MainAxisSize.min,
-//               children: [
-//                 Icon(Icons.circle, color: Colors.white, size: 28),
-//                 SizedBox(width: 4),
-//                 Text(
-//                   'Offline',
-//                   style: TextStyle(
-//                     color: Colors.white,
-//                     fontSize: 13,
-//                     fontWeight: FontWeight.bold,
-//                   ),
-//                 ),
-//               ],
-//             ),
-//           ),
-//           Stack(
-//             children: [
-//               GestureDetector(
-//                 onTap: () {
-//                   Navigator.push(context, MaterialPageRoute(builder: (context)=>NotificationScreen()));
-//                 },
-//                 child: Container(
-//                   width: 40,
-//                   height: 40,
-//                   decoration: BoxDecoration(
-//                     borderRadius: BorderRadius.circular(11),
-//                     border: Border.all(
-//                       color: const Color.fromARGB(255, 194, 193, 193),
-//                     ),
-//                   ),
-//                   child: const Icon(
-//                     Icons.notifications_outlined,
-//                     color: Colors.black,
-//                   ),
-//                 ),
-//               ),
-//               // Show notification badge if there are pending orders
-//               Consumer<NewOrderProvider>(
-//                 builder: (context, orderProvider, child) {
-//                   if (orderProvider.pendingOrders.isNotEmpty) {
-//                     return Positioned(
-//                       right: 10,
-//                       top: 10,
-//                       child: Container(
-//                         width: 8,
-//                         height: 8,
-//                         decoration: const BoxDecoration(
-//                           color: Colors.red,
-//                           shape: BoxShape.circle,
-//                         ),
-//                       ),
-//                     );
-//                   }
-//                   return const SizedBox.shrink();
-//                 },
-//               ),
-//             ],
-//           ),
-//           const SizedBox(width: 16),
-//         ],
-//       ),
-//       body: Consumer2<DashboardProvider, NewOrderProvider>(
-//         builder: (context, dashboardProvider, orderProvider, child) {
-//           if (dashboardProvider.isLoading && !dashboardProvider.hasData) {
-//             return const Center(child: CircularProgressIndicator());
-//           }
-
-//           return RefreshIndicator(
-//             onRefresh: () async {
-//               await Future.wait([
-//                 dashboardProvider.refreshDashboard(),
-//                 orderProvider.refreshOrders(),
-//               ]);
-//             },
-//             child: SingleChildScrollView(
-//               physics: const AlwaysScrollableScrollPhysics(),
-//               padding: const EdgeInsets.all(16),
-//               child: Column(
-//                 children: [
-//                   // Error message if any
-//                   if (dashboardProvider.errorMessage != null)
-//                     Container(
-//                       width: double.infinity,
-//                       padding: const EdgeInsets.all(12),
-//                       margin: const EdgeInsets.only(bottom: 16),
-//                       decoration: BoxDecoration(
-//                         color: Colors.red[50],
-//                         borderRadius: BorderRadius.circular(8),
-//                         border: Border.all(color: Colors.red[200]!),
-//                       ),
-//                       child: Text(
-//                         dashboardProvider.errorMessage!,
-//                         style: TextStyle(color: Colors.red[700]),
-//                       ),
-//                     ),
-
-//                   // New Orders Alert (if any pending orders)
-//                   // if (orderProvider.pendingOrders.isNotEmpty)
-//                   // Container(
-//                   //   width: double.infinity,
-//                   //   padding: const EdgeInsets.all(12),
-//                   //   margin: const EdgeInsets.only(bottom: 16),
-//                   //   decoration: BoxDecoration(
-//                   //     color: Colors.orange[50],
-//                   //     borderRadius: BorderRadius.circular(8),
-//                   //     border: Border.all(color: Colors.orange[200]!),
-//                   //   ),
-//                   //   child: Row(
-//                   //     children: [
-//                   //       Icon(Icons.new_releases, color: Colors.orange[700]),
-//                   //       const SizedBox(width: 8),
-//                   //       Expanded(
-//                   //         child: Text(
-//                   //           'You have ${orderProvider.pendingOrders.length} new order${orderProvider.pendingOrders.length > 1 ? 's' : ''} waiting!',
-//                   //           style: TextStyle(
-//                   //             color: Colors.orange[700],
-//                   //             fontWeight: FontWeight.w600,
-//                   //           ),
-//                   //         ),
-//                   //       ),
-//                   //       TextButton(
-//                   //         onPressed: () => _showLatestOrder(context, orderProvider),
-//                   //         child: const Text('View'),
-//                   //       ),
-//                   //     ],
-//                   //   ),
-//                   // ),
-
-//                   // Order Statistics Grid
-//                   Row(
-//                     children: [
-//                       Expanded(
-//                         child: _buildStatCard(
-//                           title: 'Today Orders',
-//                           value: dashboardProvider.todayOrders.toString(),
-//                           color: Colors.white,
-//                           textColor: Colors.black,
-//                         ),
-//                       ),
-//                       const SizedBox(width: 12),
-//                       Expanded(
-//                         child: _buildStatCard(
-//                           title: 'Pending',
-//                           value: orderProvider.pendingOrders.length.toString(),
-//                           color: Colors.orange[50]!,
-//                           textColor: Colors.orange,
-//                         ),
-//                       ),
-//                       // Expanded(
-//                       //   child: _buildStatCard(
-//                       //     title: 'Pending',
-//                       //     value: dashboardProvider.pendingOrders
-//                       //         .toString(), // ✅ This uses DashboardProvider
-//                       //     color: Colors.orange[50]!,
-//                       //     textColor: Colors.orange,
-//                       //   ),
-//                       // ),
-//                     ],
-//                   ),
-//                   const SizedBox(height: 12),
-//                   Row(
-//                     children: [
-//                       Expanded(
-//                         child: _buildStatCard(
-//                           title: 'Cancelled',
-//                           value: dashboardProvider.cancelledOrders.toString(),
-//                           color: Colors.red[50]!,
-//                           textColor: Colors.red,
-//                         ),
-//                       ),
-//                       const SizedBox(width: 12),
-//                       Expanded(
-//                         child: _buildStatCard(
-//                           title: 'Completed',
-//                           value: dashboardProvider.completedOrders.toString(),
-//                           color: Colors.green[50]!,
-//                           textColor: Colors.green,
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                   const SizedBox(height: 20),
-
-//                   // Order Update Section
-//                   Container(
-//                     width: double.infinity,
-//                     padding: const EdgeInsets.all(16),
-//                     decoration: BoxDecoration(
-//                       border: Border.all(),
-//                       color: const Color(0xFFF6FAFD),
-//                       borderRadius: BorderRadius.circular(12),
-//                       boxShadow: [
-//                         BoxShadow(
-//                           color: Colors.grey.withOpacity(0.1),
-//                           spreadRadius: 1,
-//                           blurRadius: 3,
-//                           offset: const Offset(0, 1),
-//                         ),
-//                       ],
-//                     ),
-//                     child: Row(
-//                       children: [
-//                         Expanded(
-//                           child: Column(
-//                             crossAxisAlignment: CrossAxisAlignment.start,
-//                             children: [
-//                               Text(
-//                                 orderProvider.pendingOrders.isNotEmpty
-//                                     ? 'New Order Available!'
-//                                     : 'Update Order Details!',
-//                                 style: const TextStyle(
-//                                   color: Colors.black,
-//                                   fontSize: 16,
-//                                   fontWeight: FontWeight.w700,
-//                                 ),
-//                               ),
-//                               const SizedBox(height: 4),
-//                               Text(
-//                                 riderName,
-//                                 style: const TextStyle(
-//                                   color: Colors.black,
-//                                   fontSize: 14,
-//                                   fontWeight: FontWeight.w500,
-//                                 ),
-//                               ),
-//                               const SizedBox(height: 2),
-//                               Text(
-//                                 orderProvider.pendingOrders.isNotEmpty
-//                                     ? 'Order: #${orderProvider.pendingOrders.first.order.id.substring(0, 8)}'
-//                                     : 'No pending orders',
-//                                 style: const TextStyle(
-//                                   color: Colors.grey,
-//                                   fontSize: 13,
-//                                 ),
-//                               ),
-//                             ],
-//                           ),
-//                         ),
-//                         GestureDetector(
-//                           onTap: () =>
-//                               _handleOrderButtonTap(context, orderProvider),
-//                           child: Container(
-//                             padding: const EdgeInsets.all(16),
-//                             decoration: BoxDecoration(
-//                               color: orderProvider.pendingOrders.isNotEmpty
-//                                   ? const Color(0xFF5A35EB)
-//                                   : Colors.grey,
-//                               shape: BoxShape.circle,
-//                             ),
-//                             child: const Icon(
-//                               Icons.double_arrow_rounded,
-//                               color: Colors.white,
-//                               size: 22,
-//                             ),
-//                           ),
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-
-//                   const SizedBox(height: 20),
-
-//                   // Earnings Chart
-//                   Container(
-//                     width: double.infinity,
-//                     height: 400, // Fixed height for proper scrolling
-//                     padding: const EdgeInsets.all(16),
-//                     decoration: BoxDecoration(
-//                       color: Colors.white,
-//                       borderRadius: BorderRadius.circular(12),
-//                       boxShadow: [
-//                         BoxShadow(
-//                           color: Colors.grey.withOpacity(0.1),
-//                           spreadRadius: 1,
-//                           blurRadius: 3,
-//                           offset: const Offset(0, 1),
-//                         ),
-//                       ],
-//                     ),
-//                     child: Column(
-//                       crossAxisAlignment: CrossAxisAlignment.start,
-//                       children: [
-//                         Row(
-//                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                           children: [
-//                             Column(
-//                               crossAxisAlignment: CrossAxisAlignment.start,
-//                               children: [
-//                                 const Text(
-//                                   'Your Earnings',
-//                                   style: TextStyle(
-//                                     color: Colors.black,
-//                                     fontSize: 17,
-//                                     fontWeight: FontWeight.bold,
-//                                   ),
-//                                 ),
-//                                 // Text(
-//                                 //   '₹${dashboardProvider.totalEarnings.toStringAsFixed(2)}',
-//                                 //   style: const TextStyle(
-//                                 //     color: Colors.green,
-//                                 //     fontSize: 14,
-//                                 //     fontWeight: FontWeight.w600,
-//                                 //   ),
-//                                 // ),
-//                               ],
-//                             ),
-//                             GestureDetector(
-//                               onTap: () {
-//                                 _formatFilterText(dashboardProvider.filterUsed);
-//                               },
-//                               child: Container(
-//                                 width: 94,
-//                                 height: 30,
-//                                 decoration: BoxDecoration(
-//                                   border: Border.all(),
-//                                   borderRadius: BorderRadius.circular(16),
-//                                 ),
-//                                 child: Row(
-//                                   children: [
-//                                     Padding(
-//                                       padding: const EdgeInsets.all(5.0),
-//                                       child: Text(
-//                                         dashboardProvider.filterUsed.isNotEmpty
-//                                             ? _formatFilterText(
-//                                                 dashboardProvider.filterUsed,
-//                                               )
-//                                             : 'This Week',
-//                                         style: const TextStyle(
-//                                           color: Colors.black,
-//                                           fontSize: 12,
-//                                         ),
-//                                       ),
-//                                     ),
-//                                     const Icon(
-//                                       Icons.keyboard_arrow_down,
-//                                       color: Colors.black,
-//                                       size: 16,
-//                                     ),
-//                                   ],
-//                                 ),
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                         const SizedBox(height: 20),
-//                         const Expanded(
-//                           child: CustomLineChart(
-//                             // earningsData: dashboardProvider.earningsPerDay,
-//                           ),
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                   const SizedBox(
-//                     height: 20,
-//                   ), // Extra space for better scrolling
-//                 ],
-//               ),
-//             ),
-//           );
-//         },
-//       ),
-//     );
-//   }
-
-//   void _handleOrderButtonTap(
-//     BuildContext context,
-//     NewOrderProvider orderProvider,
-//   ) {
-//     print('Pending orders count: ${orderProvider.pendingOrders.length}');
-//     print('Pending orders: ${orderProvider.pendingOrders}');
-//     if (orderProvider.pendingOrders.isNotEmpty) {
-//       // Show the latest pending order
-//       final latestOrder = orderProvider.pendingOrders.first;
-//       showModalBottomSheet(
-//         context: context,
-//         isScrollControlled: true,
-//         backgroundColor: Colors.transparent,
-//         builder: (context) => OrderModal(orderId: latestOrder.order.id),
-//       );
-//     } else {
-//       // Show a message that no orders are available
-//       ScaffoldMessenger.of(context).showSnackBar(
-//         const SnackBar(
-//           content: Text('No pending orders available'),
-//           backgroundColor: Colors.orange,
-//         ),
-//       );
-//     }
-//   }
-
-
-//   ImageProvider _getProfileImage(ProfileProvider profileProvider) {
-//   if (profileProvider.rider?.profileImage != null &&
-//       profileProvider.rider!.profileImage.isNotEmpty) {
-//     return NetworkImage(profileProvider.rider!.profileImage);
-//   } else {
-//     // Fallback to asset image or default avatar
-//     return const AssetImage('assets/homeprofile.png');
-//   }
-// }
-
-//   Widget _buildStatCard({
-//     required String title,
-//     required String value,
-//     required Color color,
-//     required Color textColor,
-//   }) {
-//     return Container(
-//       padding: const EdgeInsets.all(16),
-//       decoration: BoxDecoration(
-//         color: color,
-//         border: Border.all(),
-//         borderRadius: BorderRadius.circular(12),
-//         boxShadow: [
-//           BoxShadow(
-//             color: Colors.grey.withOpacity(0.1),
-//             spreadRadius: 1,
-//             blurRadius: 3,
-//             offset: const Offset(0, 1),
-//           ),
-//         ],
-//       ),
-//       child: Column(
-//         children: [
-//           Text(
-//             title,
-//             style: const TextStyle(
-//               color: Colors.black,
-//               fontSize: 15,
-//               fontWeight: FontWeight.bold,
-//             ),
-//           ),
-//           const SizedBox(height: 8),
-//           Text(
-//             value,
-//             style: TextStyle(
-//               color: textColor,
-//               fontSize: 24,
-//               fontWeight: FontWeight.bold,
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-
-//   String _formatFilterText(String filter) {
-//     switch (filter.toLowerCase()) {
-//       case 'thisweek':
-//         return 'This Week';
-//       case 'thismonth':
-//         return 'This Month';
-//       case 'today':
-//         return 'Today';
-//       default:
-//         return filter;
-//     }
-//   }
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import 'package:flutter/material.dart';
+import 'package:medical_delivery_app/providers/chart_provider.dart';
 import 'package:medical_delivery_app/providers/profile_provider.dart';
+import 'package:medical_delivery_app/providers/status_provider.dart'; // Add this import
+import 'package:medical_delivery_app/providers/users_location_provider.dart';
 import 'package:medical_delivery_app/utils/helper_function.dart';
+import 'package:medical_delivery_app/view/details/detail_screen.dart';
+import 'package:medical_delivery_app/view/home/toggle_button.dart';
+import 'package:medical_delivery_app/view/locationsearch/location_search_screen.dart';
 import 'package:medical_delivery_app/view/notifications/notification_screen.dart';
+import 'package:medical_delivery_app/widget/confirm_order_modal.dart';
+import 'package:medical_delivery_app/widget/order_delivered_modal.dart';
 import 'package:provider/provider.dart';
 import 'package:medical_delivery_app/providers/dashboard_provider.dart';
 import 'package:medical_delivery_app/providers/new_order_provider.dart';
@@ -1472,7 +25,9 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String riderName = 'Rider';
-  String status = '';
+  String riderid = '';
+  bool _isLoadingCurrentLocation = false;
+    bool _hasShownModal = false;
 
   @override
   void initState() {
@@ -1480,10 +35,85 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadRiderData();
     _fetchDashboardData();
     _fetchNewOrders();
+    _fetchChartData();
     // Initialize profile data
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _handleCurrentLocation();
       context.read<ProfileProvider>().initializeProfile();
+      // context.read<NewOrderProvider>().fetchNewOrders();
+
+      _checkAndShowPendingOrderModal();
     });
+  }
+
+  Future<void> _handleCurrentLocation() async {
+    setState(() {
+      _isLoadingCurrentLocation = true;
+    });
+
+    try {
+      final locationProvider = Provider.of<LocationProvider>(
+        context,
+        listen: false,
+      );
+      await locationProvider.initLocation(riderid.toString());
+
+      if (mounted) {
+        if (locationProvider.hasError) {
+          _showError(locationProvider.errorMessage);
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        _showError("Failed to get current location: ${e.toString()}");
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoadingCurrentLocation = false;
+        });
+      }
+    }
+  }
+
+
+
+
+  void _checkAndShowPendingOrderModal() {
+    final orderProvider = Provider.of<NewOrderProvider>(context, listen: false);
+    
+    // Show modal if there are pending orders and modal hasn't been shown yet
+    if (orderProvider.pendingOrders.isNotEmpty && !_hasShownModal) {
+      _hasShownModal = true;
+      
+      // Show modal after a small delay to ensure UI is ready
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (mounted) {
+          final latestOrder = orderProvider.pendingOrders.first;
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            isDismissible: false, // Prevent dismissing by tapping outside
+            enableDrag: false, // Prevent dismissing by dragging
+            builder: (context) => OrderModal(orderId: latestOrder.order.id),
+          );
+        }
+      });
+    }
+  }
+
+  void _showError(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red.shade600,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        margin: EdgeInsets.all(16),
+      ),
+    );
   }
 
   Future<void> _loadRiderData() async {
@@ -1491,8 +121,15 @@ class _HomeScreenState extends State<HomeScreen> {
     if (rider != null) {
       setState(() {
         riderName = rider.name;
+        riderid = rider.id;
       });
+      print('Loaded rider data: ${rider.name}, Status: ${rider.status}');
     }
+  }
+
+  Future<void> _fetchChartData() async {
+    final chartProvider = Provider.of<ChartProvider>(context, listen: false);
+    await chartProvider.fetchChartData();
   }
 
   Future<void> _fetchDashboardData() async {
@@ -1510,11 +147,13 @@ class _HomeScreenState extends State<HomeScreen> {
     );
     await newOrderProvider.fetchNewOrders();
   }
-
-  void _showFilterDropdown(BuildContext context, DashboardProvider dashboardProvider) {
+  void _showFilterDropdown(
+    BuildContext context,
+    DashboardProvider dashboardProvider,
+  ) {
     final RenderBox renderBox = context.findRenderObject() as RenderBox;
     final Offset offset = renderBox.localToGlobal(Offset.zero);
-    
+
     showMenu<String>(
       context: context,
       position: RelativeRect.fromLTRB(
@@ -1523,35 +162,92 @@ class _HomeScreenState extends State<HomeScreen> {
         offset.dx + renderBox.size.width,
         offset.dy + renderBox.size.height + 200,
       ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       items: [
-        const PopupMenuItem<String>(
-          value: 'today',
-          child: Text('Today'),
-        ),
+        const PopupMenuItem<String>(value: 'today', child: Text('Today')),
         const PopupMenuItem<String>(
           value: 'thisweek',
           child: Text('This Week'),
         ),
         const PopupMenuItem<String>(
-          value: 'thismonth',
-          child: Text('This Month'),
+          value: 'one month',
+          child: Text('One Month'),
+        ),
+        // const PopupMenuItem<String>(value: 'lastweek', child: Text('lastWeek')),
+        const PopupMenuItem<String>(
+          value: '3 Months',
+          child: Text('3 Months'),
         ),
         const PopupMenuItem<String>(
-          value: '6months',
+          value: '6 Months',
           child: Text('6 Months'),
         ),
+        const PopupMenuItem<String>(
+          value: '12 Months',
+          child: Text('12 Months'),
+        ),
+        // const PopupMenuItem<String>(value: '6months', child: Text('6 Months')),
       ],
-    ).then((value) {
+    ).then((value) async {
       if (value != null) {
+        // Update both dashboard filter and chart data
         setState(() {
           dashboardProvider.updateFilter(value);
         });
-        
+
+        // Update chart data based on the selected filter
+        final chartProvider = Provider.of<ChartProvider>(
+          context,
+          listen: false,
+        );
+        await chartProvider.fetchChartData(filter: value);
       }
     });
+  }
+
+  /// Navigate to DetailScreen with specific filter
+  void _navigateToOrders(
+    OrderStatusType filterType, [
+    String? specificOrderId,
+  ]) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            DetailScreen(initialFilter: filterType, orderId: specificOrderId),
+      ),
+    );
+  }
+
+  /// Navigate to specific order by ID
+  void _navigateToSpecificOrder(String orderId) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            DetailScreen(orderId: orderId, initialFilter: OrderStatusType.all),
+      ),
+    );
+  }
+
+  /// Get the appropriate status type based on order status string
+  OrderStatusType _getStatusTypeFromString(String status) {
+    switch (status.toLowerCase()) {
+      case 'pending':
+        return OrderStatusType.pending;
+      case 'accepted':
+      case 'rider assigned':
+        return OrderStatusType.accepted;
+      case 'picked up':
+        return OrderStatusType.pickedUp;
+      case 'delivered':
+      case 'completed':
+        return OrderStatusType.delivered;
+      case 'cancelled':
+        return OrderStatusType.cancelled;
+      default:
+        return OrderStatusType.all;
+    }
   }
 
   @override
@@ -1586,57 +282,138 @@ class _HomeScreenState extends State<HomeScreen> {
             );
           },
         ),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Hello',
-              style: TextStyle(
-                color: Colors.grey,
-                fontSize: 14,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              riderName,
-              style: const TextStyle(
-                color: Colors.black,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          Container(
-            margin: const EdgeInsets.only(right: 16),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey),
-              color: const Color.fromARGB(255, 179, 178, 178),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
+        title: Consumer2<ProfileProvider, LocationProvider>(
+          builder: (context, profileProvider, locationProvider, child) {
+            final displayName = profileProvider.rider?.name ?? riderName;
+            final displayid = profileProvider.rider?.id ?? '';
+
+            final addressParts = (locationProvider?.address ?? '')
+                .split(',')
+                .map((e) => e.trim())
+                .toList();
+            final primaryAddress = addressParts.isNotEmpty
+                ? addressParts[0]
+                : 'Unknown location';
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.circle, color: Colors.white, size: 28),
-                SizedBox(width: 4),
                 Text(
-                  'Offline',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
+                  'Hello $displayName',
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                // Location display
+                GestureDetector(
+                  onTap: () async {
+                    final result = await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            LocationSearchScreen(userId: displayid.toString()),
+                      ),
+                    );
+
+                    if (result == true && mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Row(
+                            children: [
+                              Icon(
+                                Icons.location_on,
+                                color: Colors.white,
+                                size: 20,
+                              ),
+                              SizedBox(width: 8),
+                              Text('Updating cars for new location...'),
+                            ],
+                          ),
+                          backgroundColor: Color(0xFF6366F1),
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          margin: EdgeInsets.all(16),
+                        ),
+                      );
+                      // Add your refresh logic here
+                      // await _handleRefresh();
+                    }
+                  },
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.location_on,
+                        color: Color(0xFF6366F1),
+                        size: 16,
+                      ),
+                      SizedBox(width: 4),
+                      Flexible(
+                        child: locationProvider?.isLoading == true
+                            ? Row(
+                                children: [
+                                  SizedBox(
+                                    width: 12,
+                                    height: 12,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Color(0xFF6366F1),
+                                    ),
+                                  ),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    'Loading...',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.grey[600],
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : locationProvider?.hasError == true
+                            ? Text(
+                                'Tap to set location',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Color(0xFF6366F1),
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              )
+                            : Text(
+                                primaryAddress,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey[600],
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                      ),
+                    ],
                   ),
                 ),
               ],
-            ),
-          ),
+            );
+          },
+        ),
+        actions: [
+          StatusToggleButton(),
           Stack(
             children: [
               GestureDetector(
                 onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => NotificationScreen()));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => NotificationScreen(),
+                    ),
+                  );
                 },
                 child: Container(
                   width: 40,
@@ -1689,6 +466,7 @@ class _HomeScreenState extends State<HomeScreen> {
               await Future.wait([
                 dashboardProvider.refreshDashboard(),
                 orderProvider.refreshOrders(),
+                profileProvider.initializeProfile(),
               ]);
             },
             child: SingleChildScrollView(
@@ -1713,24 +491,30 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
 
-                  // Order Statistics Grid
+                  // Order Statistics Grid - UPDATED
                   Row(
                     children: [
                       Expanded(
-                        child: _buildStatCard(
+                        child: _buildStatCardWithNavigation(
                           title: 'Today Orders',
                           value: dashboardProvider.todayOrders.toString(),
                           color: Colors.white,
                           textColor: Colors.black,
+                          navigationFilter: OrderStatusType.all,
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: _buildStatCard(
+                        child: _buildStatCardWithNavigation(
                           title: 'Pending',
                           value: orderProvider.pendingOrders.length.toString(),
                           color: Colors.orange[50]!,
                           textColor: Colors.orange,
+                          navigationFilter: OrderStatusType.pending,
+                          specificOrderId:
+                              orderProvider.pendingOrders.isNotEmpty
+                              ? orderProvider.pendingOrders.first.order.id
+                              : null,
                         ),
                       ),
                     ],
@@ -1739,27 +523,29 @@ class _HomeScreenState extends State<HomeScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: _buildStatCard(
+                        child: _buildStatCardWithNavigation(
                           title: 'Cancelled',
                           value: dashboardProvider.cancelledOrders.toString(),
                           color: Colors.red[50]!,
                           textColor: Colors.red,
+                          navigationFilter: OrderStatusType.cancelled,
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: _buildStatCard(
+                        child: _buildStatCardWithNavigation(
                           title: 'Completed',
                           value: dashboardProvider.completedOrders.toString(),
                           color: Colors.green[50]!,
                           textColor: Colors.green,
+                          navigationFilter: OrderStatusType.delivered,
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 20),
 
-                  // Order Update Section
+                  // Order Update Section - UPDATED
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(16),
@@ -1794,7 +580,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                riderName,
+                                profileProvider.rider?.name ?? riderName,
                                 style: const TextStyle(
                                   color: Colors.black,
                                   fontSize: 14,
@@ -1841,7 +627,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   // Earnings Chart
                   Container(
                     width: double.infinity,
-                    height: 400, // Fixed height for proper scrolling
+                    height: 400,
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: Colors.white,
@@ -1861,10 +647,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Column(
+                            const Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'Your Earnings',
                                   style: TextStyle(
                                     color: Colors.black,
@@ -1878,7 +664,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               builder: (BuildContext context) {
                                 return GestureDetector(
                                   onTap: () {
-                                    _showFilterDropdown(context, dashboardProvider);
+                                    _showFilterDropdown(
+                                      context,
+                                      dashboardProvider,
+                                    );
                                   },
                                   child: Container(
                                     width: 94,
@@ -1892,9 +681,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                         Padding(
                                           padding: const EdgeInsets.all(5.0),
                                           child: Text(
-                                            dashboardProvider.filterUsed.isNotEmpty
+                                            dashboardProvider
+                                                    .filterUsed
+                                                    .isNotEmpty
                                                 ? _formatFilterText(
-                                                    dashboardProvider.filterUsed,
+                                                    dashboardProvider
+                                                        .filterUsed,
                                                   )
                                                 : 'This Week',
                                             style: const TextStyle(
@@ -1925,14 +717,62 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(
-                    height: 20,
-                  ), // Extra space for better scrolling
+                  const SizedBox(height: 20),
                 ],
               ),
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildStatCardWithNavigation({
+    required String title,
+    required String value,
+    required Color color,
+    required Color textColor,
+    required OrderStatusType navigationFilter,
+    String? specificOrderId,
+  }) {
+    return GestureDetector(
+      onTap: () => _navigateToOrders(navigationFilter, specificOrderId),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: color,
+          border: Border.all(),
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.1),
+              spreadRadius: 1,
+              blurRadius: 3,
+              offset: const Offset(0, 1),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            Text(
+              title,
+              style: const TextStyle(
+                color: Colors.black,
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              value,
+              style: TextStyle(
+                color: textColor,
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1943,9 +783,10 @@ class _HomeScreenState extends State<HomeScreen> {
   ) {
     print('Pending orders count: ${orderProvider.pendingOrders.length}');
     print('Pending orders: ${orderProvider.pendingOrders}');
+
     if (orderProvider.pendingOrders.isNotEmpty) {
-      // Show the latest pending order
       final latestOrder = orderProvider.pendingOrders.first;
+
       showModalBottomSheet(
         context: context,
         isScrollControlled: true,
@@ -1953,23 +794,191 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (context) => OrderModal(orderId: latestOrder.order.id),
       );
     } else {
-      // Show a message that no orders are available
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No pending orders available'),
-          backgroundColor: Colors.orange,
-        ),
-      );
+      
     }
   }
+
+
+
+//   void _handleOrderButtonTap(
+//   BuildContext context,
+//   NewOrderProvider orderProvider,
+// ) {
+//   print('Pending orders count: ${orderProvider.pendingOrders.length}');
+  
+//   if (orderProvider.pendingOrders.isNotEmpty) {
+//     final latestOrder = orderProvider.pendingOrders.first;
+//     final orderStatus = latestOrder.order.status?.toLowerCase() ?? '';
+    
+//     // Debug the actual status value
+//     print('Order statusssssssssssssss: ${latestOrder.order.status}');
+//     print('Lowercase order statusssssssssssssssssssssssssss: $orderStatus');
+//     print('Order iddddddddddddddddddddd: ${latestOrder.order.id}');
+
+//     // Show different modals based on order status
+//     switch (orderStatus) {
+//       case 'Accepted':
+//       // case 'rider assigned':
+//         print('Showing ConfirmOrderModal for status: $orderStatus');
+//         showModalBottomSheet(
+//           context: context,
+//           isScrollControlled: true,
+//           backgroundColor: Colors.transparent,
+//           builder: (context) => OrderModal(orderId: latestOrder.order.id),
+//         );
+//         break;
+
+//       case 'PickedUp':
+//       // case 'pickedup':
+//         print('Showing OrderDeliveredModal for status: $orderStatus');
+//         showModalBottomSheet(
+//           context: context,
+//           isScrollControlled: true,
+//           backgroundColor: Colors.transparent,
+//           builder: (context) => OrderDeliveredModal(orderId: latestOrder.order.id),
+//         );
+//         break;
+
+//       case 'Delivered':
+//       // case 'completed':
+//         print('Showing OrderModal for status: $orderStatus');
+//         showModalBottomSheet(
+//           context: context,
+//           isScrollControlled: true,
+//           backgroundColor: Colors.transparent,
+//           builder: (context) => ConfirmOrderModal(orderId: latestOrder.order.id),
+//         );
+//         break;
+
+//       default:
+//         print('Unknown status: $orderStatus - Showing default modal');
+//         showModalBottomSheet(
+//           context: context,
+//           isScrollControlled: true,
+//           backgroundColor: Colors.transparent,
+//           builder: (context) => OrderModal(orderId: latestOrder.order.id),
+//         );
+//         break;
+//     }
+//   } else {
+//     ScaffoldMessenger.of(context).showSnackBar(
+//       SnackBar(
+//         content: Text('No pending orders available'),
+//         backgroundColor: Colors.grey,
+//       ),
+//     );
+//   }
+// }
+
+
+
+// void _handleOrderButtonTap(
+//   BuildContext context,
+//   NewOrderProvider orderProvider,
+// ) {
+//   print('Pending orders count: ${orderProvider.pendingOrders.length}');
+  
+//   if (orderProvider.pendingOrders.isNotEmpty) {
+//     final latestOrder = orderProvider.pendingOrders.first;
+//     final orderStatus = latestOrder.order.status?.toLowerCase() ?? '';
+    
+//     // Debug the actual status value
+//     print('Order status: ${latestOrder.order.status}');
+//     print('Lowercase order status: $orderStatus');
+//     print('Order id: ${latestOrder.order.id}');
+
+//     // Show different modals based on order status
+//     switch (orderStatus) {
+//       case 'Pending':
+//         print('Showing OrderModal for pending status: $orderStatus');
+//         showModalBottomSheet(
+//           context: context,
+//           isScrollControlled: true,
+//           backgroundColor: Colors.transparent,
+//           isDismissible: false,
+//           enableDrag: false,
+//           builder: (context) => OrderModal(orderId: latestOrder.order.id),
+//         );
+//         break;
+        
+//       case 'Accepted':
+//       // case 'rider assigned':
+//         print('Showing ConfirmOrderModal for status: $orderStatus');
+//         showModalBottomSheet(
+//           context: context,
+//           isScrollControlled: true,
+//           backgroundColor: Colors.transparent,
+//           isDismissible: false,
+//           enableDrag: false,
+//           builder: (context) => ConfirmOrderModal(orderId: latestOrder.order.id),
+//         );
+//         break;
+
+//       case 'PickedUp':
+//       // case 'pickedup':
+//         print('Showing OrderDeliveredModal for status: $orderStatus');
+//         showModalBottomSheet(
+//           context: context,
+//           isScrollControlled: true,
+//           backgroundColor: Colors.transparent,
+//           isDismissible: false,
+//           enableDrag: false,
+//           builder: (context) => OrderDeliveredModal(orderId: latestOrder.order.id),
+//         );
+//         break;
+
+//       case 'Delivered':
+//       // case 'completed':
+//         print('Order is already delivered - no action needed');
+//         ScaffoldMessenger.of(context).showSnackBar(
+//           SnackBar(
+//             content: Text('This order has already been delivered'),
+//             backgroundColor: Colors.green,
+//           ),
+//         );
+//         break;
+
+//       default:
+//         print('Unknown status: $orderStatus - Showing default OrderModal');
+//         showModalBottomSheet(
+//           context: context,
+//           isScrollControlled: true,
+//           backgroundColor: Colors.transparent,
+//           isDismissible: false,
+//           enableDrag: false,
+//           builder: (context) => OrderModal(orderId: latestOrder.order.id),
+//         );
+//         break;
+//     }
+//   } else {
+//     ScaffoldMessenger.of(context).showSnackBar(
+//       SnackBar(
+//         content: Text('No pending orders available'),
+//         backgroundColor: Colors.grey,
+//       ),
+//     );
+//   }
+// }
 
   ImageProvider _getProfileImage(ProfileProvider profileProvider) {
     if (profileProvider.rider?.profileImage != null &&
         profileProvider.rider!.profileImage.isNotEmpty) {
       return NetworkImage(profileProvider.rider!.profileImage);
     } else {
-      // Fallback to asset image or default avatar
       return const AssetImage('assets/profileimage.png');
+    }
+  }
+
+  Color _getStatusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'online':
+        return Colors.green;
+      case 'offline':
+        return Colors.red;
+      case 'busy':
+        return Colors.orange;
+      default:
+        return Colors.grey;
     }
   }
 
@@ -2016,6 +1025,10 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
     );
+  }
+
+  String _formatStatus(String status) {
+    return status[0].toUpperCase() + status.substring(1).toLowerCase();
   }
 
   String _formatFilterText(String filter) {

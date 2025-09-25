@@ -162,18 +162,6 @@
 //   }
 // }
 
-
-
-
-
-
-
-
-
-
-
-
-
 // services/new_order_service.dart
 import 'dart:convert';
 import 'dart:io';
@@ -204,6 +192,9 @@ class NewOrderService {
       final response = await http
           .get(Uri.parse(url), headers: headers)
           .timeout(timeoutDuration);
+
+      print('response statuss codeeeeeeeeeeeeeeeeeeeee ${response.statusCode}');
+      print('response statuss bodyyyyy ${response.body}');
 
       if (response.statusCode == 200) {
         final jsonResponse = json.decode(response.body);
@@ -287,7 +278,10 @@ class NewOrderService {
   }
 
   // Get order by ID from the list of new orders - returns NewOrderItem
-  static Future<NewOrderItem?> getOrderItemById(String riderId, String orderId) async {
+  static Future<NewOrderItem?> getOrderItemById(
+    String riderId,
+    String orderId,
+  ) async {
     try {
       final newOrderResponse = await getNewOrders(riderId);
       if (newOrderResponse != null) {
@@ -338,8 +332,13 @@ class NewOrderService {
   }
 
   // Filter order items by status
-  static List<NewOrderItem> filterOrderItemsByStatus(List<NewOrderItem> orderItems, String status) {
-    return orderItems.where((orderItem) => orderItem.order.status == status).toList();
+  static List<NewOrderItem> filterOrderItemsByStatus(
+    List<NewOrderItem> orderItems,
+    String status,
+  ) {
+    return orderItems
+        .where((orderItem) => orderItem.order.status == status)
+        .toList();
   }
 
   // Filter orders by status (for backward compatibility)
@@ -363,7 +362,10 @@ class NewOrderService {
   static double getTotalEstimatedEarnings(List<NewOrderItem> orderItems) {
     return orderItems.fold(0.0, (total, orderItem) {
       // Extract numeric value from earning string (e.g., "₹50.00" -> 50.0)
-      final earningStr = orderItem.estimatedEarning.replaceAll(RegExp(r'[^\d.]'), '');
+      final earningStr = orderItem.estimatedEarning.replaceAll(
+        RegExp(r'[^\d.]'),
+        '',
+      );
       final earning = double.tryParse(earningStr) ?? 0.0;
       return total + earning;
     });
@@ -371,17 +373,25 @@ class NewOrderService {
 
   // Get orders by multiple statuses
   static List<NewOrderItem> filterOrderItemsByMultipleStatuses(
-    List<NewOrderItem> orderItems, 
-    List<String> statuses
+    List<NewOrderItem> orderItems,
+    List<String> statuses,
   ) {
-    return orderItems.where((orderItem) => 
-      statuses.contains(orderItem.order.status)
-    ).toList();
+    return orderItems
+        .where((orderItem) => statuses.contains(orderItem.order.status))
+        .toList();
   }
 
   // Get pending order items
-  static List<NewOrderItem> getPendingOrderItems(List<NewOrderItem> orderItems) {
-    const pendingStatuses = ['Pending', 'pending', 'PENDING', 'Assigned', 'New'];
+  static List<NewOrderItem> getPendingOrderItems(
+    List<NewOrderItem> orderItems,
+  ) {
+    const pendingStatuses = [
+      'Pending',
+      'pending',
+      'PENDING',
+      'Assigned',
+      'New',
+    ];
     return filterOrderItemsByMultipleStatuses(orderItems, pendingStatuses);
   }
 
@@ -413,9 +423,12 @@ class NewOrderService {
 
     for (final orderItem in orderItems) {
       // Extract numeric value from distance string (e.g., "97.90 km" -> 97.90)
-      final pickupStr = orderItem.pickupDistance.replaceAll(RegExp(r'[^\d.]'), '');
+      final pickupStr = orderItem.pickupDistance.replaceAll(
+        RegExp(r'[^\d.]'),
+        '',
+      );
       final dropStr = orderItem.dropDistance.replaceAll(RegExp(r'[^\d.]'), '');
-      
+
       totalPickupDistance += double.tryParse(pickupStr) ?? 0.0;
       totalDropDistance += double.tryParse(dropStr) ?? 0.0;
     }

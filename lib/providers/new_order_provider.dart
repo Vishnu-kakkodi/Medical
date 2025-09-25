@@ -283,6 +283,7 @@ class NewOrderProvider extends ChangeNotifier {
   List<NewOrderItem> _newOrders = [];
   String _errorMessage = '';
   String _updateMessage = '';
+  
 
   // Getters
   NewOrderState get newOrderState => _newOrderState;

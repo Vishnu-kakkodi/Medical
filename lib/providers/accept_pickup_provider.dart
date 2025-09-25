@@ -70,16 +70,26 @@ class AcceptPickupProvider extends ChangeNotifier {
       if (showLoading) _setLoading(true);
       clearError();
 
+      print('lllllllllllllllllllllllllllllllllllllllllllllllllllllll');
+
+   
       final response = await AcceptPickupOrderService.getAcceptedOrders(_riderId!);
+
+      print('hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh');
       
       if (response != null) {
+        print('mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm');
         _acceptedOrders = response.acceptedOrders;
         _isLoading = false;
         notifyListeners();
       } else {
+                print('kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk');
+
         _setError('Failed to fetch accepted orders');
       }
     } catch (e) {
+              print('jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj');
+
       _setError('Error fetching accepted orders: $e');
     }
   }

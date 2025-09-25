@@ -402,32 +402,20 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/models/accepted_order_model.dart';
 import 'package:medical_delivery_app/providers/new_order_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:medical_delivery_app/widget/order_delivered_modal.dart';
 import 'package:medical_delivery_app/providers/accept_pickup_provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 // import 'package:medical_delivery_app/models/accept_pickup_model.dart';
 
 class ConfirmOrderModal extends StatefulWidget {
   final String orderId;
-  
-  const ConfirmOrderModal({
-    super.key, 
-    required this.orderId,
-  });
+  // final String?status;
+
+  const ConfirmOrderModal({super.key, required this.orderId,});
 
   @override
   State<ConfirmOrderModal> createState() => _ConfirmOrderModalState();
@@ -436,24 +424,183 @@ class ConfirmOrderModal extends StatefulWidget {
 class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
   AcceptedOrder? currentOrder;
   bool isUpdatingStatus = false;
+   bool _isLoading = true;
 
   @override
   void initState() {
     super.initState();
+    _resetState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadOrderDetails();
     });
   }
 
-  void _loadOrderDetails() {
-    final provider = Provider.of<AcceptPickupProvider>(context, listen: false);
-    currentOrder = provider.getOrderById(widget.orderId);
+
+  void _resetState(){
+     currentOrder = null;
+    _isLoading = true;
+    isUpdatingStatus = false;
+  }
+
+
+   @override
+  void didUpdateWidget(ConfirmOrderModal oldWidget) {
+    super.didUpdateWidget(oldWidget);
     
-    if (currentOrder == null) {
-      // If order not found locally, refresh data
-      provider.refreshData();
+    // If the orderId changes, reset state and reload
+    if (oldWidget.orderId != widget.orderId) {
+      _resetState();
+      _loadOrderDetails();
     }
   }
+
+  void _loadOrderDetails()async {
+
+      setState(() {
+      _isLoading = true;
+    });
+    final provider = Provider.of<AcceptPickupProvider>(context, listen: false);
+    currentOrder = provider.getOrderById(widget.orderId);
+
+    if (currentOrder == null) {
+
+
+      try{
+          await provider.refreshData();
+           await Future.delayed(const Duration(milliseconds: 500));
+        
+        // Check again after refresh
+        currentOrder = provider.getOrderById(widget.orderId);
+      }
+      catch (e) {
+        print('Error loading order details: $e');
+      }
+      // If order not found locally, refresh data
+      // provider.refreshData();
+    }
+
+    if (mounted) {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+
+
+
+  Future<void> _openGoogleMaps(location) async {
+    try {
+      // Enhanced debugging for location object
+      print('=== LOCATION DEBUG INFO ===');
+      print('Location object type: ${location.runtimeType}');
+      print('Location object: $location');
+      
+      // Try to access coordinates only (since we know other properties don't exist)
+      try {
+        if (location != null) {
+          // Try both possible property names for coordinates
+          var coords = location.coordinates ?? location.cordinates;
+          print('Location coordinates: $coords');
+          
+          // Try to access other potential properties safely
+          try { print('Location toString: ${location.toString()}'); } catch (_) {}
+        }
+      } catch (e) {
+        print('Error accessing location properties: $e');
+      }
+      print('===========================');
+
+      // Check for coordinates (handle both possible spellings)
+      List<dynamic>? coords = location?.coordinates ?? location?.cordinates;
+      
+      if (coords != null && coords.length >= 2) {
+        final double latitude = coords[1].toDouble();
+        final double longitude = coords[0].toDouble();
+
+        print('Extracted coordinates - Lat: $latitude, Lng: $longitude');
+
+        final String googleMapsUrl =
+            'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude';
+
+        final String googleMapsAppUrl =
+            'google.navigation:q=$latitude,$longitude';
+
+        bool launched = false;
+
+        // Try different approaches for launching maps
+        try {
+          print('hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh');
+          // First try the Google Maps app URL scheme
+          if (await canLaunchUrl(Uri.parse(googleMapsAppUrl))) {
+            launched = await launchUrl(
+              Uri.parse(googleMapsAppUrl),
+              mode: LaunchMode.externalApplication,
+            );
+            print('Launched Google Maps app successfully');
+          }
+        } catch (e) {
+          print('Could not launch Google Maps app: $e');
+        }
+
+        // If app didn't launch, try web version
+        if (!launched) {
+          try {
+            if (await canLaunchUrl(Uri.parse(googleMapsUrl))) {
+              launched = await launchUrl(
+                Uri.parse(googleMapsUrl),
+                mode: LaunchMode.externalApplication,
+              );
+              print('Launched Google Maps web version successfully');
+            }
+          } catch (e) {
+            print('Could not launch Google Maps web: $e');
+          }
+        }
+
+        // Final fallback - try platform default
+        if (!launched) {
+          try {
+            launched = await launchUrl(
+              Uri.parse(googleMapsUrl),
+              mode: LaunchMode.platformDefault,
+            );
+            print('Launched with platform default');
+          } catch (e) {
+            print('Platform default launch failed: $e');
+          }
+        }
+
+
+
+
+        if (!launched) {
+          _showErrorSnackbar(
+            'Could not open Google Maps. Please check if you have Google Maps installed.',
+          );
+        }
+      } else {
+        print('Invalid coordinates: $coords');
+        _showErrorSnackbar('Location coordinates are not available or invalid.');
+      }
+    } catch (e) {
+      print('Failed to open Google Maps: $e');
+      _showErrorSnackbar('Failed to open Google Maps: $e');
+    }
+  }
+
+
+          void _showErrorSnackbar(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        margin: EdgeInsets.all(16),
+      ),
+    );
+  }
+
 
   Future<void> _handleOrderPickup() async {
     if (currentOrder == null) return;
@@ -463,11 +610,11 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
     });
 
     final provider = Provider.of<NewOrderProvider>(context, listen: false);
-    
+
     try {
       final success = await provider.updateOrderStatus(
         currentOrder!.order.id,
-        'PickedUp'
+        'PickedUp',
       );
 
       if (success) {
@@ -475,9 +622,8 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => OrderDeliveredModal(
-                orderId: currentOrder!.order.id,
-              ),
+              builder: (context) =>
+                  OrderDeliveredModal(orderId: currentOrder!.order.id),
             ),
           );
         }
@@ -485,7 +631,9 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Failed to update order status: ${provider.errorMessage}'),
+              content: Text(
+                'Failed to update order status: ${provider.errorMessage}',
+              ),
               backgroundColor: Colors.red,
             ),
           );
@@ -494,10 +642,7 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: $e'),
-            backgroundColor: Colors.red,
-          ),
+          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -511,52 +656,62 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
 
   @override
   Widget build(BuildContext context) {
-
     print('orderr idddddddddddddddddddddddddddd${widget.orderId}');
+        // print('statusssssssssssssssssssssssssssss${widget.status}');
+
     return Consumer<AcceptPickupProvider>(
       builder: (context, provider, child) {
         // Get the latest order data
-        final order = provider.getOrderById(widget.orderId);
-        
-        if (provider.isLoading && order == null) {
+        // final order = provider.getOrderById(widget.orderId);
+
+        // if (provider.isLoading && order == null) {
+        //   return Scaffold(
+        //     body: Container(
+        //       color: Colors.white,
+        //       child: const Center(
+        //         child: CircularProgressIndicator(color: Color(0xFF5931DD)),
+        //       ),
+        //     ),
+        //   );
+        // }
+
+          if (_isLoading) {
           return Scaffold(
             body: Container(
               color: Colors.white,
               child: const Center(
-                child: CircularProgressIndicator(
-                  color: Color(0xFF5931DD),
-                ),
+                child: CircularProgressIndicator(color: Color(0xFF5931DD)),
               ),
             ),
           );
         }
 
+
+         final order = provider.getOrderById(widget.orderId) ?? currentOrder;
+
         if (order == null) {
           return Scaffold(
-            appBar: AppBar(
-              title: const Text('Order Not Found'),
-              backgroundColor: Colors.white,
-              foregroundColor: Colors.black,
-              elevation: 0,
-            ),
+            // appBar: AppBar(
+            //   title: const Text('Order Not Found'),
+            //   backgroundColor: Colors.white,
+            //   foregroundColor: Colors.black,
+            //   elevation: 0,
+            // ),
             body: const Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.error_outline,
-                    size: 64,
-                    color: Colors.grey,
-                  ),
+                  // Icon(Icons.error_outline, size: 64, color: Colors.grey),
                   SizedBox(height: 16),
-                  Text(
-                    'Order not found',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.grey,
-                    ),
-                  ),
+                  CircularProgressIndicator(),
+                  // Text(
+                  //   'Order not found',
+                  //   style: TextStyle(
+                  //     fontSize: 18,
+                  //     fontWeight: FontWeight.w600,
+                  //     color: Colors.grey,
+                  //   ),
+                  // ),
                 ],
               ),
             ),
@@ -631,7 +786,10 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                 bottom: MediaQuery.of(context).size.height * 0.55,
                 left: MediaQuery.of(context).size.width / 2 - 60,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
@@ -721,7 +879,7 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                                 vertical: 6,
                               ),
                               decoration: BoxDecoration(
-                                color: order.order.status == 'Pending' 
+                                color: order.order.status == 'Pending'
                                     ? Colors.orange.shade100
                                     : Colors.green.shade100,
                                 borderRadius: BorderRadius.circular(12),
@@ -756,7 +914,7 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                                 ),
                               ),
                               const SizedBox(height: 12),
-                              
+
                               // Order items list
                               Expanded(
                                 child: ListView.builder(
@@ -781,17 +939,31 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                                             width: 50,
                                             height: 50,
                                             decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(8),
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
                                             ),
                                             child: ClipRRect(
-                                              borderRadius: BorderRadius.circular(8),
-                                              child: item.medicineId.images.isNotEmpty
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                              child:
+                                                  item
+                                                      .medicineId
+                                                      .images
+                                                      .isNotEmpty
                                                   ? Image.network(
-                                                      item.medicineId.images.first,
+                                                      item
+                                                          .medicineId
+                                                          .images
+                                                          .first,
                                                       fit: BoxFit.cover,
-                                                      errorBuilder: (context, error, stackTrace) {
-                                                        return _buildErrorImage();
-                                                      },
+                                                      errorBuilder:
+                                                          (
+                                                            context,
+                                                            error,
+                                                            stackTrace,
+                                                          ) {
+                                                            return _buildErrorImage();
+                                                          },
                                                     )
                                                   : _buildErrorImage(),
                                             ),
@@ -801,7 +973,8 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                                           // Product details
                                           Expanded(
                                             child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
                                               children: [
                                                 Text(
                                                   item.medicineId.name,
@@ -854,10 +1027,12 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Row(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Icon(
                                             Icons.edit_note,
@@ -898,7 +1073,9 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                                         height: 24,
                                         decoration: BoxDecoration(
                                           color: Colors.purple,
-                                          borderRadius: BorderRadius.circular(4),
+                                          borderRadius: BorderRadius.circular(
+                                            4,
+                                          ),
                                         ),
                                         child: const Icon(
                                           Icons.play_arrow,
@@ -925,7 +1102,7 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                         ),
                       ),
 
-                      // Order Pickup button
+                     
                       Container(
                         width: double.infinity,
                         margin: const EdgeInsets.only(
@@ -933,13 +1110,34 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                           right: 16,
                           bottom: 30,
                         ),
-                        child: GestureDetector(
-                          onTap: isUpdatingStatus ? null : _handleOrderPickup,
+                        child: Dismissible(
+                          key: const ValueKey("orderPickupSwipe"),
+                          direction: DismissDirection
+                              .startToEnd, // swipe left to right
+                          confirmDismiss: (_) async {
+                            if (!isUpdatingStatus) {
+                              _handleOrderPickup();
+                            }
+                            return false; // ✅ keep widget in tree
+                          },
+                          background: Container(
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF5931DD),
+                              borderRadius: BorderRadius.circular(35),
+                            ),
+                            alignment: Alignment.centerLeft,
+                            padding: const EdgeInsets.only(left: 20),
+                            child: const Icon(
+                              Icons.keyboard_double_arrow_right,
+                              color: Colors.white,
+                              size: 28,
+                            ),
+                          ),
                           child: Container(
                             padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
-                              color: isUpdatingStatus 
-                                  ? Colors.grey 
+                              color: isUpdatingStatus
+                                  ? Colors.grey
                                   : const Color(0xFF5931DD),
                               borderRadius: BorderRadius.circular(35),
                             ),
@@ -972,8 +1170,8 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                                 Expanded(
                                   child: Center(
                                     child: Text(
-                                      isUpdatingStatus 
-                                          ? 'Updating...' 
+                                      isUpdatingStatus
+                                          ? 'Updating...'
                                           : 'Order Pickup',
                                       style: const TextStyle(
                                         color: Colors.white,
@@ -1003,20 +1201,13 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0xFF4A90E2),
-            Color(0xFF357ABD),
-          ],
+          colors: [Color(0xFF4A90E2), Color(0xFF357ABD)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
       ),
       child: const Center(
-        child: Icon(
-          Icons.local_pharmacy,
-          color: Colors.white,
-          size: 25,
-        ),
+        child: Icon(Icons.local_pharmacy, color: Colors.white, size: 25),
       ),
     );
   }

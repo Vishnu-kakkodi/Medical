@@ -18,6 +18,19 @@ class SharedPreferenceService {
     }
   }
 
+
+
+    static Future<void> saveRiderStatus(String status) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('rider_status', status);
+  }
+
+
+   static Future<String?> getRiderStatus() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('rider_status');
+  }
+
   // Get rider data
   static Future<RiderModel?> getRiderData() async {
     try {

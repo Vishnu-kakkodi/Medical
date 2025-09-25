@@ -18,6 +18,7 @@ class RiderModel {
   final double deliveryCharge;
   final List<AccountDetails> accountDetails;
   final double wallet;
+  final String status;
 
   RiderModel({
     required this.id,
@@ -38,6 +39,8 @@ class RiderModel {
     required this.deliveryCharge,
     required this.accountDetails,
     required this.wallet,
+        required this.status,
+
   });
 
   factory RiderModel.fromJson(Map<String, dynamic> json) {
@@ -62,6 +65,7 @@ class RiderModel {
           ?.map((e) => AccountDetails.fromJson(e))
           .toList() ?? [],
       wallet: (json['wallet'] ?? 0).toDouble(),
+      status: json['status'] ?? '',
     );
   }
 
@@ -85,6 +89,7 @@ class RiderModel {
       'deliveryCharge': deliveryCharge,
       'accountDetails': accountDetails.map((e) => e.toJson()).toList(),
       'wallet': wallet,
+       'status': status,
     };
   }
 }

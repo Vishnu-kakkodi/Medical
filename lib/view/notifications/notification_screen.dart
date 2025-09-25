@@ -1,9 +1,26 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:medical_delivery_app/providers/notification_provider.dart';
+import 'package:medical_delivery_app/models/notification_model.dart';
 
-class NotificationScreen extends StatelessWidget {
+class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
+
+  @override
+  State<NotificationScreen> createState() => _NotificationScreenState();
+}
+
+class _NotificationScreenState extends State<NotificationScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Fetch notifications when screen loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<NotificationProvider>().fetchNotifications();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -12,18 +29,146 @@ class NotificationScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           "Notifications",
-          style: TextStyle(fontWeight: FontWeight.bold,color: Colors.white),
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal,
+        backgroundColor: Colors.blue,
         elevation: 0,
-        leading: IconButton(onPressed: (){
-          Navigator.of(context).pop();
-        }, icon: Icon(Icons.arrow_back_ios,color: Colors.white,)),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
+        ),
+        actions: [
+          Consumer<NotificationProvider>(
+            builder: (context, provider, child) {
+              if (provider.unreadCount > 0) {
+                return Padding(
+                  padding: const EdgeInsets.only(right: 16.0),
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        '${provider.unreadCount}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }
+              return const SizedBox.shrink();
+            },
+          ),
+        ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
+      body: Consumer<NotificationProvider>(
+        builder: (context, provider, child) {
+          return RefreshIndicator(
+            onRefresh: () => provider.refreshNotifications(),
+            child: _buildNotificationContent(provider),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildNotificationContent(NotificationProvider provider) {
+    if (provider.isLoading) {
+      return const Center(
+        child: CircularProgressIndicator(
+          color: Colors.teal,
+        ),
+      );
+    }
+
+    if (provider.hasError) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.error_outline,
+              size: 64,
+              color: Colors.grey[400],
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Failed to load notifications',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                color: Colors.grey[600],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              provider.errorMessage,
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.grey[500],
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () => provider.fetchNotifications(),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.teal,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('Retry'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (provider.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.notifications_none,
+              size: 64,
+              color: Colors.grey[400],
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'No notifications',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                color: Colors.grey[600],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'You\'re all caught up!',
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.grey[500],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        // Today's notifications
+        if (provider.todayNotifications.isNotEmpty) ...[
           const Text(
             "Today",
             style: TextStyle(
@@ -33,21 +178,13 @@ class NotificationScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          _buildNotificationCard(
-            icon: Icons.medication,
-            title: "Time for your medicine",
-            subtitle: "Don’t forget to take your 10:30 AM pill.",
-            time: "10 min ago",
-            color: Colors.teal,
-          ),
-          _buildNotificationCard(
-            icon: Icons.calendar_today,
-            title: "Doctor Appointment",
-            subtitle: "You have a checkup with Dr. Smith at 5 PM today.",
-            time: "2 hrs ago",
-            color: Colors.blue,
-          ),
+          ...provider.todayNotifications.map((notification) =>
+              _buildNotificationCard(notification, provider)),
           const SizedBox(height: 20),
+        ],
+        
+        // Earlier notifications
+        if (provider.earlierNotifications.isNotEmpty) ...[
           const Text(
             "Earlier",
             style: TextStyle(
@@ -57,76 +194,130 @@ class NotificationScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          _buildNotificationCard(
-            icon: Icons.local_hospital,
-            title: "Lab Test Report",
-            subtitle: "Your blood test results are now available.",
-            time: "Yesterday",
-            color: Colors.redAccent,
-          ),
-          _buildNotificationCard(
-            icon: Icons.notifications,
-            title: "Health Reminder",
-            subtitle: "Drink at least 8 glasses of water daily.",
-            time: "2 days ago",
-            color: Colors.orange,
-          ),
+          ...provider.earlierNotifications.map((notification) =>
+              _buildNotificationCard(notification, provider)),
         ],
-      ),
+      ],
     );
   }
 
-  Widget _buildNotificationCard({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required String time,
-    required Color color,
-  }) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 6,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 24,
-            backgroundColor: color.withOpacity(0.15),
-            child: Icon(icon, color: color, size: 26),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildNotificationCard(
+    NotificationModel notification,
+    NotificationProvider provider,
+  ) {
+    final isUnread = !notification.read;
+    
+    return GestureDetector(
+      onTap: () {
+        if (isUnread) {
+          provider.markAsRead(notification.id);
+        }
+        // You can add navigation to notification details here if needed
+        // Navigator.push(context, MaterialPageRoute(builder: (context) => NotificationDetailScreen(notification: notification)));
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: isUnread ? Colors.teal.withOpacity(0.05) : Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: isUnread 
+              ? Border.all(color: Colors.teal.withOpacity(0.2), width: 1)
+              : null,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 6,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Stack(
               children: [
-                Text(title,
-                    style: const TextStyle(
-                        fontSize: 15, fontWeight: FontWeight.w600)),
-                const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                      fontSize: 13, color: Colors.grey[700], height: 1.3),
+                CircleAvatar(
+                  radius: 24,
+                  backgroundColor: provider.getNotificationColor(notification).withOpacity(0.15),
+                  child: Icon(
+                    provider.getNotificationIcon(notification),
+                    color: provider.getNotificationColor(notification),
+                    size: 26,
+                  ),
                 ),
+                if (isUnread)
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: Container(
+                      width: 12,
+                      height: 12,
+                      decoration: const BoxDecoration(
+                        color: Colors.red,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
               ],
             ),
-          ),
-          const SizedBox(width: 10),
-          Text(
-            time,
-            style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-          ),
-        ],
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    notification.message,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: isUnread ? FontWeight.w600 : FontWeight.w500,
+                      color: isUnread ? Colors.black87 : Colors.black54,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  if (notification.order.id.isNotEmpty)
+                    Text(
+                      'Order #${notification.order.id} - ${notification.order.status}',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: Colors.grey[600],
+                        height: 1.3,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  provider.getTimeAgo(notification.createdAt),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey[600],
+                  ),
+                ),
+                if (isUnread)
+                  Container(
+                    margin: const EdgeInsets.only(top: 4),
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Colors.teal,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Text(
+                      'NEW',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
