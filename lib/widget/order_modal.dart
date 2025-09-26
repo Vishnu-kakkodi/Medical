@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/models/order_model.dart';
 import 'package:medical_delivery_app/providers/accept_pickup_provider.dart';
@@ -10,8 +8,15 @@ import 'package:medical_delivery_app/widget/confirm_order_modal.dart';
 
 class OrderModal extends StatefulWidget {
   final String orderId;
+  final VoidCallback? onOrderAccepted;
+  final VoidCallback? onOrderRejected;
 
-  const OrderModal({super.key, required this.orderId});
+  const OrderModal({
+    super.key,
+    required this.orderId,
+    this.onOrderAccepted,
+    this.onOrderRejected,
+  });
 
   @override
   State<OrderModal> createState() => _OrderModalState();
@@ -66,50 +71,53 @@ class _OrderModalState extends State<OrderModal> {
               ),
 
               // Header with Reject button
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    GestureDetector(
-                      onTap: _isRejecting
-                          ? null
-                          : () =>
-                                _handleRejectOrder(context, provider, order.id),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: _isRejecting ? Colors.grey : Colors.red,
+              if (order.status == "Pending")
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      GestureDetector(
+                        onTap: _isRejecting
+                            ? null
+                            : () {
+                                widget.onOrderRejected?.call();
+                                _handleRejectOrder(context, provider, order.id);
+                              },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
                           ),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: _isRejecting
-                            ? const SizedBox(
-                                width: 16,
-                                height: 16,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                    Colors.red,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: _isRejecting ? Colors.grey : Colors.red,
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: _isRejecting
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                      Colors.red,
+                                    ),
+                                  ),
+                                )
+                              : const Text(
+                                  'Reject',
+                                  style: TextStyle(
+                                    color: Colors.red,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                              )
-                            : const Text(
-                                'Reject',
-                                style: TextStyle(
-                                  color: Colors.red,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
 
               Expanded(
                 child: Padding(
@@ -316,6 +324,8 @@ class _OrderModalState extends State<OrderModal> {
                                 .startToEnd, // swipe left to right
                             confirmDismiss: (_) async {
                               if (!_isAccepting) {
+                                widget.onOrderAccepted?.call();
+
                                 _handleAcceptOrder(context, provider, order);
                               }
                               return false; // ✅ prevent actual removal from tree
@@ -397,21 +407,42 @@ class _OrderModalState extends State<OrderModal> {
 
                       // Show current status if not pending
                       if (order.status != 'Pending')
-                        Container(
-                          width: double.infinity,
-                          margin: const EdgeInsets.only(bottom: 30),
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: _getStatusColor(order.status),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: Text(
-                              'Order Status: ${order.status}',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
+                        GestureDetector(
+                          onTap: () {
+                            print("jjjjjjjjjjjjjjjjjjjjjjjjjjj${order.status}");
+                            if (order.status == 'Accepted') {
+                              showModalBottomSheet(
+                                context: context,
+                                backgroundColor: Colors.transparent,
+                                isScrollControlled: true,
+                                builder: (context) =>
+                                    ConfirmOrderModal(orderId: order.id),
+                              );
+                            } else if (order.status == 'Rejected') {
+                              Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => NavbarScreen(),
+                                ),
+                              );
+                            }
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            margin: const EdgeInsets.only(bottom: 30),
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: _getStatusColor(order.status),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Center(
+                              child: Text(
+                                'Order Status: ${order.status}',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
@@ -441,9 +472,8 @@ class _OrderModalState extends State<OrderModal> {
 
       if (success) {
         if (mounted) {
-
-        //    final acceptPickupProvider = Provider.of<AcceptPickupProvider>(context, listen: false);
-        // await acceptPickupProvider.refreshData();
+          //    final acceptPickupProvider = Provider.of<AcceptPickupProvider>(context, listen: false);
+          // await acceptPickupProvider.refreshData();
           // Close the modal
           Navigator.of(context).pop();
 
@@ -502,9 +532,10 @@ class _OrderModalState extends State<OrderModal> {
         if (mounted) {
           // Close the modal
           Navigator.of(context).pop();
-          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>
-          NavbarScreen()
-          ));
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => NavbarScreen()),
+          );
 
           // Show success message
           ScaffoldMessenger.of(context).showSnackBar(

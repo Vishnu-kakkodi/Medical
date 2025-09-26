@@ -50,6 +50,8 @@ dependencies:
   flutter_map: ^8.2.1
   url_launcher: ^6.3.2
   socket_io_client: ^3.1.2
+  audioplayers: ^6.5.1
+  pull_to_refresh: ^2.0.0
 
 dev_dependencies:
   flutter_test:
@@ -86,6 +88,7 @@ flutter:
     - assets\chat.png
     - assets\chat2.png
     - assets\QR1.jpg
+    - assets\order_alert.mp3
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
