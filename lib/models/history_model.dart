@@ -750,6 +750,50 @@
 
 
 
+// class OrderHistoryResponse {
+//   final List<OrderModel> previousOrders;
+//   final List<OrderModel> activeOrders;
+//   final List<NewOrderModel> newOrders;
+
+//   OrderHistoryResponse({
+//     this.previousOrders = const [],
+//     this.activeOrders = const [],
+//     this.newOrders = const [],
+//   });
+
+//   factory OrderHistoryResponse.fromPreviousOrdersJson(Map<String, dynamic> json) {
+//     return OrderHistoryResponse(
+//       previousOrders: (json['previousOrders'] as List?)
+//           ?.map((item) => OrderModel.fromJson(item))
+//           .toList() ?? [],
+//     );
+//   }
+
+//   factory OrderHistoryResponse.fromActiveOrdersJson(Map<String, dynamic> json) {
+//     return OrderHistoryResponse(
+//       activeOrders: (json['activeOrders'] as List?)
+//           ?.map((item) => OrderModel.fromJson(item))
+//           .toList() ?? [],
+//     );
+//   }
+
+//   factory OrderHistoryResponse.fromNewOrdersJson(Map<String, dynamic> json) {
+//     return OrderHistoryResponse(
+//       newOrders: (json['newOrders'] as List?)
+//           ?.map((item) => NewOrderModel.fromJson(item))
+//           .toList() ?? [],
+//     );
+//   }
+// }
+
+
+
+
+
+
+
+
+
 class OrderHistoryResponse {
   final List<OrderModel> previousOrders;
   final List<OrderModel> activeOrders;
@@ -763,7 +807,8 @@ class OrderHistoryResponse {
 
   factory OrderHistoryResponse.fromPreviousOrdersJson(Map<String, dynamic> json) {
     return OrderHistoryResponse(
-      previousOrders: (json['previousOrders'] as List?)
+      // Changed from 'previousOrders' to 'completedOrders' to match API response
+      previousOrders: (json['completedOrders'] as List?)
           ?.map((item) => OrderModel.fromJson(item))
           .toList() ?? [],
     );

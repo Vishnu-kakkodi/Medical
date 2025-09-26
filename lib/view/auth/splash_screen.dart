@@ -174,17 +174,17 @@ void initState() {
         // Show error message
         ScaffoldMessenger.of(context).showSnackBar(
 
-          SnackBar(
-            content: Text('Password Not correct'),
-            backgroundColor: Colors.red,
-            behavior: SnackBarBehavior.floating,
-          ),
-
           // SnackBar(
-          //   content: Text(loginProvider.errorMessage),
+          //   content: Text('Password Not correct'),
           //   backgroundColor: Colors.red,
           //   behavior: SnackBarBehavior.floating,
           // ),
+
+          SnackBar(
+            content: Text(loginProvider.errorMessage),
+            backgroundColor: Colors.red,
+            behavior: SnackBarBehavior.floating,
+          ),
         );
       }
     }

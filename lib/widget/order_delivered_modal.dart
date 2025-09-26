@@ -1,4 +1,3 @@
-
 // import 'package:flutter/material.dart';
 // import 'package:medical_delivery_app/providers/order_delivered_provider.dart';
 // import 'package:medical_delivery_app/view/chat/chat_screen.dart';
@@ -57,14 +56,14 @@
 //       print('=== LOCATION DEBUG INFO ===');
 //       print('Location object type: ${location.runtimeType}');
 //       print('Location object: $location');
-      
+
 //       // Try to access coordinates only (since we know other properties don't exist)
 //       try {
 //         if (location != null) {
 //           // Try both possible property names for coordinates
 //           var coords = location.coordinates ?? location.cordinates;
 //           print('Location coordinates: $coords');
-          
+
 //           // Try to access other potential properties safely
 //           try { print('Location toString: ${location.toString()}'); } catch (_) {}
 //         }
@@ -75,7 +74,7 @@
 
 //       // Check for coordinates (handle both possible spellings)
 //       List<dynamic>? coords = location?.coordinates ?? location?.cordinates;
-      
+
 //       if (coords != null && coords.length >= 2) {
 //         final double latitude = coords[1].toDouble();
 //         final double longitude = coords[0].toDouble();
@@ -419,7 +418,7 @@
 //                                             chatPartnerName: currentOrder!.order.userId.name,
 //                                             riderId: currentOrder!.order.assignedRider,
 //                                             currentUserType: 'rider',
-                                            
+
 //                                             // orderId: currentOrder!.order.id,
 //                                             // customerName: currentOrder!.order.userId.name,
 //                                           ),
@@ -821,40 +820,12 @@
 //   }
 // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/utils/helper_function.dart';
 import 'package:medical_delivery_app/view/chat/chat_screen.dart';
-import 'package:medical_delivery_app/view/scan/order_scan_screen.dart';
+import 'package:medical_delivery_app/view/home/navbar_screen.dart';
 import 'package:medical_delivery_app/widget/image_upload_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:http/http.dart' as http;
@@ -873,25 +844,21 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
   Map<String, dynamic>? currentOrder;
   bool isUpdatingStatus = false;
   bool isLoading = true;
-    String riderid = '';
-    String? selectedPaymentOption;
+  String riderid = '';
+  String? selectedPaymentOption;
 
+  @override
+  void initState() {
+    super.initState();
 
+    // Run async tasks in sequence after the first frame
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _loadRiderData(); // ✅ first complete this
+      await _loadOrderData(); // ✅ then only call order details
+    });
+  }
 
-
-@override
-void initState() {
-  super.initState();
-
-  // Run async tasks in sequence after the first frame
-  WidgetsBinding.instance.addPostFrameCallback((_) async {
-    await _loadRiderData();     // ✅ first complete this
-    await _loadOrderData();  // ✅ then only call order details
-  });
-}
-
-
-    Future<void> _loadRiderData() async {
+  Future<void> _loadRiderData() async {
     final rider = await SharedPreferenceService.getRiderData();
     if (rider != null) {
       setState(() {
@@ -909,16 +876,16 @@ void initState() {
         });
 
         final response = await http.get(
-          Uri.parse('http://31.97.206.144:7021/api/rider/pickeduporders/$riderid'),
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          Uri.parse(
+            'http://31.97.206.144:7021/api/rider/pickeduporders/$riderid',
+          ),
+          headers: {'Content-Type': 'application/json'},
         );
 
         if (response.statusCode == 200) {
           final data = json.decode(response.body);
           final List<dynamic> pickedUpOrders = data['pickedUpOrders'] ?? [];
-          
+
           // Find the order with matching orderId
           for (var orderData in pickedUpOrders) {
             if (orderData['order']['_id'] == widget.orderId) {
@@ -930,15 +897,27 @@ void initState() {
           // Debug: Print billing details
           if (currentOrder != null) {
             print('=== DEBUG BILLING DETAILS ===');
-            print('Total Items: ${currentOrder!['billingDetails']['totalItems']}');
+            print(
+              'Total Items: ${currentOrder!['billingDetails']['totalItems']}',
+            );
             print('Sub Total: ${currentOrder!['billingDetails']['subTotal']}');
-            print('Platform Fee: ${currentOrder!['billingDetails']['platformFee']}');
-            print('Delivery Charge: ${currentOrder!['billingDetails']['deliveryCharge']}');
-            print('Total Paid: ${currentOrder!['billingDetails']['totalPaid']}');
-            print('Order Total Amount: ${currentOrder!['order']['totalAmount']}');
+            print(
+              'Platform Fee: ${currentOrder!['billingDetails']['platformFee']}',
+            );
+            print(
+              'Delivery Charge: ${currentOrder!['billingDetails']['deliveryCharge']}',
+            );
+            print(
+              'Total Paid: ${currentOrder!['billingDetails']['totalPaid']}',
+            );
+            print(
+              'Order Total Amount: ${currentOrder!['order']['totalAmount']}',
+            );
             print('============================');
           } else {
-            print('Current order is null - Order not found in picked up orders');
+            print(
+              'Current order is null - Order not found in picked up orders',
+            );
           }
 
           setState(() {
@@ -965,16 +944,18 @@ void initState() {
       print('=== LOCATION DEBUG INFO ===');
       print('Location object type: ${location.runtimeType}');
       print('Location object: $location');
-      
+
       // Try to access coordinates only (since we know other properties don't exist)
       try {
         if (location != null) {
           // Try both possible property names for coordinates
           var coords = location['coordinates'] ?? location['cordinates'];
           print('Location coordinates: $coords');
-          
+
           // Try to access other potential properties safely
-          try { print('Location toString: ${location.toString()}'); } catch (_) {}
+          try {
+            print('Location toString: ${location.toString()}');
+          } catch (_) {}
         }
       } catch (e) {
         print('Error accessing location properties: $e');
@@ -982,8 +963,9 @@ void initState() {
       print('===========================');
 
       // Check for coordinates (handle both possible spellings)
-      List<dynamic>? coords = location?['coordinates'] ?? location?['cordinates'];
-      
+      List<dynamic>? coords =
+          location?['coordinates'] ?? location?['cordinates'];
+
       if (coords != null && coords.length >= 2) {
         final double latitude = coords[1].toDouble();
         final double longitude = coords[0].toDouble();
@@ -1048,7 +1030,9 @@ void initState() {
         }
       } else {
         print('Invalid coordinates: $coords');
-        _showErrorSnackbar('Location coordinates are not available or invalid.');
+        _showErrorSnackbar(
+          'Location coordinates are not available or invalid.',
+        );
       }
     } catch (e) {
       print('Failed to open Google Maps: $e');
@@ -1077,11 +1061,13 @@ void initState() {
 
     try {
       print("RiderId: $riderid");
-            print("Order Id: ${widget.orderId}");
+      print("Order Id: ${widget.orderId}");
 
       // Call the deliver order API endpoint
       final response = await http.put(
-        Uri.parse('http://31.97.206.144:7021/api/rider/deliver-order/$riderid/${widget.orderId}'), // You may need to adjust this URL
+        Uri.parse(
+          'http://31.97.206.144:7021/api/rider/deliver-order/$riderid/${widget.orderId}',
+        ), // You may need to adjust this URL
         // headers: {
         //   'Content-Type': 'application/json',
         // },
@@ -1092,30 +1078,24 @@ void initState() {
       );
 
       print("Response status code:${response.statusCode} ");
-            print("Response status code:${response.body} ");
-
+      print("Response status code:${response.body} ");
 
       if (response.statusCode == 200) {
-        
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ImageUploadWidget(
-          userId: riderid,
-          orderId: widget.orderId,
-        ),
-      ),
-    );
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => NavbarScreen(),
+            // ImageUploadWidget(userId: riderid, orderId: widget.orderId),
+          ),
+        );
       } else {
         final responseData = json.decode(response.body);
-        final errorMessage = responseData['message'] ?? 'Failed to update order status';
-        
+        final errorMessage =
+            responseData['message'] ?? 'Failed to update order status';
+
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(errorMessage),
-              backgroundColor: Colors.red,
-            ),
+            SnackBar(content: Text(errorMessage), backgroundColor: Colors.red),
           );
         }
       }
@@ -1220,10 +1200,14 @@ void initState() {
                                   vertical: 8,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF5931DD).withOpacity(0.1),
+                                  color: const Color(
+                                    0xFF5931DD,
+                                  ).withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(6),
                                   border: Border.all(
-                                    color: const Color(0xFF5931DD).withOpacity(0.3),
+                                    color: const Color(
+                                      0xFF5931DD,
+                                    ).withOpacity(0.3),
                                     width: 1,
                                   ),
                                 ),
@@ -1285,6 +1269,76 @@ void initState() {
                           ),
                         ),
 
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.center,
+                        //   children: [
+                        //     IconButton(
+                        //       onPressed: () {
+                        //         Navigator.push(context, MaterialPageRoute(builder: (context)=>ImageUploadWidget(userId: riderid, orderId: widget.orderId)));
+                        //       },
+                        //       icon: Icon(Icons.upload),
+                        //     ),
+                        //   ],
+                        // ),
+                        // Row(
+                        //                             mainAxisAlignment: MainAxisAlignment.center,
+
+                        //   children: [
+
+                        //     Text('Upload Proof'),
+                        //   ],
+                        // ),
+                        SizedBox(height: 20),
+                        Align(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => ImageUploadWidget(
+                                        userId: riderid,
+                                        orderId: widget.orderId,
+                                      ),
+                                    ),
+                                  );
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.all(
+                                    16,
+                                  ), // space inside circle
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Colors.blue, // background color
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black26,
+                                        blurRadius: 6,
+                                        offset: Offset(0, 3),
+                                      ),
+                                    ],
+                                  ),
+                                  child: const Icon(
+                                    Icons.upload,
+                                    color: Colors.white,
+                                    size: 28,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              const Text(
+                                'Upload Proof',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
                         const SizedBox(height: 20),
 
                         // How To Reach section
@@ -1321,20 +1375,23 @@ void initState() {
                                       icon: Icons.chat_bubble_outline,
                                       label: 'Chat',
                                       onTap: () {
-                                         Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => ChatScreen(
-                                        userId: currentOrder!['order']['userId']['_id'] ,
-                                        chatPartnerName: currentOrder!['order']['userId']['name'],
-                                        riderId: currentOrder!['order']['assignedRider'],
-                                        currentUserType: 'rider',
-                                        
-                                        // orderId: currentOrder!['order']['_id'],
-                                        // customerName: currentOrder!['order']['userId']['name'],
-                                      ),
-                                    ),
-                                  );
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) => ChatScreen(
+                                              userId:
+                                                  currentOrder!['order']['userId']['_id'],
+                                              chatPartnerName:
+                                                  currentOrder!['order']['userId']['name'],
+                                              riderId:
+                                                  currentOrder!['order']['assignedRider'],
+                                              currentUserType: 'rider',
+
+                                              // orderId: currentOrder!['order']['_id'],
+                                              // customerName: currentOrder!['order']['userId']['name'],
+                                            ),
+                                          ),
+                                        );
                                         // Navigator.push(
                                         //   context,
                                         //   MaterialPageRoute(
@@ -1350,7 +1407,9 @@ void initState() {
                                       icon: Icons.map_outlined,
                                       label: 'Map',
                                       onTap: () {
-                                        _openGoogleMaps(currentOrder?['order']['userId']['location']);
+                                        _openGoogleMaps(
+                                          currentOrder?['order']['userId']['location'],
+                                        );
                                       },
                                     ),
                                   ),
@@ -1406,102 +1465,115 @@ void initState() {
                         //     ),
                         //   ),
                         // ),
-
                         Padding(
-  padding: const EdgeInsets.symmetric(horizontal: 20),
-  child: Container(
-    padding: const EdgeInsets.symmetric(
-      horizontal: 16,
-      vertical: 12,
-    ),
-    decoration: BoxDecoration(
-      color: const Color(0xFFF0F9F0),
-      borderRadius: BorderRadius.circular(8),
-      border: Border.all(
-        color: const Color(0xFFE0F2E0),
-        width: 1,
-      ),
-    ),
-    child: (currentOrder?['order']['paymentMethod'] ?? 'Online')
-                .toString()
-                .toLowerCase() ==
-            'online'
-        ? Row(
-            children: [
-              Container(
-                width: 20,
-                height: 20,
-                decoration: const BoxDecoration(
-                  color: Colors.green,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.check,
-                  color: Colors.white,
-                  size: 14,
-                ),
-              ),
-              const SizedBox(width: 12),
-              const Text(
-                'Bill Paid Through Online',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.black,
-                ),
-              ),
-            ],
-          )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                "Choose Payment Method:",
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-              ),
-              Row(
-                children: [
-                  Radio<String>(
-                    value: "Cash",
-                    groupValue: selectedPaymentOption,
-                    onChanged: (value) {
-                      setState(() => selectedPaymentOption = value);
-                    },
-                  ),
-                  const Text("Cash"),
-                  Radio<String>(
-                    value: "Online",
-                    groupValue: selectedPaymentOption,
-                    onChanged: (value) {
-                      setState(() => selectedPaymentOption = value);
-                    },
-                  ),
-                  const Text("Online"),
-                ],
-              ),
-              if (selectedPaymentOption == "Online") ...[
-                const SizedBox(height: 10),
-                Center(
-                  child: Image.asset(
-                    "assets/QR1.jpg", // your QR code asset
-                    width: 150,
-                    height: 150,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Center(
-                  child: Text(
-                    "Scan to Pay",
-                    style: TextStyle(
-                        fontSize: 14, fontWeight: FontWeight.w500),
-                  ),
-                ),
-              ],
-            ],
-          ),
-  ),
-),
-
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF0F9F0),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: const Color(0xFFE0F2E0),
+                                width: 1,
+                              ),
+                            ),
+                            child:
+                                (currentOrder?['order']['paymentMethod'] ??
+                                            'Online')
+                                        .toString()
+                                        .toLowerCase() ==
+                                    'online'
+                                ? Row(
+                                    children: [
+                                      Container(
+                                        width: 20,
+                                        height: 20,
+                                        decoration: const BoxDecoration(
+                                          color: Colors.green,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: const Icon(
+                                          Icons.check,
+                                          color: Colors.white,
+                                          size: 14,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      const Text(
+                                        'Bill Paid Through Online',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.black,
+                                        ),
+                                      ),
+                                    ],
+                                  )
+                                : Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const Text(
+                                        "Choose Payment Method:",
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      Row(
+                                        children: [
+                                          Radio<String>(
+                                            value: "Cash",
+                                            groupValue: selectedPaymentOption,
+                                            onChanged: (value) {
+                                              setState(
+                                                () => selectedPaymentOption =
+                                                    value,
+                                              );
+                                            },
+                                          ),
+                                          const Text("Cash"),
+                                          Radio<String>(
+                                            value: "Online",
+                                            groupValue: selectedPaymentOption,
+                                            onChanged: (value) {
+                                              setState(
+                                                () => selectedPaymentOption =
+                                                    value,
+                                              );
+                                            },
+                                          ),
+                                          const Text("Online"),
+                                        ],
+                                      ),
+                                      if (selectedPaymentOption ==
+                                          "Online") ...[
+                                        const SizedBox(height: 10),
+                                        Center(
+                                          child: Image.asset(
+                                            "assets/QR1.jpg", // your QR code asset
+                                            width: 150,
+                                            height: 150,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        const Center(
+                                          child: Text(
+                                            "Scan to Pay",
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                          ),
+                        ),
 
                         const SizedBox(height: 20),
 
@@ -1540,7 +1612,9 @@ void initState() {
                               const Divider(height: 20),
                               _buildBillRow(
                                 'Total Paid',
-                                currentOrder?['billingDetails']['totalPaid']?.isNotEmpty == true
+                                currentOrder?['billingDetails']['totalPaid']
+                                            ?.isNotEmpty ==
+                                        true
                                     ? '${currentOrder!['billingDetails']['totalPaid']}'
                                     : '₹${currentOrder?['order']['totalAmount']?.toStringAsFixed(2) ?? '0.00'}',
                                 isTotal: true,
@@ -1580,7 +1654,9 @@ void initState() {
                             child: Container(
                               padding: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
-                                color: isUpdatingStatus ? Colors.grey : const Color(0xFF5931DD),
+                                color: isUpdatingStatus
+                                    ? Colors.grey
+                                    : const Color(0xFF5931DD),
                                 borderRadius: BorderRadius.circular(35),
                               ),
                               child: Row(
@@ -1600,9 +1676,10 @@ void initState() {
                                             height: 20,
                                             child: CircularProgressIndicator(
                                               strokeWidth: 2,
-                                              valueColor: AlwaysStoppedAnimation<Color>(
-                                                Colors.deepPurple,
-                                              ),
+                                              valueColor:
+                                                  AlwaysStoppedAnimation<Color>(
+                                                    Colors.deepPurple,
+                                                  ),
                                             ),
                                           )
                                         : const Icon(
@@ -1614,7 +1691,9 @@ void initState() {
                                   Expanded(
                                     child: Center(
                                       child: Text(
-                                        isUpdatingStatus ? 'Updating...' : 'Order Delivered',
+                                        isUpdatingStatus
+                                            ? 'Updating...'
+                                            : 'Order Delivered',
                                         style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 16,
@@ -1639,17 +1718,19 @@ void initState() {
 
   String _buildFullAddress() {
     if (currentOrder == null) return 'Delivery Address';
-    
+
     final deliveryAddress = currentOrder!['order']['deliveryAddress'];
     if (deliveryAddress == null) return 'Delivery Address';
-    
+
     final house = deliveryAddress['house'] ?? '';
     final street = deliveryAddress['street'] ?? '';
     final city = deliveryAddress['city'] ?? '';
     final state = deliveryAddress['state'] ?? '';
     final pincode = deliveryAddress['pincode'] ?? '';
-    
-    return '$house, $street, $city, $state $pincode'.replaceAll(RegExp(r',\s*,'), ', ').trim();
+
+    return '$house, $street, $city, $state $pincode'
+        .replaceAll(RegExp(r',\s*,'), ', ')
+        .trim();
   }
 
   void _showHelpModal(BuildContext context) {

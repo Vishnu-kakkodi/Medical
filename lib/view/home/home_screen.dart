@@ -328,7 +328,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 size: 20,
                               ),
                               SizedBox(width: 8),
-                              Text('Updating cars for new location...'),
+                              Text('Updating  location...'),
                             ],
                           ),
                           backgroundColor: Color(0xFF6366F1),
@@ -965,7 +965,7 @@ class _HomeScreenState extends State<HomeScreen> {
         profileProvider.rider!.profileImage.isNotEmpty) {
       return NetworkImage(profileProvider.rider!.profileImage);
     } else {
-      return const AssetImage('assets/profileimage.png');
+      return const AssetImage('');
     }
   }
 

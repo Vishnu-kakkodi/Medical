@@ -27,7 +27,6 @@
 //   int _currentTabIndex = 0;
 //     String riderid = '';
 
-
 //   final List<OrderStatusType> _statusTabs = [
 //     OrderStatusType.all,
 //     OrderStatusType.pending,
@@ -43,7 +42,7 @@
 //   //       _loadRiderData();
 
 //   //   _tabController = TabController(length: _statusTabs.length, vsync: this);
-    
+
 //   //   // Set initial tab if provided
 //   //   if (widget.initialFilter != null) {
 //   //     final index = _statusTabs.indexOf(widget.initialFilter!);
@@ -54,13 +53,12 @@
 //   //   }
 
 //   //   _tabController.addListener(_onTabChanged);
-    
+
 //   //   // Initialize provider and fetch data
 //   //   WidgetsBinding.instance.addPostFrameCallback((_) {
 //   //     _initializeData();
 //   //   });
 //   // }
-
 
 // @override
 // void initState() {
@@ -85,7 +83,6 @@
 //     _initializeData();        // only after rider data is loaded
 //   });
 // }
-
 
 //       Future<void> _loadRiderData() async {
 //     final rider = await SharedPreferenceService.getRiderData();
@@ -387,7 +384,7 @@
 //                 ],
 //               ),
 //               const SizedBox(height: 16),
-      
+
 //               // Customer Info - Handle nullable userId
 //               if (order.userId != null) ...[
 //                 Row(
@@ -419,7 +416,7 @@
 //                 ),
 //                 const SizedBox(height: 12),
 //               ],
-      
+
 //               // Delivery Address - Handle nullable deliveryAddress
 //               if (order.deliveryAddress != null) ...[
 //                 Row(
@@ -459,7 +456,7 @@
 //                 ),
 //                 const SizedBox(height: 12),
 //               ],
-      
+
 //               // Order Items
 //               Container(
 //                 padding: const EdgeInsets.all(12),
@@ -502,7 +499,7 @@
 //                 ),
 //               ),
 //               const SizedBox(height: 12),
-      
+
 //               // Payment Info
 //               Row(
 //                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -549,7 +546,7 @@
 //                 ],
 //               ),
 //               const SizedBox(height: 16),
-      
+
 //               // Order Timeline
 //               if (order.statusTimeline.isNotEmpty) ...[
 //                 const Text(
@@ -674,7 +671,7 @@
 //     if (status == OrderStatusType.all) {
 //       return provider.orders.length;
 //     }
-    
+
 //     final statusString = provider.getStatusDisplayName(status);
 //     return provider.getOrdersCountByStatus(statusString);
 //   }
@@ -700,27 +697,11 @@
 //   }
 // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import 'package:flutter/material.dart';
+import 'package:medical_delivery_app/providers/new_order_provider.dart';
 import 'package:medical_delivery_app/providers/status_provider.dart';
 import 'package:medical_delivery_app/utils/helper_function.dart';
+import 'package:medical_delivery_app/view/home/navbar_screen.dart';
 import 'package:medical_delivery_app/widget/confirm_order_modal.dart';
 import 'package:medical_delivery_app/widget/image_upload_widget.dart';
 import 'package:medical_delivery_app/widget/order_delivered_modal.dart';
@@ -732,11 +713,7 @@ class DetailScreen extends StatefulWidget {
   final OrderStatusType? initialFilter;
   final String? orderId;
 
-  const DetailScreen({
-    super.key,
-    this.initialFilter,
-    this.orderId,
-  });
+  const DetailScreen({super.key, this.initialFilter, this.orderId});
 
   @override
   State<DetailScreen> createState() => _DetailScreenState();
@@ -747,6 +724,7 @@ class _DetailScreenState extends State<DetailScreen>
   late TabController _tabController;
   int _currentTabIndex = 0;
   String _riderId = '';
+  bool _isRejecting = false;
 
   // Define available status tabs based on your business logic
   final List<OrderStatusType> _statusTabs = [
@@ -842,7 +820,7 @@ class _DetailScreenState extends State<DetailScreen>
 
   void _handleOrderTap(OrderModel order) {
     print('Order tapped: ${order.id}, Status: ${order.status}');
-    
+
     switch (order.status.toLowerCase()) {
       case 'accepted':
         _showConfirmOrderModal(order.id);
@@ -854,7 +832,7 @@ class _DetailScreenState extends State<DetailScreen>
       case 'delivered':
         _navigateToImageUpload(order.id, order.deliveryProof.length);
         break;
-              case 'pending':
+      case 'pending':
         _navigateToOrderModal(order.id);
         break;
       default:
@@ -882,30 +860,28 @@ class _DetailScreenState extends State<DetailScreen>
   }
 
   void _navigateToImageUpload(String orderId, int length) {
-    if(length != 0){
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ImageUploadWidget(
-          userId: _riderId,
-          orderId: orderId,
+    if (length != 0) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) =>
+              ImageUploadWidget(userId: _riderId, orderId: orderId),
         ),
-      ),
-    );
-  }else{
-    print("Order Delivered");
-  }
+      );
+    } else {
+      print("Order Delivered");
+    }
   }
 
-    void _navigateToOrderModal(String orderId) {
-          showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            backgroundColor: Colors.transparent,
-            isDismissible: false, // Prevent dismissing by tapping outside
-            enableDrag: false, // Prevent dismissing by dragging
-            builder: (context) => OrderModal(orderId: orderId),
-          );
+  void _navigateToOrderModal(String orderId) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      isDismissible: false, // Prevent dismissing by tapping outside
+      enableDrag: false, // Prevent dismissing by dragging
+      builder: (context) => OrderModal(orderId: orderId),
+    );
   }
 
   @override
@@ -966,10 +942,7 @@ class _DetailScreenState extends State<DetailScreen>
         indicatorColor: Colors.white,
         labelColor: Colors.white,
         unselectedLabelColor: Colors.white70,
-        labelStyle: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-        ),
+        labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
         unselectedLabelStyle: const TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w400,
@@ -981,7 +954,7 @@ class _DetailScreenState extends State<DetailScreen>
               final count = status == OrderStatusType.all
                   ? provider.orders.length
                   : provider.getOrdersCountByStatus(displayName);
-              
+
               return Tab(
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -1045,10 +1018,7 @@ class _DetailScreenState extends State<DetailScreen>
           SizedBox(height: 16),
           Text(
             'Loading orders...',
-            style: TextStyle(
-              color: Colors.grey,
-              fontSize: 16,
-            ),
+            style: TextStyle(color: Colors.grey, fontSize: 16),
           ),
         ],
       ),
@@ -1079,20 +1049,17 @@ class _DetailScreenState extends State<DetailScreen>
             Text(
               "No Orders",
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.grey,
-                fontSize: 22,
-              ),
+              style: const TextStyle(color: Colors.grey, fontSize: 22),
             ),
             const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: _fetchDataForCurrentTab,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2E7D32),
-                foregroundColor: Colors.white,
-              ),
-              child: const Text('Retry'),
-            ),
+            // ElevatedButton(
+            //   onPressed: _fetchDataForCurrentTab,
+            //   style: ElevatedButton.styleFrom(
+            //     backgroundColor: const Color(0xFF2E7D32),
+            //     foregroundColor: Colors.white,
+            //   ),
+            //   child: const Text('Retry'),
+            // ),
           ],
         ),
       ),
@@ -1104,27 +1071,20 @@ class _DetailScreenState extends State<DetailScreen>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(
-            Icons.inbox_outlined,
-            size: 64,
-            color: Colors.grey,
-          ),
+          const Icon(Icons.inbox_outlined, size: 64, color: Colors.grey),
           const SizedBox(height: 16),
           Text(
             'No Orders Found',
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: Colors.grey[600],
-                  fontWeight: FontWeight.bold,
-                ),
+              color: Colors.grey[600],
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
             'There are no orders with ${provider.getStatusDisplayName(_statusTabs[_currentTabIndex]).toLowerCase()} status.',
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.grey,
-              fontSize: 16,
-            ),
+            style: const TextStyle(color: Colors.grey, fontSize: 16),
           ),
         ],
       ),
@@ -1176,39 +1136,262 @@ class _DetailScreenState extends State<DetailScreen>
     );
   }
 
+  // Widget _buildOrderHeader(OrderModel order, StatusProvider provider) {
+  //   return Row(
+  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //     children: [
+  //       Column(
+  //         children: [
+  //           Consumer<NewOrderProvider>(
+  //             builder: (context, provider, child) {
+  //               final order = provider.getOrderById(widget.orderId.toString());
+
+  //               return Padding(
+  //                 padding: const EdgeInsets.all(16.0),
+  //                 child: Row(
+  //                   mainAxisAlignment: MainAxisAlignment.start,
+  //                   children: [
+  //                     GestureDetector(
+  //                       onTap: _isRejecting
+  //                           ? null
+  //                           : () => _handleRejectOrder(
+  //                               context,
+  //                               provider,
+  //                               order!.id,
+  //                             ),
+  //                       child: Container(
+  //                         padding: const EdgeInsets.symmetric(
+  //                           horizontal: 16,
+  //                           vertical: 8,
+  //                         ),
+  //                         decoration: BoxDecoration(
+  //                           border: Border.all(
+  //                             color: _isRejecting ? Colors.grey : Colors.red,
+  //                           ),
+  //                           borderRadius: BorderRadius.circular(10),
+  //                         ),
+  //                         child: _isRejecting
+  //                             ? const SizedBox(
+  //                                 width: 16,
+  //                                 height: 16,
+  //                                 child: CircularProgressIndicator(
+  //                                   strokeWidth: 2,
+  //                                   valueColor: AlwaysStoppedAnimation<Color>(
+  //                                     Colors.red,
+  //                                   ),
+  //                                 ),
+  //                               )
+  //                             : const Text(
+  //                                 'Reject',
+  //                                 style: TextStyle(
+  //                                   color: Colors.red,
+  //                                   fontWeight: FontWeight.bold,
+  //                                 ),
+  //                               ),
+  //                       ),
+  //                     ),
+  //                   ],
+  //                 ),
+  //               );
+  //             },
+  //           ),
+
+  //           Row(
+  //             // mainAxisAlignment: MainAxisAlignment.spaceAround,
+  //             children: [
+              
+  //               Text(
+  //                 'Order #${order.id.length > 6 ? order.id.substring(order.id.length - 6) : order.id}',
+  //                 style: const TextStyle(
+  //                   fontSize: 18,
+  //                   fontWeight: FontWeight.bold,
+  //                   color: Color(0xFF2E7D32),
+  //                 ),
+  //               ),
+  //               SizedBox(width: 20,),
+  //               Container(
+  //             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+  //             decoration: BoxDecoration(
+  //               color: provider.getStatusColor(order.status).withOpacity(0.1),
+  //               borderRadius: BorderRadius.circular(20),
+  //               border: Border.all(
+  //                 color: provider.getStatusColor(order.status),
+  //                 width: 1,
+  //               ),
+  //             ),
+  //             child: Text(
+  //               order.status,
+  //               style: TextStyle(
+  //                 color: provider.getStatusColor(order.status),
+  //                 fontSize: 12,
+  //                 fontWeight: FontWeight.w600,
+  //               ),
+  //             ),
+  //           ),
+  //             ],
+  //           ),
+            
+  //         ],
+  //       ),
+  //     ],
+  //   );
+  // }
+
+
+
   Widget _buildOrderHeader(OrderModel order, StatusProvider provider) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          'Order #${order.id.length > 6 ? order.id.substring(order.id.length - 6) : order.id}',
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF2E7D32),
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start, // ✅ Align left properly
+        children: [
+          if(order.status=='Pending')
+          Consumer<NewOrderProvider>(
+            builder: (context, provider, child) {
+              final order =
+                  provider.getOrderById(widget.orderId.toString());
+
+              return Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: GestureDetector(
+                  onTap: _isRejecting
+                      ? null
+                      : () => _handleRejectOrder(
+                            context,
+                            provider,
+                            order!.id,
+                          ),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: _isRejecting ? Colors.grey : Colors.red,
+                      ),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: _isRejecting
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                Colors.red,
+                              ),
+                            ),
+                          )
+                        : const Text(
+                            'Reject',
+                            style: TextStyle(
+                              color: Colors.red,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                  ),
+                ),
+              );
+            },
           ),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: provider.getStatusColor(order.status).withOpacity(0.1),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: provider.getStatusColor(order.status),
-              width: 1,
+
+          // ✅ Order details aligned neatly
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Row(
+              children: [
+                Text(
+                  'Order #${order.id.length > 6 ? order.id.substring(order.id.length - 6) : order.id}',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF2E7D32),
+                  ),
+                ),
+                const SizedBox(width: 40),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color:
+                        provider.getStatusColor(order.status).withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: provider.getStatusColor(order.status),
+                      width: 1,
+                    ),
+                  ),
+                  child: Text(
+                    order.status,
+                    style: TextStyle(
+                      color: provider.getStatusColor(order.status),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-          child: Text(
-            order.status,
-            style: TextStyle(
-              color: provider.getStatusColor(order.status),
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+        ],
+      ),
+    ],
+  );
+}
+
+
+  Future<void> _handleRejectOrder(
+    BuildContext context,
+    NewOrderProvider provider,
+    String orderId,
+  ) async {
+    setState(() {
+      _isRejecting = true;
+    });
+
+    try {
+      final success = await provider.updateOrderStatus(orderId, 'Rejected');
+
+      if (success) {
+        if (mounted) {
+          // Close the modal
+          Navigator.of(context).pop();
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => NavbarScreen()),
+          );
+
+          // Show success message
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(provider.updateMessage),
+              backgroundColor: Colors.orange,
             ),
-          ),
-        ),
-      ],
-    );
+          );
+        }
+      } else {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                provider.updateMessage.isEmpty
+                    ? 'Failed to reject order'
+                    : provider.updateMessage,
+              ),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isRejecting = false;
+        });
+      }
+    }
   }
 
   Widget _buildCustomerInfo(OrderModel order) {
@@ -1231,10 +1414,7 @@ class _DetailScreenState extends State<DetailScreen>
                   ),
                   Text(
                     order.userId!.mobile,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey[600],
-                    ),
+                    style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                   ),
                 ],
               ),
@@ -1260,24 +1440,15 @@ class _DetailScreenState extends State<DetailScreen>
                 children: [
                   const Text(
                     'Delivery Address',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                   ),
                   Text(
                     '${order.deliveryAddress!.house}, ${order.deliveryAddress!.street}',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey[600],
-                    ),
+                    style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                   ),
                   Text(
                     '${order.deliveryAddress!.city}, ${order.deliveryAddress!.state} - ${order.deliveryAddress!.pincode}',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey[600],
-                    ),
+                    style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                   ),
                 ],
               ),
@@ -1301,32 +1472,31 @@ class _DetailScreenState extends State<DetailScreen>
         children: [
           const Text(
             'Order Items',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
-          ...order.orderItems.map((item) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        '${item.name} x${item.quantity}',
-                        style: const TextStyle(fontSize: 14),
-                      ),
+          ...order.orderItems.map(
+            (item) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${item.name} x${item.quantity}',
+                      style: const TextStyle(fontSize: 14),
                     ),
-                    Text(
-                      '₹${item.medicineId?.mrp.toStringAsFixed(0) ?? '0'}',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
+                  ),
+                  Text(
+                    '₹${item.medicineId?.mrp.toStringAsFixed(0) ?? '0'}',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
                     ),
-                  ],
-                ),
-              )),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -1341,17 +1511,13 @@ class _DetailScreenState extends State<DetailScreen>
           children: [
             const Text(
               'Payment Method',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey,
-              ),
+              style: TextStyle(fontSize: 12, color: Colors.grey),
             ),
             Text(
-              order.paymentMethod.isEmpty ? 'Not specified' : order.paymentMethod,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
+              order.paymentMethod.isEmpty
+                  ? 'Not specified'
+                  : order.paymentMethod,
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
           ],
         ),
@@ -1360,13 +1526,10 @@ class _DetailScreenState extends State<DetailScreen>
           children: [
             const Text(
               'Total Amount',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey,
-              ),
+              style: TextStyle(fontSize: 12, color: Colors.grey),
             ),
             Text(
-              '₹${(order.totalAmount / 100).toStringAsFixed(2)}',
+              '₹${(order.totalAmount).toStringAsFixed(2)}',
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -1385,49 +1548,45 @@ class _DetailScreenState extends State<DetailScreen>
       children: [
         const Text(
           'Order Timeline',
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 8),
-        ...order.statusTimeline.map((timeline) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                children: [
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: provider.getStatusColor(timeline.status),
-                      shape: BoxShape.circle,
-                    ),
+        ...order.statusTimeline.map(
+          (timeline) => Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              children: [
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: provider.getStatusColor(timeline.status),
+                    shape: BoxShape.circle,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          timeline.message,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                          ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        timeline.message,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
                         ),
-                        Text(
-                          _formatTimestamp(timeline.timestamp),
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey[600],
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                      Text(
+                        _formatTimestamp(timeline.timestamp),
+                        style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            )),
+                ),
+              ],
+            ),
+          ),
+        ),
       ],
     );
   }

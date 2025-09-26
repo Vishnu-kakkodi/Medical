@@ -701,10 +701,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
                       children: [
                         GestureDetector(
                           onTap: () => profileProvider.showImagePickerOptions(context),
-                          child: CircleAvatar(
-                            radius: 40,
-                            backgroundImage: _getProfileImage(profileProvider),
-                          ),
+                          child: _buildProfileAvatar(profileProvider)
                         ),
                         Positioned(
                           bottom: 0,
@@ -834,16 +831,46 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
   }
 
   // Get profile image based on current state
-  ImageProvider _getProfileImage(ProfileProvider profileProvider) {
-    if (profileProvider.selectedImage != null) {
-      return FileImage(profileProvider.selectedImage!);
-    } else if (profileProvider.rider?.profileImage != null && 
-               profileProvider.rider!.profileImage.isNotEmpty) {
-      return NetworkImage(profileProvider.rider!.profileImage);
-    } else {
-      return const NetworkImage("https://i.pravatar.cc/300");
-    }
+  // ImageProvider _getProfileImage(ProfileProvider profileProvider) {
+  //   if (profileProvider.selectedImage != null) {
+  //     return FileImage(profileProvider.selectedImage!);
+  //   } else if (profileProvider.rider?.profileImage != null && 
+  //              profileProvider.rider!.profileImage.isNotEmpty) {
+  //     return NetworkImage(profileProvider.rider!.profileImage);
+  //   } else {
+  //     return const NetworkImage("https://i.pravatar.cc/300");
+  //   }
+  // }
+
+
+
+  Widget _buildProfileAvatar(ProfileProvider profileProvider) {
+  if (profileProvider.selectedImage != null) {
+    // Show selected image
+    return CircleAvatar(
+      radius: 40,
+      backgroundImage: FileImage(profileProvider.selectedImage!),
+    );
+  } else if (profileProvider.rider?.profileImage != null && 
+             profileProvider.rider!.profileImage.isNotEmpty) {
+    // Show network image
+    return CircleAvatar(
+      radius: 40,
+      backgroundImage: NetworkImage(profileProvider.rider!.profileImage),
+    );
+  } else {
+    // Show icon instead of default avatar
+    return CircleAvatar(
+      radius: 40,
+      backgroundColor: Colors.grey.shade200,
+      child: Icon(
+        Icons.person,
+        size: 40,
+        color: Colors.grey.shade600,
+      ),
+    );
   }
+}
 
   // FIXED: Handle save button press and navigate after both image and profile updates
   Future<void> _handleSave(BuildContext context, ProfileProvider profileProvider) async {

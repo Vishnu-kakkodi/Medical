@@ -177,18 +177,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       // Profile Image
                       Stack(
                         children: [
-                          Container(
-                            width: 60,
-                            height: 60,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.grey[300],
-                              image: DecorationImage(
-                                image: _getProfileImage(profileProvider),
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
+
+
+                           _buildProfileAvatar(profileProvider),
+                          // Container(
+                          //   width: 60,
+                          //   height: 60,
+                          //   decoration: BoxDecoration(
+                          //     shape: BoxShape.circle,
+                          //     color: Colors.grey[300],
+                          //     image: DecorationImage(
+                          //       image: _getProfileImage(profileProvider),
+                          //       fit: BoxFit.cover,
+                          //     ),
+                          //   ),
+                          // ),
                           // Loading indicator overlay
                           if (profileProvider.isLoading)
                             Container(
@@ -438,6 +441,46 @@ class _ProfileScreenState extends State<ProfileScreen> {
       // return const NetworkImage("https://i.pravatar.cc/300");
     }
   }
+
+
+
+  Widget _buildProfileAvatar(ProfileProvider profileProvider) {
+  if (profileProvider.rider?.profileImage != null &&
+      profileProvider.rider!.profileImage.isNotEmpty) {
+    // Show network image if available
+    return Container(
+      width: 60,
+      height: 60,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.grey[300],
+        image: DecorationImage(
+          image: NetworkImage(profileProvider.rider!.profileImage),
+          fit: BoxFit.cover,
+          onError: (exception, stackTrace) {
+            // Handle image loading error
+            print('Error loading profile image: $exception');
+          },
+        ),
+      ),
+    );
+  } else {
+    // Show icon instead of default image
+    return Container(
+      width: 60,
+      height: 60,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.grey[200],
+      ),
+      child: Icon(
+        Icons.person,
+        size: 30,
+        color: Colors.grey[600],
+      ),
+    );
+  }
+}
 
   Widget _buildMenuItem({
     required IconData icon,
