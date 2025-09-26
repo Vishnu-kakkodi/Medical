@@ -4,6 +4,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
+import 'package:medical_delivery_app/view/details/detail_screen.dart';
+
 class ImageUploadWidget extends StatefulWidget {
   final String userId;
   final String orderId;
@@ -186,11 +188,19 @@ class _ImageUploadWidgetState extends State<ImageUploadWidget> {
         setState(() {
           _selectedImage = null;
         });
+
+            Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+        ),
+      ),
+    );
         
         // Call success callback
-        if (widget.onUploadSuccess != null) {
-          widget.onUploadSuccess!();
-        }
+        // if (widget.onUploadSuccess != null) {
+        //   widget.onUploadSuccess!();
+        // }
         
         print('Upload successful: $responseData');
       } else {

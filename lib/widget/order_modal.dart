@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/models/order_model.dart';
 import 'package:medical_delivery_app/providers/accept_pickup_provider.dart';
+import 'package:medical_delivery_app/view/home/navbar_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:medical_delivery_app/providers/new_order_provider.dart';
 import 'package:medical_delivery_app/widget/confirm_order_modal.dart';
@@ -501,6 +502,9 @@ class _OrderModalState extends State<OrderModal> {
         if (mounted) {
           // Close the modal
           Navigator.of(context).pop();
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>
+          NavbarScreen()
+          ));
 
           // Show success message
           ScaffoldMessenger.of(context).showSnackBar(

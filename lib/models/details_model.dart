@@ -323,12 +323,47 @@ class OrderResponse {
   }
 }
 
+
+class DeliveryProof {
+  final String riderId;
+  final String imageUrl;
+  final String uploadedAt;
+  final String id;
+
+  DeliveryProof({
+    required this.riderId,
+    required this.imageUrl,
+    required this.uploadedAt,
+    required this.id,
+  });
+
+  factory DeliveryProof.fromJson(Map<String, dynamic> json) {
+    return DeliveryProof(
+      riderId: json['riderId']?.toString() ?? '',
+      imageUrl: json['imageUrl']?.toString() ?? '',
+      uploadedAt: json['uploadedAt']?.toString() ?? '',
+      id: json['_id']?.toString() ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'riderId': riderId,
+      'imageUrl': imageUrl,
+      'uploadedAt': uploadedAt,
+      '_id': id,
+    };
+  }
+}
+
+
 class OrderModel {
   final DeliveryAddress? deliveryAddress;
   final String id;
   final UserInfo? userId;
   final List<OrderItem> orderItems;
   final List<StatusTimeline> statusTimeline;
+  final List<DeliveryProof> deliveryProof; // 👈 Added here
   final double totalAmount;
   final String notes;
   final String voiceNoteUrl;
@@ -348,6 +383,7 @@ class OrderModel {
     this.userId,
     required this.orderItems,
     required this.statusTimeline,
+    required this.deliveryProof, // 👈 Added in constructor
     required this.totalAmount,
     required this.notes,
     required this.voiceNoteUrl,
@@ -365,12 +401,12 @@ class OrderModel {
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     try {
       return OrderModel(
-        deliveryAddress: json['deliveryAddress'] != null 
-            ? DeliveryAddress.fromJson(json['deliveryAddress'] as Map<String, dynamic>) 
+        deliveryAddress: json['deliveryAddress'] != null
+            ? DeliveryAddress.fromJson(json['deliveryAddress'] as Map<String, dynamic>)
             : null,
         id: json['_id']?.toString() ?? '',
-        userId: json['userId'] != null 
-            ? UserInfo.fromJson(json['userId'] as Map<String, dynamic>) 
+        userId: json['userId'] != null
+            ? UserInfo.fromJson(json['userId'] as Map<String, dynamic>)
             : null,
         orderItems: (json['orderItems'] as List<dynamic>?)
                 ?.map((item) {
@@ -396,6 +432,19 @@ class OrderModel {
                 })
                 .where((item) => item != null)
                 .cast<StatusTimeline>()
+                .toList() ??
+            [],
+        deliveryProof: (json['deliveryProof'] as List<dynamic>?) // 👈 Parse deliveryProof
+                ?.map((item) {
+                  try {
+                    return DeliveryProof.fromJson(item as Map<String, dynamic>);
+                  } catch (e) {
+                    print('Error parsing delivery proof: $e');
+                    return null;
+                  }
+                })
+                .where((item) => item != null)
+                .cast<DeliveryProof>()
                 .toList() ??
             [],
         totalAmount: _parseDouble(json['totalAmount']),
@@ -425,6 +474,111 @@ class OrderModel {
     return 0.0;
   }
 }
+
+
+
+// class OrderModel {
+//   final DeliveryAddress? deliveryAddress;
+//   final String id;
+//   final UserInfo? userId;
+//   final List<OrderItem> orderItems;
+//   final List<StatusTimeline> statusTimeline;
+//   final double totalAmount;
+//   final String notes;
+//   final String voiceNoteUrl;
+//   final String paymentMethod;
+//   final String status;
+//   final String assignedRider;
+//   final String assignedRiderStatus;
+//   final String? transactionId;
+//   final String paymentStatus;
+//   final String? razorpayOrder;
+//   final String createdAt;
+//   final String updatedAt;
+
+//   OrderModel({
+//     this.deliveryAddress,
+//     required this.id,
+//     this.userId,
+//     required this.orderItems,
+//     required this.statusTimeline,
+//     required this.totalAmount,
+//     required this.notes,
+//     required this.voiceNoteUrl,
+//     required this.paymentMethod,
+//     required this.status,
+//     required this.assignedRider,
+//     required this.assignedRiderStatus,
+//     this.transactionId,
+//     required this.paymentStatus,
+//     this.razorpayOrder,
+//     required this.createdAt,
+//     required this.updatedAt,
+//   });
+
+//   factory OrderModel.fromJson(Map<String, dynamic> json) {
+//     try {
+//       return OrderModel(
+//         deliveryAddress: json['deliveryAddress'] != null 
+//             ? DeliveryAddress.fromJson(json['deliveryAddress'] as Map<String, dynamic>) 
+//             : null,
+//         id: json['_id']?.toString() ?? '',
+//         userId: json['userId'] != null 
+//             ? UserInfo.fromJson(json['userId'] as Map<String, dynamic>) 
+//             : null,
+//         orderItems: (json['orderItems'] as List<dynamic>?)
+//                 ?.map((item) {
+//                   try {
+//                     return OrderItem.fromJson(item as Map<String, dynamic>);
+//                   } catch (e) {
+//                     print('Error parsing order item: $e');
+//                     return null;
+//                   }
+//                 })
+//                 .where((item) => item != null)
+//                 .cast<OrderItem>()
+//                 .toList() ??
+//             [],
+//         statusTimeline: (json['statusTimeline'] as List<dynamic>?)
+//                 ?.map((item) {
+//                   try {
+//                     return StatusTimeline.fromJson(item as Map<String, dynamic>);
+//                   } catch (e) {
+//                     print('Error parsing status timeline: $e');
+//                     return null;
+//                   }
+//                 })
+//                 .where((item) => item != null)
+//                 .cast<StatusTimeline>()
+//                 .toList() ??
+//             [],
+//         totalAmount: _parseDouble(json['totalAmount']),
+//         notes: json['notes']?.toString() ?? '',
+//         voiceNoteUrl: json['voiceNoteUrl']?.toString() ?? '',
+//         paymentMethod: json['paymentMethod']?.toString() ?? '',
+//         status: json['status']?.toString() ?? '',
+//         assignedRider: json['assignedRider']?.toString() ?? '',
+//         assignedRiderStatus: json['assignedRiderStatus']?.toString() ?? '',
+//         transactionId: json['transactionId']?.toString(),
+//         paymentStatus: json['paymentStatus']?.toString() ?? '',
+//         razorpayOrder: json['razorpayOrder']?.toString(),
+//         createdAt: json['createdAt']?.toString() ?? '',
+//         updatedAt: json['updatedAt']?.toString() ?? '',
+//       );
+//     } catch (e) {
+//       print('Error parsing OrderModel: $e');
+//       rethrow;
+//     }
+//   }
+
+//   static double _parseDouble(dynamic value) {
+//     if (value == null) return 0.0;
+//     if (value is double) return value;
+//     if (value is int) return value.toDouble();
+//     if (value is String) return double.tryParse(value) ?? 0.0;
+//     return 0.0;
+//   }
+// }
 
 class DeliveryAddress {
   final String house;

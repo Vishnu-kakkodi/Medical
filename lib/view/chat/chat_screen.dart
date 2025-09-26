@@ -341,13 +341,13 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                         ),
                         Row(
                           children: [
-                            Text(
-                              chatProvider.isConnected ? 'Online' : 'Connecting...',
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: chatProvider.isConnected ? Colors.green : Colors.orange,
-                              ),
-                            ),
+                            // Text(
+                            //   chatProvider.isConnected ? 'Online' : 'Connecting...',
+                            //   style: TextStyle(
+                            //     fontSize: 14,
+                            //     color: chatProvider.isConnected ? Colors.green : Colors.orange,
+                            //   ),
+                            // ),
                             if (orderProvider.hasOrders) ...[
                               const Text(' • ', style: TextStyle(color: Colors.grey)),
                               Text(
@@ -748,7 +748,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
               ),
             ]
           : [
-              _buildAvatar(isCurrentUser),
+              // _buildAvatar(isCurrentUser),
               const SizedBox(width: 8),
               Expanded(
                 child: _buildMessageContent(message, isCurrentUser),
@@ -808,7 +808,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                 ),
               ),
               const SizedBox(width: 8),
-              _buildAvatar(isCurrentUser),
+              // _buildAvatar(isCurrentUser),
             ],
           ),
         const SizedBox(height: 4),
