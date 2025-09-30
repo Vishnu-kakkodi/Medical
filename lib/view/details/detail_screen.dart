@@ -729,10 +729,12 @@ class _DetailScreenState extends State<DetailScreen>
   // Define available status tabs based on your business logic
   final List<OrderStatusType> _statusTabs = [
     OrderStatusType.all,
-    OrderStatusType.pending,
+        OrderStatusType.assigned,
+
+    // OrderStatusType.pending,
     OrderStatusType.accepted,
     OrderStatusType.pickedUp,
-    OrderStatusType.delivered,
+    OrderStatusType.completed,
     OrderStatusType.cancelled,
   ];
 
@@ -821,9 +823,9 @@ class _DetailScreenState extends State<DetailScreen>
   void _handleOrderTap(OrderModel order) {
     print('Order tapped: ${order.id}, Status: ${order.status}');
 
-    switch (order.status.toLowerCase()) {
-      case 'accepted':
-        _showConfirmOrderModal(order.id);
+    switch (order.assignedRiderStatus.toLowerCase()) {
+      case 'assigned':
+        _navigateToOrderModal(order.id);
         break;
       case 'picked':
       case 'pickedup':
@@ -832,8 +834,8 @@ class _DetailScreenState extends State<DetailScreen>
       case 'delivered':
         _navigateToImageUpload(order.id, order.deliveryProof.length);
         break;
-      case 'pending':
-        _navigateToOrderModal(order.id);
+      case 'accepted':
+        _showConfirmOrderModal(order.id);
         break;
       default:
         _showError('No action available for ${order.status} status');
@@ -1246,7 +1248,7 @@ class _DetailScreenState extends State<DetailScreen>
       Column(
         crossAxisAlignment: CrossAxisAlignment.start, // ✅ Align left properly
         children: [
-          if(order.status=='Pending')
+          if(order.assignedRiderStatus=='Assigned')
           Consumer<NewOrderProvider>(
             builder: (context, provider, child) {
               final order =
@@ -1324,7 +1326,7 @@ class _DetailScreenState extends State<DetailScreen>
                     ),
                   ),
                   child: Text(
-                    order.status,
+                    order.assignedRiderStatus,
                     style: TextStyle(
                       color: provider.getStatusColor(order.status),
                       fontSize: 12,

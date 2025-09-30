@@ -301,7 +301,7 @@ class NewOrderProvider extends ChangeNotifier {
 
   // Get pending orders with multiple possible status values
   List<NewOrderItem> get pendingOrders {
-    const pendingStatuses = ['Pending', 'pending', 'PENDING', 'Assigned', 'New'];
+    const pendingStatuses = ['Pending', 'pending', 'PENDING', 'Assigned', 'New', 'Accepted'];
     return _newOrders.where((orderItem) => 
       pendingStatuses.contains(orderItem.order.status)
     ).toList();
@@ -378,8 +378,12 @@ class NewOrderProvider extends ChangeNotifier {
         orderId,
         newStatus,
       );
+                            print("444444444444444444444444444444444");
+
 
       if (response != null) {
+                              print("333333333333333333333333333");
+
         _updateMessage = response.message;
         
         // Update local order status
@@ -419,7 +423,11 @@ class NewOrderProvider extends ChangeNotifier {
         }
 
         _setUpdateOrderState(UpdateOrderState.success);
+                      print("222222222222222222222222222222222222");
+
         notifyListeners(); // Notify to update UI
+              print("1111111111111111111111111");
+
         return true;
       } else {
         _updateMessage = 'Failed to update order status. Please try again.';

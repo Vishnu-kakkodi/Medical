@@ -180,7 +180,7 @@ class StatusService {
       final token = await SharedPreferenceService.getToken();
       
       final url = Uri.parse(
-        '${ApiConstant.baseUrl}api/rider/orders/$riderId?status=$status'
+        '${ApiConstant.baseUrl}api/rider/orders/$riderId?assignedRiderStatus=$status'
       );
       
       final headers = {

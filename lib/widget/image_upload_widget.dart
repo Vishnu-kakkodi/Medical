@@ -189,13 +189,7 @@ class _ImageUploadWidgetState extends State<ImageUploadWidget> {
           _selectedImage = null;
         });
 
-    //         Navigator.pushReplacement(
-    //   context,
-    //   MaterialPageRoute(
-    //     builder: (context) => DetailScreen(
-    //     ),
-    //   ),
-    // );
+Navigator.pop(context);
         
         // Call success callback
         // if (widget.onUploadSuccess != null) {

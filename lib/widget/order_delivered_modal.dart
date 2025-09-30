@@ -3428,7 +3428,13 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
+          onPressed: (){
+                Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => const NavbarScreen()), // your first screen
+      (Route<dynamic> route) => false, // remove all previous routes
+    );
+          },
         ),
         title: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

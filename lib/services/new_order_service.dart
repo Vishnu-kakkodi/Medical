@@ -177,6 +177,7 @@ class NewOrderService {
   static Future<NewOrderResponse?> getNewOrders(String riderId) async {
     try {
       final url = ApiConstant.getNewOrder(riderId);
+      print("Url Printing $url");
       final token = await SharedPreferenceService.getToken();
 
       final headers = {
