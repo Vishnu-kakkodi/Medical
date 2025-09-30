@@ -899,6 +899,9 @@ void initState() {
     });
 
     try {
+
+      print('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb$baseUrl');
+      print('riderrrrrrrrrrrrrrrrrrridddddddddddddddddddd$riderid');
       final response = await http.get(
         Uri.parse('$baseUrl/acceptedorders/${riderid.toString()}'),
         headers: {
@@ -907,6 +910,11 @@ void initState() {
           // 'Authorization': 'Bearer $token',
         },
       );
+
+
+            print('tttttttttttttttttttttttttttttttttttt${response.statusCode}');
+            print('kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk${response.body}');
+
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);

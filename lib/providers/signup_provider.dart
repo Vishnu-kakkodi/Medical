@@ -192,6 +192,7 @@ class SignupProvider extends ChangeNotifier {
     required String phone,
     required String password,
     required String drivingLicensePath,
+    required String profileImage,
   }) async {
     try {
       _setLoading(true);
@@ -211,6 +212,7 @@ class SignupProvider extends ChangeNotifier {
         phone: phone.trim(),
         password: password,
         drivingLicensePath: drivingLicensePath,
+        profileImage: profileImage
       );
 
       _signupResponse = await _signupService.signupRider(request);

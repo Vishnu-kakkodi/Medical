@@ -112,6 +112,7 @@ class SignupRequest {
   final String phone;
   final String password;
   final String drivingLicensePath;
+  final String profileImage;
 
   SignupRequest({
     required this.name,
@@ -119,6 +120,7 @@ class SignupRequest {
     required this.phone,
     required this.password,
     required this.drivingLicensePath,
+    required this.profileImage
   });
 
   Map<String, String> toMap() {
@@ -127,6 +129,7 @@ class SignupRequest {
       'email': email,
       'phone': phone,
       'password': password,
+      'profileImage':profileImage,
     };
   }
 }
@@ -178,6 +181,7 @@ class RiderData {
   final String email;
   final String phone;
   final String drivingLicense;
+  final String profileImage;
   final double wallet;
   final double deliveryCharge;
   final String status;
@@ -186,12 +190,14 @@ class RiderData {
   final String createdAt;
   final String updatedAt;
 
+
   RiderData({
     required this.id,
     required this.name,
     required this.email,
     required this.phone,
     required this.drivingLicense,
+    required this.profileImage,
     required this.wallet,
     required this.deliveryCharge,
     required this.status,
@@ -215,6 +221,7 @@ class RiderData {
       accountDetails: json['accountDetails'] ?? [],
       createdAt: json['createdAt'] ?? '',
       updatedAt: json['updatedAt'] ?? '',
+      profileImage: json['profileImage'],
     );
   }
 
@@ -232,6 +239,7 @@ class RiderData {
       'accountDetails': accountDetails,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
+      'profileImage':profileImage
     };
   }
 }

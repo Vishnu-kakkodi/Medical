@@ -159,6 +159,20 @@ class SignupService {
         return SignupResponse.error('Driving license file not found');
       }
 
+
+
+
+       if (File(request.profileImage).existsSync()) {
+        var file = await http.MultipartFile.fromPath(
+          'profileImage',
+          request.drivingLicensePath,
+          contentType: MediaType('image', 'jpeg'),
+        );
+        requestMultipart.files.add(file);
+      } else {
+        return SignupResponse.error('Driving license file not found');
+      }
+
       // Set headers
       requestMultipart.headers.addAll({
         'Content-Type': 'multipart/form-data',
@@ -176,6 +190,9 @@ class SignupService {
       if (response.statusCode == 200 || response.statusCode == 201) {
         try {
           var jsonResponse = json.decode(response.body);
+
+
+
           
           // Check if the response contains the expected success indicators
           if (jsonResponse['message'] != null && 

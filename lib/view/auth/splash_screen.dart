@@ -146,6 +146,7 @@ void initState() {
       final loginProvider = context.read<LoginProvider>();
 
       final success = await loginProvider.login(
+        context,
         _phoneController.text.trim(),
         _passwordController.text.trim(),
       );

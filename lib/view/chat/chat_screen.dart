@@ -12,7 +12,7 @@ class ChatScreen extends StatefulWidget {
   final String userId;
   final String riderId;
   final String chatPartnerName;
-  final String currentUserType; // "user" or "rider"
+  final String currentUserType; 
   
   const ChatScreen({
     super.key,

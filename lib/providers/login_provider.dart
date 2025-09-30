@@ -14,13 +14,13 @@ class LoginProvider extends ChangeNotifier {
   String get errorMessage => _errorMessage;
   RiderModel? get rider => _rider;
 
-  Future<bool> login(String phone, String password) async {
+  Future<bool> login(BuildContext context, String phone, String password) async {
     _loginState = LoginState.loading;
     _errorMessage = '';
     notifyListeners();
 
     try {
-      final loginResponse = await LoginService.login(phone, password);
+      final loginResponse = await LoginService.login(context,phone, password);
       
       if (loginResponse != null) {
         _rider = loginResponse.rider;
