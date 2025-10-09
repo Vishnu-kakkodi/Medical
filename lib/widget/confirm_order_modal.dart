@@ -28,20 +28,19 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
   String riderid = '';
   static const String baseUrl = "http://31.97.206.144:7021/api/rider";
 
-@override
-void initState() {
-  super.initState();
-  _resetState();
+  @override
+  void initState() {
+    super.initState();
+    _resetState();
 
-  // Run async tasks in sequence after the first frame
-  WidgetsBinding.instance.addPostFrameCallback((_) async {
-    await _loadRiderData();     // ✅ first complete this
-    await _loadOrderDetails();  // ✅ then only call order details
-  });
-}
+    // Run async tasks in sequence after the first frame
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _loadRiderData(); // ✅ first complete this
+      await _loadOrderDetails(); // ✅ then only call order details
+    });
+  }
 
-
-    Future<void> _loadRiderData() async {
+  Future<void> _loadRiderData() async {
     final rider = await SharedPreferenceService.getRiderData();
     if (rider != null) {
       setState(() {
@@ -61,7 +60,7 @@ void initState() {
   @override
   void didUpdateWidget(ConfirmOrderModal oldWidget) {
     super.didUpdateWidget(oldWidget);
-    
+
     if (oldWidget.orderId != widget.orderId) {
       _resetState();
       _loadOrderDetails();
@@ -75,7 +74,6 @@ void initState() {
     });
 
     try {
-
       print('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb$baseUrl');
       print('riderrrrrrrrrrrrrrrrrrridddddddddddddddddddd$riderid');
       final response = await http.get(
@@ -87,24 +85,23 @@ void initState() {
         },
       );
 
-
-            print('tttttttttttttttttttttttttttttttttttt${response.statusCode}');
-            print('kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk${response.body}');
-
+      print('tttttttttttttttttttttttttttttttttttt${response.statusCode}');
+      print('kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk${response.body}');
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-        
+
         // Check if the response contains accepted orders
         if (responseData.containsKey('acceptedOrders')) {
-          final List<dynamic> acceptedOrdersList = responseData['acceptedOrders'];
-          
+          final List<dynamic> acceptedOrdersList =
+              responseData['acceptedOrders'];
+
           // Find the order with matching ID
           final orderData = acceptedOrdersList.firstWhere(
             (order) => order['order']['_id'] == widget.orderId,
             orElse: () => null,
           );
-          
+
           if (orderData != null) {
             currentOrder = AcceptedOrder.fromJson(orderData);
           } else {
@@ -145,14 +142,14 @@ void initState() {
       print('=== LOCATION DEBUG INFO ===');
       print('Location object type: ${location.runtimeType}');
       print('Location object: $location');
-      
+
       try {
         if (location != null) {
           var coords = location.coordinates ?? location.cordinates;
           print('Location coordinates: $coords');
-          
-          try { 
-            print('Location toString: ${location.toString()}'); 
+
+          try {
+            print('Location toString: ${location.toString()}');
           } catch (_) {}
         }
       } catch (e) {
@@ -161,7 +158,7 @@ void initState() {
       print('===========================');
 
       List<dynamic>? coords = location?.coordinates ?? location?.cordinates;
-      
+
       if (coords != null && coords.length >= 2) {
         final double latitude = coords[1].toDouble();
         final double longitude = coords[0].toDouble();
@@ -222,7 +219,9 @@ void initState() {
         }
       } else {
         print('Invalid coordinates: $coords');
-        _showErrorSnackbar('Location coordinates are not available or invalid.');
+        _showErrorSnackbar(
+          'Location coordinates are not available or invalid.',
+        );
       }
     } catch (e) {
       print('Failed to open Google Maps: $e');
@@ -298,6 +297,18 @@ void initState() {
   Widget build(BuildContext context) {
     print('Order ID: ${widget.orderId}');
 
+    double _calculateTotalFromItems() {
+      if (currentOrder == null) return 0.0;
+
+      double total = 0.0;
+      for (var item in currentOrder!.order.orderItems) {
+        // Calculate: price × quantity for each item
+        total += (item.medicineId.mrp * item.quantity);
+      }
+
+      return total;
+    }
+
     if (_isLoading) {
       return Scaffold(
         body: Container(
@@ -319,10 +330,7 @@ void initState() {
               SizedBox(height: 16),
               Text(
                 errorMessage!,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey[600],
-                ),
+                style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 16),
@@ -341,10 +349,7 @@ void initState() {
         body: const Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(height: 16),
-              CircularProgressIndicator(),
-            ],
+            children: [SizedBox(height: 16), CircularProgressIndicator()],
           ),
         ),
       );
@@ -396,28 +401,29 @@ void initState() {
           Positioned(
             top: MediaQuery.of(context).padding.top + 60,
             left: 16,
-            child:GestureDetector(
-  onTap: () {
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (context) => const NavbarScreen()), // your first screen
-      (Route<dynamic> route) => false, // remove all previous routes
-    );
-  },
-  child: Container(
-    padding: const EdgeInsets.all(9),
-    decoration: BoxDecoration(
-      color: Colors.white.withOpacity(0.9),
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: const Icon(
-      Icons.arrow_back_ios,
-      color: Colors.black,
-      size: 18,
-    ),
-  ),
-)
-
+            child: GestureDetector(
+              onTap: () {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const NavbarScreen(),
+                  ), // your first screen
+                  (Route<dynamic> route) => false, // remove all previous routes
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(9),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.9),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(
+                  Icons.arrow_back_ios,
+                  color: Colors.black,
+                  size: 18,
+                ),
+              ),
+            ),
           ),
 
           // Order Details button (floating on map)
@@ -425,10 +431,7 @@ void initState() {
             bottom: MediaQuery.of(context).size.height * 0.55,
             left: MediaQuery.of(context).size.width / 2 - 60,
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20,
-                vertical: 10,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(20),
@@ -501,8 +504,17 @@ void initState() {
                                   color: Colors.grey[600],
                                 ),
                               ),
+
+                              // Text(
+                              //   'Total: ₹${order.order.totalAmount}',
+                              //   style: const TextStyle(
+                              //     fontSize: 14,
+                              //     fontWeight: FontWeight.w600,
+                              //     color: Color(0xFF5931DD),
+                              //   ),
+                              // ),
                               Text(
-                                'Total: ₹${order.order.totalAmount}',
+                                'Total: ₹${_calculateTotalFromItems().toStringAsFixed(2)}',
                                 style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
@@ -578,29 +590,27 @@ void initState() {
                                         width: 50,
                                         height: 50,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
                                         ),
                                         child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          child: item
-                                                  .medicineId
-                                                  .images
-                                                  .isNotEmpty
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                          child:
+                                              item.medicineId.images.isNotEmpty
                                               ? Image.network(
-                                                  item
-                                                      .medicineId
-                                                      .images
-                                                      .first,
+                                                  item.medicineId.images.first,
                                                   fit: BoxFit.cover,
-                                                  errorBuilder: (
-                                                    context,
-                                                    error,
-                                                    stackTrace,
-                                                  ) {
-                                                    return _buildErrorImage();
-                                                  },
+                                                  errorBuilder:
+                                                      (
+                                                        context,
+                                                        error,
+                                                        stackTrace,
+                                                      ) {
+                                                        return _buildErrorImage();
+                                                      },
                                                 )
                                               : _buildErrorImage(),
                                         ),
@@ -664,8 +674,7 @@ void initState() {
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     crossAxisAlignment:

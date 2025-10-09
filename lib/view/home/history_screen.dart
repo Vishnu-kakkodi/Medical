@@ -126,7 +126,7 @@
 // // //               ),
 // // //               child: Column(
 // // //                 children: [
-             
+
 // // //                   Container(
 // // //                     color: Colors.grey.withOpacity(0.05),
 // // //                     child: Column(
@@ -444,23 +444,6 @@
 // // //   }
 // // // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // // import 'package:flutter/material.dart';
 // // import 'package:provider/provider.dart';
 // // import 'package:medical_delivery_app/providers/history_provider.dart';
@@ -742,9 +725,9 @@
 // //                 ),
 // //               ],
 // //             ),
-            
+
 // //             const SizedBox(height: 8),
-            
+
 // //             // Time and Amount Row
 // //             Row(
 // //               children: [
@@ -774,9 +757,9 @@
 // //                 ),
 // //               ],
 // //             ),
-            
+
 // //             const SizedBox(height: 8),
-            
+
 // //             // Address Row
 // //             Row(
 // //               children: [
@@ -811,9 +794,9 @@
 // //                 ),
 // //               ],
 // //             ),
-            
+
 // //             const SizedBox(height: 12),
-            
+
 // //             // Order Items Summary
 // //             Container(
 // //               padding: const EdgeInsets.all(12),
@@ -842,15 +825,15 @@
 // //                       ),
 // //                     ],
 // //                   ),
-                  
+
 // //                   if (order.orderItems.isNotEmpty) ...[
 // //                     const SizedBox(height: 8),
 // //                     const Divider(height: 1),
 // //                     const SizedBox(height: 8),
-                    
+
 // //                     // Show first few items
 // //                     ...order.orderItems.take(3).map((item) => _buildOrderItem(item, provider)),
-                    
+
 // //                     if (order.orderItems.length > 3) ...[
 // //                       const SizedBox(height: 4),
 // //                       Text(
@@ -863,7 +846,7 @@
 // //                       ),
 // //                     ],
 // //                   ],
-                  
+
 // //                   // Payment Status
 // //                   const SizedBox(height: 8),
 // //                   Container(
@@ -910,7 +893,7 @@
 // //                 ],
 // //               ),
 // //             ),
-            
+
 // //             // Voice note indicator
 // //             if (provider.hasVoiceNote(order)) ...[
 // //               const SizedBox(height: 8),
@@ -984,19 +967,6 @@
 // //     );
 // //   }
 // // }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // // ignore_for_file: deprecated_member_use
 
@@ -1278,9 +1248,9 @@
 // //                 // ),
 // //               ],
 // //             ),
-            
+
 // //             const SizedBox(height: 8),
-            
+
 // //             // Time and Amount Row
 // //             Row(
 // //               children: [
@@ -1310,9 +1280,9 @@
 // //                 ),
 // //               ],
 // //             ),
-            
+
 // //             const SizedBox(height: 8),
-            
+
 // //             // Address Row
 // //             Row(
 // //               children: [
@@ -1335,7 +1305,7 @@
 // //                     ],
 // //                   ),
 // //                 ),
-               
+
 // //                ],
 // //             ),
 // //            SizedBox(height: 15,),
@@ -1345,9 +1315,9 @@
 // //                 Icon(Icons.keyboard_arrow_down,size: 27,)
 // //               ],
 // //             ),
-            
+
 // //             const SizedBox(height: 12),
-            
+
 // //             // // Order Items Summary
 // //             // Container(
 // //             //   padding: const EdgeInsets.all(12),
@@ -1376,16 +1346,16 @@
 // //             //           ),
 // //             //         ],
 // //             //       ),
-                  
+
 // //             //       if (order.orderItems.isNotEmpty) ...[
 // //             //         const SizedBox(height: 8),
 // //             //         const Divider(height: 1),
 // //             //         const SizedBox(height: 8),
-                    
+
 // //             //         // Show first few items - only show images for previous orders
-// //             //         ...order.orderItems.take(3).map((item) => 
+// //             //         ...order.orderItems.take(3).map((item) =>
 // //             //             _buildOrderItem(item, provider, showImages: !isActive)),
-                    
+
 // //             //         if (order.orderItems.length > 3) ...[
 // //             //           const SizedBox(height: 4),
 // //             //           Text(
@@ -1398,7 +1368,7 @@
 // //             //           ),
 // //             //         ],
 // //             //       ],
-                  
+
 // //             //       // Payment Status
 // //             //       const SizedBox(height: 8),
 // //             //       Container(
@@ -1445,7 +1415,7 @@
 // //             //     ],
 // //             //   ),
 // //             // ),
-            
+
 // //             // Voice note indicator
 // //             if (provider.hasVoiceNote(order)) ...[
 // //               const SizedBox(height: 8),
@@ -1541,18 +1511,6 @@
 // //     );
 // //   }
 // // }
-
-
-
-
-
-
-
-
-
-
-
-
 
 // import 'package:flutter/material.dart';
 // import 'package:medical_delivery_app/view/notifications/notification_screen.dart';
@@ -1831,9 +1789,9 @@
 //                 )
 //               ],
 //             ),
-            
+
 //             const SizedBox(height: 8),
-            
+
 //             // Time and Amount Row
 //             Row(
 //               children: [
@@ -1863,9 +1821,9 @@
 //                 ),
 //               ],
 //             ),
-            
+
 //             const SizedBox(height: 8),
-            
+
 //             // Address Row
 //             Row(
 //               children: [
@@ -1890,9 +1848,9 @@
 //                 ),
 //               ],
 //             ),
-            
+
 //             const SizedBox(height: 15),
-            
+
 //             // Expand/Collapse Button
 //             GestureDetector(
 //               onTap: () => _toggleOrderExpansion(order.id),
@@ -1907,7 +1865,7 @@
 //                 ],
 //               ),
 //             ),
-            
+
 //             // Expandable Details Section
 //             AnimatedContainer(
 //               duration: const Duration(milliseconds: 300),
@@ -1922,11 +1880,11 @@
 
 //   Widget _buildExpandedDetails(OrderModel order, HistoryProvider provider, bool isActive) {
 //     final totalItems = provider.getTotalItemsCount(order.orderItems);
-    
+
 //     return Column(
 //       children: [
 //         const SizedBox(height: 12),
-        
+
 //         // Order Items Summary
 //         Container(
 //           padding: const EdgeInsets.all(12),
@@ -1955,17 +1913,17 @@
 //                   ),
 //                 ],
 //               ),
-              
+
 //               if (order.orderItems.isNotEmpty) ...[
 //                 const SizedBox(height: 8),
 //                 const Divider(height: 1),
 //                 const SizedBox(height: 8),
-                
+
 //                 // Show all items with images
-//                 ...order.orderItems.map((item) => 
+//                 ...order.orderItems.map((item) =>
 //                     _buildOrderItem(item, provider, showImages: true)),
 //               ],
-              
+
 //               // Billing Details if available
 //               if (order.billingDetails != null) ...[
 //                 const SizedBox(height: 12),
@@ -1973,7 +1931,7 @@
 //                 const SizedBox(height: 8),
 //                 _buildBillingDetails(order.billingDetails!, provider),
 //               ],
-              
+
 //               // Payment Status
 //               const SizedBox(height: 8),
 //               Container(
@@ -2020,7 +1978,7 @@
 //             ],
 //           ),
 //         ),
-        
+
 //         // Voice note indicator
 //         if (provider.hasVoiceNote(order)) ...[
 //           const SizedBox(height: 8),
@@ -2183,19 +2141,7 @@
 //   }
 // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+// ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/view/notifications/notification_screen.dart';
@@ -2241,7 +2187,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          onPressed: (){},
+          onPressed: () {},
           icon: const Icon(Icons.history, color: Colors.black, size: 20),
         ),
         title: const Text(
@@ -2258,7 +2204,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
             padding: const EdgeInsets.all(8.0),
             child: GestureDetector(
               onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context)=>NotificationScreen()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => NotificationScreen()),
+                );
               },
               child: Container(
                 width: 40,
@@ -2310,11 +2259,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(
-                    Icons.error_outline,
-                    color: Colors.red,
-                    size: 60,
-                  ),
+                  const Icon(Icons.error_outline, color: Colors.red, size: 60),
                   const SizedBox(height: 16),
                   Text(
                     'Error: ${historyProvider.errorMessage}',
@@ -2353,8 +2298,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    ...historyProvider.activeOrders.map((order) =>
-                        _buildOrderCard(order, historyProvider, isActive: true)),
+                    ...historyProvider.activeOrders.map(
+                      (order) => _buildOrderCard(
+                        order,
+                        historyProvider,
+                        isActive: true,
+                      ),
+                    ),
                     const SizedBox(height: 24),
                   ],
 
@@ -2369,8 +2319,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    ...historyProvider.previousOrders.map((order) =>
-                        _buildOrderCard(order, historyProvider, isActive: false)),
+                    ...historyProvider.previousOrders.map(
+                      (order) => _buildOrderCard(
+                        order,
+                        historyProvider,
+                        isActive: false,
+                      ),
+                    ),
                   ],
 
                   // Empty state
@@ -2380,11 +2335,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     const Center(
                       child: Column(
                         children: [
-                          Icon(
-                            Icons.history,
-                            size: 80,
-                            color: Colors.grey,
-                          ),
+                          Icon(Icons.history, size: 80, color: Colors.grey),
                           SizedBox(height: 16),
                           Text(
                             'No order history found',
@@ -2397,10 +2348,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           SizedBox(height: 8),
                           Text(
                             'Your completed and active orders will appear here',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.grey,
-                            ),
+                            style: TextStyle(fontSize: 14, color: Colors.grey),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -2416,399 +2364,423 @@ class _HistoryScreenState extends State<HistoryScreen> {
     );
   }
 
+  Widget _buildOrderCard(
+    OrderModel order,
+    HistoryProvider provider, {
+    required bool isActive,
+  }) {
+    final latestStatus = provider.getLatestStatus(order.statusTimeline);
+    final totalItems = provider.getTotalItemsCount(order.orderItems);
+    final pharmacyName = provider.getPharmacyName(order);
+    final isExpanded = expandedOrders.contains(order.id);
 
-
-
-  Widget _buildOrderCard(OrderModel order, HistoryProvider provider,
-    {required bool isActive}) {
-  final latestStatus = provider.getLatestStatus(order.statusTimeline);
-  final totalItems = provider.getTotalItemsCount(order.orderItems);
-  final pharmacyName = provider.getPharmacyName(order);
-  final isExpanded = expandedOrders.contains(order.id);
-
-  return Container(
-    margin: const EdgeInsets.only(bottom: 12),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      border: Border.all(color: const Color.fromARGB(255, 186, 186, 186)),
-      borderRadius: BorderRadius.circular(12),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.grey.withOpacity(0.1),
-          blurRadius: 8,
-          offset: const Offset(0, 2),
-        ),
-      ],
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Left side: Circle -> Dotted Line -> Location
-              Column(
-                children: [
-                  // Top Circle
-                  Container(
-                    width: 18,
-                    height: 18,
-                    decoration: BoxDecoration(
-                      color: provider.getOrderStatusColor(
-                          latestStatus?.status ?? 'pending'),
-                      shape: BoxShape.circle,
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color.fromARGB(255, 186, 186, 186)),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.1),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Left side: Circle -> Dotted Line -> Location
+                Column(
+                  children: [
+                    // Top Circle
+                    Container(
+                      width: 18,
+                      height: 18,
+                      decoration: BoxDecoration(
+                        color: provider.getOrderStatusColor(
+                          latestStatus?.status ?? 'pending',
+                        ),
+                        shape: BoxShape.circle,
+                      ),
                     ),
-                  ),
-                  // Dotted Line
-                  Container(
-                    margin: const EdgeInsets.symmetric(vertical: 4),
-                    height: 30,
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        return Flex(
-                          direction: Axis.vertical,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: List.generate(
-                            8,
-                            (index) => Container(
-                              width: 2,
-                              height: 3,
-                              color: Colors.grey.shade400,
+                    // Dotted Line
+                    Container(
+                      margin: const EdgeInsets.symmetric(vertical: 4),
+                      height: 30,
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          return Flex(
+                            direction: Axis.vertical,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: List.generate(
+                              8,
+                              (index) => Container(
+                                width: 2,
+                                height: 3,
+                                color: Colors.grey.shade400,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    // Bottom Location Icon
+                    const Icon(
+                      Icons.location_on_outlined,
+                      size: 18,
+                      color: Colors.blue,
+                    ),
+                  ],
+                ),
+                const SizedBox(width: 12),
+
+                // Right side details
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Pharmacy Row
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              pharmacyName ?? 'Unknown Pharmacy',
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
-                        );
-                      },
-                    ),
+
+                          // Earned Amount Box
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade200,
+                              borderRadius: BorderRadius.circular(9),
+                            ),
+                            child: Text(
+                              order.billingDetails?.totalPaid ??
+                                  order.totalAmount.toString(),
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black87,
+                              ),
+                            ),
+
+                            // child: Text(
+                            //   provider.formatCurrency(order.totalAmount),
+                            //   style: const TextStyle(
+                            //     fontSize: 14,
+                            //     fontWeight: FontWeight.w500,
+                            //     color: Colors.black87,
+                            //   ),
+                            // ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      // Time Row
+                      Text(
+                        provider.getFormattedDate(order.createdAt),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    //    Text(
+                    //  order.createdAt.toString(),
+                    //     style: const TextStyle(
+                    //       fontSize: 12,
+                    //       color: Colors.grey,
+                    //     ),
+                    //   ),
+                      const SizedBox(height: 8),
+                      // Address
+                      Text(
+                        order.deliveryAddress.fullAddress,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: Colors.black,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                   ),
-                  // Bottom Location Icon
-                  const Icon(
-                    Icons.location_on_outlined,
-                    size: 18,
-                    color: Colors.blue,
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 15),
+
+            // Expand/Collapse Button
+            GestureDetector(
+              onTap: () => _toggleOrderExpansion(order.id),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AnimatedRotation(
+                    turns: isExpanded ? 0.5 : 0.0,
+                    duration: const Duration(milliseconds: 200),
+                    child: const Icon(Icons.keyboard_arrow_down, size: 27),
                   ),
                 ],
               ),
-              const SizedBox(width: 12),
+            ),
 
-              // Right side details
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            // Expandable Details Section
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              height: isExpanded ? null : 0,
+              child: isExpanded
+                  ? _buildExpandedDetails(order, provider, isActive)
+                  : null,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildExpandedDetails(
+    OrderModel order,
+    HistoryProvider provider,
+    bool isActive,
+  ) {
+    final totalItems = provider.getTotalItemsCount(order.orderItems);
+
+    return Column(
+      children: [
+        const SizedBox(height: 12),
+
+        // Order Items Summary
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.grey.withOpacity(0.05),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    '$totalItems item${totalItems > 1 ? 's' : ''}',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  Text(
+                    provider.getPaymentMethodDisplay(order.paymentMethod),
+                    style: const TextStyle(fontSize: 12, color: Colors.grey),
+                  ),
+                ],
+              ),
+
+              if (order.orderItems.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                const Divider(height: 1),
+                const SizedBox(height: 8),
+
+                // Show all items with images
+                ...order.orderItems.map(
+                  (item) => _buildOrderItem(item, provider, showImages: true),
+                ),
+              ],
+
+              // Always show billing details section
+              const SizedBox(height: 12),
+              const Divider(height: 1),
+              const SizedBox(height: 8),
+
+              // Billing Details - Always displayed
+              if (order.billingDetails != null)
+                _buildBillingDetails(order.billingDetails!, provider)
+              else
+                // Fallback billing display if billingDetails is null
+                _buildFallbackBillingDetails(order, provider),
+
+              // Payment Status
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF0F9F0),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: const Color(0xFFE0F2E0), width: 1),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Pharmacy Row
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-
-
-                        Expanded(
-                          child: Text(
-                            pharmacyName ?? 'Unknown Pharmacy',
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-
-
-
-                        // Earned Amount Box
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade200,
-                            borderRadius: BorderRadius.circular(9),
-                          ),
-                          child: Text(
-                            provider.formatCurrency(order.totalAmount),
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.black87,
-                            ),
-                          ),
-                        ),
-                      ],
+                    Container(
+                      width: 16,
+                      height: 16,
+                      decoration: const BoxDecoration(
+                        color: Colors.green,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.check,
+                        color: Colors.white,
+                        size: 10,
+                      ),
                     ),
-                    const SizedBox(height: 4),
-                    // Time Row
+                    const SizedBox(width: 8),
                     Text(
-                      provider.getFormattedDate(order.createdAt),
-                      style: const TextStyle(fontSize: 12, color: Colors.grey),
-                    ),
-                    const SizedBox(height: 8),
-                    // Address
-                    Text(
-                      order.deliveryAddress.street,
+                      'Bill Paid Through ${provider.getPaymentMethodDisplay(order.paymentMethod)}',
                       style: const TextStyle(
-                          fontSize: 14, color: Colors.black),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black,
+                      ),
                     ),
                   ],
                 ),
               ),
             ],
           ),
+        ),
 
-          const SizedBox(height: 15),
-
-          // Expand/Collapse Button
-          GestureDetector(
-            onTap: () => _toggleOrderExpansion(order.id),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AnimatedRotation(
-                  turns: isExpanded ? 0.5 : 0.0,
-                  duration: const Duration(milliseconds: 200),
-                  child: const Icon(Icons.keyboard_arrow_down, size: 27),
-                ),
-              ],
-            ),
-          ),
-
-          // Expandable Details Section
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 300),
-            height: isExpanded ? null : 0,
-            child: isExpanded
-                ? _buildExpandedDetails(order, provider, isActive)
-                : null,
+        // Voice note indicator
+        if (provider.hasVoiceNote(order)) ...[
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Icon(Icons.mic, size: 16, color: Colors.blue),
+              const SizedBox(width: 4),
+              const Text(
+                'Voice note attached',
+                style: TextStyle(fontSize: 12, color: Colors.blue),
+              ),
+            ],
           ),
         ],
-      ),
-    ),
-  );
-}
+      ],
+    );
+  }
 
+  Widget _buildFallbackBillingDetails(
+    OrderModel order,
+    HistoryProvider provider,
+  ) {
+    // You might need to calculate these values or get them from the order directly
+    final subTotal = provider.formatCurrency(
+      order.totalAmount * 0.85,
+    ); // Assuming 85% is subtotal
+    final platformFee = provider.formatCurrency(
+      order.totalAmount * 0.05,
+    ); // 5% platform fee
+    final deliveryCharge = provider.formatCurrency(
+      order.totalAmount * 0.10,
+    ); // 10% delivery
+    final totalPaid = provider.formatCurrency(order.totalAmount);
 
-  
-Widget _buildExpandedDetails(OrderModel order, HistoryProvider provider, bool isActive) {
-  final totalItems = provider.getTotalItemsCount(order.orderItems);
-  
-  return Column(
-    children: [
-      const SizedBox(height: 12),
-      
-      // Order Items Summary
-      Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.grey.withOpacity(0.05),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Column(
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  '$totalItems item${totalItems > 1 ? 's' : ''}',
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                Text(
-                  provider.getPaymentMethodDisplay(order.paymentMethod),
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey,
-                  ),
-                ),
-              ],
+            const Text(
+              'Sub Total',
+              style: TextStyle(fontSize: 12, color: Colors.grey),
             ),
-            
-            if (order.orderItems.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              const Divider(height: 1),
-              const SizedBox(height: 8),
-              
-              // Show all items with images
-              ...order.orderItems.map((item) => 
-                  _buildOrderItem(item, provider, showImages: true)),
-            ],
-            
-            // Always show billing details section
-            const SizedBox(height: 12),
-            const Divider(height: 1),
-            const SizedBox(height: 8),
-            
-            // Billing Details - Always displayed
-            if (order.billingDetails != null)
-              _buildBillingDetails(order.billingDetails!, provider)
-            else
-              // Fallback billing display if billingDetails is null
-              _buildFallbackBillingDetails(order, provider),
-            
-            // Payment Status
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 6,
-              ),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF0F9F0),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: const Color(0xFFE0F2E0),
-                  width: 1,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 16,
-                    height: 16,
-                    decoration: const BoxDecoration(
-                      color: Colors.green,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.check,
-                      color: Colors.white,
-                      size: 10,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Bill Paid Through ${provider.getPaymentMethodDisplay(order.paymentMethod)}',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black,
-                    ),
-                  ),
-                ],
-              ),
+            Text(
+              subTotal,
+              style: const TextStyle(fontSize: 12, color: Colors.black87),
             ),
           ],
         ),
-      ),
-      
-      // Voice note indicator
-      if (provider.hasVoiceNote(order)) ...[
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Icon(
-              Icons.mic,
-              size: 16,
-              color: Colors.blue,
-            ),
-            const SizedBox(width: 4),
             const Text(
-              'Voice note attached',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.blue,
+              'Platform Fee',
+              style: TextStyle(fontSize: 12, color: Colors.grey),
+            ),
+            Text(
+              platformFee,
+              style: const TextStyle(fontSize: 12, color: Colors.black87),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              'Delivery Charge',
+              style: TextStyle(fontSize: 12, color: Colors.grey),
+            ),
+            Text(
+              deliveryCharge,
+              style: const TextStyle(fontSize: 12, color: Colors.black87),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Divider(height: 1),
+        const SizedBox(height: 4),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              'Total Paid',
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+            ),
+
+            Text(
+              order.totalAmount.toString(),
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: Colors.black,
               ),
             ),
+            // Text(
+            //   provider.formatCurrency(order.totalAmount),
+            //   style: const TextStyle(
+            //     fontSize: 14,
+            //     fontWeight: FontWeight.w500,
+            //     color: Colors.black87,
+            //   ),
+            // ),
+
+            //  Text(
+            //   totalPaid,
+            //   style: const TextStyle(
+            //     fontSize: 14,
+            //     fontWeight: FontWeight.w600,
+            //     color: Colors.black,
+            //   ),
+            // ),
           ],
         ),
       ],
-    ],
-  );
-}
+    );
+  }
 
-
-
-
-
-
-
-
-
-
-
-
-  Widget _buildFallbackBillingDetails(OrderModel order, HistoryProvider provider) {
-  // You might need to calculate these values or get them from the order directly
-  final subTotal = provider.formatCurrency(order.totalAmount * 0.85); // Assuming 85% is subtotal
-  final platformFee = provider.formatCurrency(order.totalAmount * 0.05); // 5% platform fee
-  final deliveryCharge = provider.formatCurrency(order.totalAmount * 0.10); // 10% delivery
-  final totalPaid = provider.formatCurrency(order.totalAmount);
-
-  return Column(
-    children: [
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text(
-            'Sub Total',
-            style: TextStyle(fontSize: 12, color: Colors.grey),
-          ),
-          Text(
-            subTotal,
-            style: const TextStyle(fontSize: 12, color: Colors.black87),
-          ),
-        ],
-      ),
-      const SizedBox(height: 4),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text(
-            'Platform Fee',
-            style: TextStyle(fontSize: 12, color: Colors.grey),
-          ),
-          Text(
-            platformFee,
-            style: const TextStyle(fontSize: 12, color: Colors.black87),
-          ),
-        ],
-      ),
-      const SizedBox(height: 4),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text(
-            'Delivery Charge',
-            style: TextStyle(fontSize: 12, color: Colors.grey),
-          ),
-          Text(
-            deliveryCharge,
-            style: const TextStyle(fontSize: 12, color: Colors.black87),
-          ),
-        ],
-      ),
-      const SizedBox(height: 8),
-      const Divider(height: 1),
-      const SizedBox(height: 4),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text(
-            'Total Paid',
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-          ),
-          Text(
-            totalPaid,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Colors.black,
-            ),
-          ),
-        ],
-      ),
-    ],
-  );
-}
-
-
-
-
-
-   Widget _buildBillingDetails(BillingDetailsModel billing, HistoryProvider provider) {
+  Widget _buildBillingDetails(
+    BillingDetailsModel billing,
+    HistoryProvider provider,
+  ) {
     return Column(
       children: [
         Row(
@@ -2876,10 +2848,11 @@ Widget _buildExpandedDetails(OrderModel order, HistoryProvider provider, bool is
     );
   }
 
-
-
-
-  Widget _buildOrderItem(OrderItemModel item, HistoryProvider provider, {required bool showImages}) {
+  Widget _buildOrderItem(
+    OrderItemModel item,
+    HistoryProvider provider, {
+    required bool showImages,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(

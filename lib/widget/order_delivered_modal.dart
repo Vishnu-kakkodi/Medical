@@ -3214,6 +3214,23 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
     }
   }
 
+
+
+  Future<void> _makePhoneCall(String phoneNumber) async {
+    final Uri launchUri = Uri(
+      scheme: 'tel',
+      path: phoneNumber,
+    );
+    if (await canLaunchUrl(launchUri)) {
+      await launchUrl(launchUri);
+    } else {
+      throw 'Could not launch $launchUri';
+    }
+  }
+
+
+
+
   Future<void> _openGoogleMaps(location) async {
     try {
       // Enhanced debugging for location object
@@ -3552,14 +3569,25 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // Text(
+                              //   '${currentOrder?['order']['userId']['name'] ?? 'Customer Name'}',
+                              //   style: const TextStyle(
+                              //     fontSize: 18,
+                              //     fontWeight: FontWeight.bold,
+                              //     color: Colors.black,
+                              //   ),
+                              // ),
+
                               Text(
-                                '${currentOrder?['order']['userId']['name'] ?? 'Customer Name'}',
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black,
-                                ),
-                              ),
+        currentOrder != null && currentOrder!['order'] != null && currentOrder!['order']['userId'] != null
+            ? '${currentOrder!['order']['userId']['name'] ?? 'Customer Name'}'
+            : 'Loading...',
+        style: const TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: Colors.black,
+        ),
+      ),
                               const SizedBox(height: 4),
                               Text(
                                 _buildFullAddress(),
@@ -3652,15 +3680,16 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                               // Action buttons
                               Row(
                                 children: [
-                                  Expanded(
-                                    child: _buildActionButton(
-                                      icon: Icons.call,
-                                      label: 'Call',
-                                      onTap: () {
-                                        _showHelpModal(context);
-                                      },
-                                    ),
-                                  ),
+                                  // Expanded(
+                                  //   child: _buildActionButton(
+                                  //     icon: Icons.call,
+                                  //     label: 'Call',
+                                  //     onTap: () {
+                                  //       // _makePhoneCall('+919876543210');
+                                  //       // _showHelpModal(context);
+                                  //     },
+                                  //   ),
+                                  // ),
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: _buildActionButton(

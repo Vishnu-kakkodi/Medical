@@ -861,7 +861,7 @@ class _OrderModalState extends State<OrderModal> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        order.deliveryAddress.street,
+                                        order.deliveryAddress.fullAddress,
                                         style: const TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,

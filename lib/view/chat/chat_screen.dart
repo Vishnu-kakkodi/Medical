@@ -515,33 +515,33 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
               ),
               
               // Error display
-              if (chatProvider.error.isNotEmpty || orderProvider.errorMessage.isNotEmpty)
-                Container(
-                  width: double.infinity,
-                  color: Colors.red[100],
-                  padding: const EdgeInsets.all(8.0),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.error, color: Colors.red, size: 16),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          chatProvider.error.isNotEmpty 
-                              ? chatProvider.error 
-                              : orderProvider.errorMessage,
-                          style: const TextStyle(color: Colors.red, fontSize: 12),
-                        ),
-                      ),
-                      IconButton(
-                        onPressed: () {
-                          chatProvider.clearError();
-                          orderProvider.clearError();
-                        },
-                        icon: const Icon(Icons.close, color: Colors.red, size: 16),
-                      ),
-                    ],
-                  ),
-                ),
+              // if (chatProvider.error.isNotEmpty || orderProvider.errorMessage.isNotEmpty)
+              //   Container(
+              //     width: double.infinity,
+              //     color: Colors.red[100],
+              //     padding: const EdgeInsets.all(8.0),
+              //     child: Row(
+              //       children: [
+              //         const Icon(Icons.error, color: Colors.red, size: 16),
+              //         const SizedBox(width: 8),
+              //         Expanded(
+              //           child: Text(
+              //             chatProvider.error.isNotEmpty 
+              //                 ? chatProvider.error 
+              //                 : orderProvider.errorMessage,
+              //             style: const TextStyle(color: Colors.red, fontSize: 12),
+              //           ),
+              //         ),
+              //         IconButton(
+              //           onPressed: () {
+              //             chatProvider.clearError();
+              //             orderProvider.clearError();
+              //           },
+              //           icon: const Icon(Icons.close, color: Colors.red, size: 16),
+              //         ),
+              //       ],
+              //     ),
+              //   ),
               
               // Message input area
               Container(
