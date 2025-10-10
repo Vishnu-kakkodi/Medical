@@ -2469,6 +2469,15 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               color: Colors.grey.shade200,
                               borderRadius: BorderRadius.circular(9),
                             ),
+                            // child: Text(
+                            //   order.billingDetails?.deliveryCharge ?? '',
+                            //   style: const TextStyle(
+                            //     fontSize: 14,
+                            //     fontWeight: FontWeight.w500,
+                            //     color: Colors.black87,
+                            //   ),
+                            // ),
+
                             child: Text(
                               order.billingDetails?.totalPaid ??
                                   order.totalAmount.toString(),
@@ -2499,13 +2508,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           color: Colors.grey,
                         ),
                       ),
-                    //    Text(
-                    //  order.createdAt.toString(),
-                    //     style: const TextStyle(
-                    //       fontSize: 12,
-                    //       color: Colors.grey,
-                    //     ),
-                    //   ),
+                      //    Text(
+                      //  order.createdAt.toString(),
+                      //     style: const TextStyle(
+                      //       fontSize: 12,
+                      //       color: Colors.grey,
+                      //     ),
+                      //   ),
                       const SizedBox(height: 8),
                       // Address
                       Text(

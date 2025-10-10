@@ -1028,6 +1028,61 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
   }
 
   // Image upload API function (placeholder - replace with your actual API)
+  // Future<void> _uploadPickupImage() async {
+  //   if (_pickupImage == null) return;
+
+  //   setState(() {
+  //     _isUploadingImage = true;
+  //   });
+
+  //   try {
+  //     // TODO: Replace this with your actual API endpoint
+  //     // Example API call structure:
+
+  //     var request = http.MultipartRequest(
+  //       'POST',
+  //       Uri.parse('$baseUrl/rider/upload-medicine-proof/$riderid/${widget.orderId}'),
+  //     );
+
+  //     request.fields['orderId'] = widget.orderId;
+  //     request.fields['riderId'] = riderid;
+
+  //     request.files.add(
+  //       await http.MultipartFile.fromPath(
+  //         'image',
+  //         _pickupImage!.path,
+  //       ),
+  //     );
+
+  //     var response = await request.send();
+  //     // var responseData = await response.stream.bytesToString();
+
+  //     print("rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr${response.statusCode}");
+
+  //     if (response.statusCode == 200) {
+  //       setState(() {
+  //         _imageUploadedSuccessfully = true;
+  //       });
+  //       _showSuccessSnackbar('Pickup image uploaded successfully!');
+  //     } else {
+  //       throw Exception('Upload failed: ${response.statusCode}');
+  //     }
+
+  //   } catch (e) {
+  //     print('Error uploading image: $e');
+  //     _showErrorSnackbar('Failed to upload image: $e');
+  //     setState(() {
+  //       _pickupImage = null; // Reset image on failure
+  //     });
+  //   } finally {
+  //     if (mounted) {
+  //       setState(() {
+  //         _isUploadingImage = false;
+  //       });
+  //     }
+  //   }
+  // }
+
   Future<void> _uploadPickupImage() async {
     if (_pickupImage == null) return;
 
@@ -1036,43 +1091,50 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
     });
 
     try {
-      // TODO: Replace this with your actual API endpoint
-      // Example API call structure:
-      /*
-      var request = http.MultipartRequest(
-        'POST',
-        Uri.parse('YOUR_API_ENDPOINT_HERE'),
+      final url = Uri.parse(
+        'http://31.97.206.144:7021/api/rider/upload-medicine-proof/$riderid/${widget.orderId}',
       );
-      
+      var request = http.MultipartRequest('POST', url);
+
+      // Request fields
       request.fields['orderId'] = widget.orderId;
       request.fields['riderId'] = riderid;
-      
+
+      // File
       request.files.add(
-        await http.MultipartFile.fromPath(
-          'pickupImage',
-          _pickupImage!.path,
-        ),
+        await http.MultipartFile.fromPath('image', _pickupImage!.path),
       );
-      
+
+      // 🟡 Print request payload
+      print('--- Upload Request ---');
+      print('URL: $url');
+      print('Method: ${request.method}');
+      print('Fields: ${request.fields}');
+      print('Files: ${request.files.map((f) => f.filename).toList()}');
+      print('----------------------');
+
+      // Send the request
       var response = await request.send();
-      var responseData = await response.stream.bytesToString();
-      
+
+      // Read response body
+      var responseBody = await response.stream.bytesToString();
+
+      // 🟢 Print response details
+      print('--- Upload Response ---');
+      print('Status code: ${response.statusCode}');
+      print('Body: $responseBody');
+      print('------------------------');
+
       if (response.statusCode == 200) {
         setState(() {
           _imageUploadedSuccessfully = true;
         });
         _showSuccessSnackbar('Pickup image uploaded successfully!');
       } else {
-        throw Exception('Upload failed: ${response.statusCode}');
+        throw Exception(
+          'Upload failed: ${response.statusCode} - $responseBody',
+        );
       }
-      */
-
-      // Temporary simulation - remove this when implementing actual API
-      await Future.delayed(Duration(seconds: 2));
-      setState(() {
-        _imageUploadedSuccessfully = true;
-      });
-      _showSuccessSnackbar('Pickup image uploaded successfully!');
     } catch (e) {
       print('Error uploading image: $e');
       _showErrorSnackbar('Failed to upload image: $e');
@@ -1323,20 +1385,28 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
     return Scaffold(
       body: Stack(
         children: [
-          Container(
-            width: double.infinity,
-            height: double.infinity,
-            child: Image.asset(
-              'assets/mapimage.png',
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Container(
-                  color: Colors.grey[100],
-                  child: const Center(
-                    child: Icon(Icons.map, size: 50, color: Colors.grey),
-                  ),
-                );
-              },
+          GestureDetector(
+            onTap: () {
+              _openGoogleMaps(currentOrder?.order.userId.location);
+              // _openGoogleMaps(
+              //                         currentOrder?['order']['userId']['location'],
+              //                       );
+            },
+            child: Container(
+              width: double.infinity,
+              height: double.infinity,
+              child: Image.asset(
+                'assets/mapimage.png',
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Container(
+                    color: Colors.grey[100],
+                    child: const Center(
+                      child: Icon(Icons.map, size: 50, color: Colors.grey),
+                    ),
+                  );
+                },
+              ),
             ),
           ),
 
@@ -1841,43 +1911,52 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                         right: 16,
                         bottom: 30,
                       ),
-                      child: Dismissible(
-                        key: const ValueKey("orderPickupSwipe"),
-                        direction: DismissDirection.startToEnd,
-                        confirmDismiss: (_) async {
-                          if (!isUpdatingStatus) {
-                            _handleOrderPickup();
-                          }
-                          return false;
-                        },
-                        background: Container(
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF5931DD),
-                            borderRadius: BorderRadius.circular(35),
+                      child: Stack(
+                        children: [
+                          // Fixed background button
+                          Container(
+                            padding: const EdgeInsets.all(4),
+                            height: 60,
+                            decoration: BoxDecoration(
+                              color: isUpdatingStatus
+                                  ? Colors.grey
+                                  : const Color(0xFF5931DD),
+                              borderRadius: BorderRadius.circular(35),
+                            ),
+                            child: Center(
+                              child: Text(
+                                isUpdatingStatus
+                                    ? 'Updating...'
+                                    : 'Order Pickup',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
                           ),
-                          alignment: Alignment.centerLeft,
-                          padding: const EdgeInsets.only(left: 20),
-                          child: const Icon(
-                            Icons.keyboard_double_arrow_right,
-                            color: Colors.white,
-                            size: 28,
-                          ),
-                        ),
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            color: isUpdatingStatus
-                                ? Colors.grey
-                                : const Color(0xFF5931DD),
-                            borderRadius: BorderRadius.circular(35),
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
+                          // Dismissible white container only
+                          Dismissible(
+                            key: const ValueKey("orderPickupSwipe"),
+                            direction: DismissDirection.startToEnd,
+                            dismissThresholds: const {
+                              DismissDirection.startToEnd: 0.9,
+                            },
+                            confirmDismiss: (_) async {
+                              if (!isUpdatingStatus) {
+                                _handleOrderPickup();
+                              }
+                              return false;
+                            },
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Container(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 20,
                                   vertical: 16,
                                 ),
+                                margin: const EdgeInsets.all(4),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(30),
@@ -1897,25 +1976,93 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                                         size: 20,
                                       ),
                               ),
-                              Expanded(
-                                child: Center(
-                                  child: Text(
-                                    isUpdatingStatus
-                                        ? 'Updating...'
-                                        : 'Order Pickup',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
-                        ),
+                        ],
                       ),
                     ),
+                  // Container(
+                  //   width: double.infinity,
+                  //   margin: const EdgeInsets.only(
+                  //     left: 16,
+                  //     right: 16,
+                  //     bottom: 30,
+                  //   ),
+                  //   child: Dismissible(
+                  //     key: const ValueKey("orderPickupSwipe"),
+                  //     direction: DismissDirection.startToEnd,
+                  //     confirmDismiss: (_) async {
+                  //       if (!isUpdatingStatus) {
+                  //         _handleOrderPickup();
+                  //       }
+                  //       return false;
+                  //     },
+                  //     background: Container(
+                  //       decoration: BoxDecoration(
+                  //         color: const Color(0xFF5931DD),
+                  //         borderRadius: BorderRadius.circular(35),
+                  //       ),
+                  //       alignment: Alignment.centerLeft,
+                  //       padding: const EdgeInsets.only(left: 20),
+                  //       child: const Icon(
+                  //         Icons.keyboard_double_arrow_right,
+                  //         color: Colors.white,
+                  //         size: 28,
+                  //       ),
+                  //     ),
+                  //     child: Container(
+                  //       padding: const EdgeInsets.all(4),
+                  //       decoration: BoxDecoration(
+                  //         color: isUpdatingStatus
+                  //             ? Colors.grey
+                  //             : const Color(0xFF5931DD),
+                  //         borderRadius: BorderRadius.circular(35),
+                  //       ),
+                  //       child: Row(
+                  //         children: [
+                  //           Container(
+                  //             padding: const EdgeInsets.symmetric(
+                  //               horizontal: 20,
+                  //               vertical: 16,
+                  //             ),
+                  //             decoration: BoxDecoration(
+                  //               color: Colors.white,
+                  //               borderRadius: BorderRadius.circular(30),
+                  //             ),
+                  //             child: isUpdatingStatus
+                  //                 ? const SizedBox(
+                  //                     width: 20,
+                  //                     height: 20,
+                  //                     child: CircularProgressIndicator(
+                  //                       strokeWidth: 2,
+                  //                       color: Colors.deepPurple,
+                  //                     ),
+                  //                   )
+                  //                 : const Icon(
+                  //                     Icons.keyboard_double_arrow_right,
+                  //                     color: Colors.deepPurple,
+                  //                     size: 20,
+                  //                   ),
+                  //           ),
+                  //           Expanded(
+                  //             child: Center(
+                  //               child: Text(
+                  //                 isUpdatingStatus
+                  //                     ? 'Updating...'
+                  //                     : 'Order Pickup',
+                  //                 style: const TextStyle(
+                  //                   color: Colors.white,
+                  //                   fontSize: 16,
+                  //                   fontWeight: FontWeight.w600,
+                  //                 ),
+                  //               ),
+                  //             ),
+                  //           ),
+                  //         ],
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ),

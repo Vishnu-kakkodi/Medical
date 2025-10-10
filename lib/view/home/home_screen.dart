@@ -5,6 +5,7 @@ import 'package:medical_delivery_app/providers/status_provider.dart';
 import 'package:medical_delivery_app/providers/users_location_provider.dart';
 import 'package:medical_delivery_app/utils/helper_function.dart';
 import 'package:medical_delivery_app/view/details/detail_screen.dart';
+import 'package:medical_delivery_app/view/home/profile_screen.dart';
 import 'package:medical_delivery_app/view/home/toggle_button.dart';
 import 'package:medical_delivery_app/view/locationsearch/location_search_screen.dart';
 import 'package:medical_delivery_app/view/notifications/notification_screen.dart';
@@ -690,22 +691,27 @@ showModalBottomSheet<bool>(
         elevation: 0,
         leading: Consumer<ProfileProvider>(
           builder: (context, profileProvider, child) {
-            return Container(
-              margin: const EdgeInsets.all(8),
-              decoration: const BoxDecoration(
-                color: Colors.orange,
-                shape: BoxShape.circle,
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                      image: _getProfileImage(profileProvider),
-                      fit: BoxFit.cover,
+            return GestureDetector(
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context)=>ProfileScreen()));
+              },
+              child: Container(
+                margin: const EdgeInsets.all(8),
+                decoration: const BoxDecoration(
+                  color: Colors.orange,
+                  shape: BoxShape.circle,
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      image: DecorationImage(
+                        image: _getProfileImage(profileProvider),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
@@ -991,7 +997,9 @@ showModalBottomSheet<bool>(
                                   .toString(),
                               color: Colors.green[50]!,
                               textColor: Colors.green,
-                              navigationFilter: OrderStatusType.delivered,
+                              // navigationFilter: OrderStatusType.delivered,
+                              navigationFilter: OrderStatusType.completed,
+
                             ),
                           ),
                         ],

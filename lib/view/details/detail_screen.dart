@@ -697,6 +697,9 @@
 //   }
 // }
 
+
+
+
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/providers/new_order_provider.dart';
 import 'package:medical_delivery_app/providers/status_provider.dart';
@@ -731,7 +734,7 @@ class _DetailScreenState extends State<DetailScreen>
     OrderStatusType.all,
         OrderStatusType.assigned,
 
-    // OrderStatusType.pending,
+    OrderStatusType.pending,
     OrderStatusType.accepted,
     OrderStatusType.pickedUp,
     OrderStatusType.completed,

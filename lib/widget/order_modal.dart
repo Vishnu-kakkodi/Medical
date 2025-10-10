@@ -606,12 +606,6 @@
 //   }
 // }
 
-
-
-
-
-
-
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/models/order_model.dart';
 import 'package:medical_delivery_app/providers/accept_pickup_provider.dart';
@@ -646,7 +640,13 @@ class _OrderModalState extends State<OrderModal> {
       builder: (context, provider, child) {
         final order = provider.getOrderById(widget.orderId);
 
-        if (order == null) {
+final NewOrderItem? newOrderItem = provider.newOrders.firstWhere(
+  (item) => item.order.id == widget.orderId,
+  orElse: () => null as NewOrderItem, // safe cast for nullability
+);
+
+
+        if (order == null || newOrderItem == null) {
           return Container(
             height: 300,
             decoration: const BoxDecoration(
@@ -775,6 +775,16 @@ class _OrderModalState extends State<OrderModal> {
                       ),
 
                       const SizedBox(height: 8),
+
+
+                      // Text(
+                      //   '₹${newOrderItem.billingDetails.deliveryCharge}',
+                      //   style: const TextStyle(
+                      //     fontSize: 36,
+                      //     fontWeight: FontWeight.bold,
+                      //   ),
+                      // ),
+
 
                       Text(
                         '₹${order.totalAmount.toStringAsFixed(0)}',
@@ -932,44 +942,57 @@ class _OrderModalState extends State<OrderModal> {
                         Container(
                           width: double.infinity,
                           margin: const EdgeInsets.only(bottom: 20),
-                          child: Dismissible(
-                            key: const ValueKey("acceptOrderSwipe"),
-                            direction: DismissDirection.startToEnd,
-                            confirmDismiss: (_) async {
-                              if (!_isAccepting) {
-                                widget.onOrderAccepted?.call();
-                                await _handleAcceptOrder(context, provider, order);
-                              }
-                              return false;
-                            },
-                            background: Container(
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF5931DD),
-                                borderRadius: BorderRadius.circular(35),
+                          child: Stack(
+                            children: [
+                              // Fixed background button
+                              Container(
+                                padding: const EdgeInsets.all(4),
+                                height: 60,
+                                decoration: BoxDecoration(
+                                  color: _isAccepting
+                                      ? Colors.grey
+                                      : const Color(0xFF5931DD),
+                                  borderRadius: BorderRadius.circular(35),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    _isAccepting
+                                        ? 'Accepting...'
+                                        : 'Accept Order',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
                               ),
-                              alignment: Alignment.centerLeft,
-                              padding: const EdgeInsets.only(left: 20),
-                              child: const Icon(
-                                Icons.keyboard_double_arrow_right,
-                                color: Colors.white,
-                                size: 28,
-                              ),
-                            ),
-                            child: Container(
-                              padding: const EdgeInsets.all(4),
-                              decoration: BoxDecoration(
-                                color: _isAccepting
-                                    ? Colors.grey
-                                    : const Color(0xFF5931DD),
-                                borderRadius: BorderRadius.circular(35),
-                              ),
-                              child: Row(
-                                children: [
-                                  Container(
+                              // Dismissible white container only
+                              Dismissible(
+                                key: const ValueKey("acceptOrderSwipe"),
+                                direction: DismissDirection.startToEnd,
+                                dismissThresholds: const {
+                                  DismissDirection.startToEnd: 0.9,
+                                },
+                                confirmDismiss: (_) async {
+                                  if (!_isAccepting) {
+                                    widget.onOrderAccepted?.call();
+                                    await _handleAcceptOrder(
+                                      context,
+                                      provider,
+                                      order,
+                                    );
+                                  }
+                                  return false;
+                                },
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 20,
                                       vertical: 16,
                                     ),
+                                    margin: const EdgeInsets.all(4),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(30),
@@ -992,53 +1015,124 @@ class _OrderModalState extends State<OrderModal> {
                                             size: 20,
                                           ),
                                   ),
-                                  Expanded(
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 14,
-                                      ),
-                                      child: Center(
-                                        child: Text(
-                                          _isAccepting
-                                              ? 'Accepting...'
-                                              : 'Accept Order',
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
-                            ),
+                            ],
                           ),
                         ),
+                      // Container(
+                      //   width: double.infinity,
+                      //   margin: const EdgeInsets.only(bottom: 20),
+                      //   child: Dismissible(
+                      //     key: const ValueKey("acceptOrderSwipe"),
+                      //     direction: DismissDirection.startToEnd,
+                      //     confirmDismiss: (_) async {
+                      //       if (!_isAccepting) {
+                      //         widget.onOrderAccepted?.call();
+                      //         await _handleAcceptOrder(context, provider, order);
+                      //       }
+                      //       return false;
+                      //     },
+                      //     background: Container(
+                      //       decoration: BoxDecoration(
+                      //         color: const Color(0xFF5931DD),
+                      //         borderRadius: BorderRadius.circular(35),
+                      //       ),
+                      //       alignment: Alignment.centerLeft,
+                      //       padding: const EdgeInsets.only(left: 20),
+                      //       child: const Icon(
+                      //         Icons.keyboard_double_arrow_right,
+                      //         color: Colors.white,
+                      //         size: 28,
+                      //       ),
+                      //     ),
+                      //     child: Container(
+                      //       padding: const EdgeInsets.all(4),
+                      //       decoration: BoxDecoration(
+                      //         color: _isAccepting
+                      //             ? Colors.grey
+                      //             : const Color(0xFF5931DD),
+                      //         borderRadius: BorderRadius.circular(35),
+                      //       ),
+                      //       child: Row(
+                      //         children: [
+                      //           Container(
+                      //             padding: const EdgeInsets.symmetric(
+                      //               horizontal: 20,
+                      //               vertical: 16,
+                      //             ),
+                      //             decoration: BoxDecoration(
+                      //               color: Colors.white,
+                      //               borderRadius: BorderRadius.circular(30),
+                      //             ),
+                      //             child: _isAccepting
+                      //                 ? const SizedBox(
+                      //                     width: 20,
+                      //                     height: 20,
+                      //                     child: CircularProgressIndicator(
+                      //                       strokeWidth: 2,
+                      //                       valueColor:
+                      //                           AlwaysStoppedAnimation<Color>(
+                      //                             Colors.deepPurple,
+                      //                           ),
+                      //                     ),
+                      //                   )
+                      //                 : const Icon(
+                      //                     Icons.keyboard_double_arrow_right,
+                      //                     color: Colors.deepPurple,
+                      //                     size: 20,
+                      //                   ),
+                      //           ),
+                      //           Expanded(
+                      //             child: Container(
+                      //               padding: const EdgeInsets.symmetric(
+                      //                 vertical: 14,
+                      //               ),
+                      //               child: Center(
+                      //                 child: Text(
+                      //                   _isAccepting
+                      //                       ? 'Accepting...'
+                      //                       : 'Accept Order',
+                      //                   style: const TextStyle(
+                      //                     color: Colors.white,
+                      //                     fontSize: 16,
+                      //                     fontWeight: FontWeight.w600,
+                      //                   ),
+                      //                 ),
+                      //               ),
+                      //             ),
+                      //           ),
+                      //         ],
+                      //       ),
+                      //     ),
+                      //   ),
+                      // ),
 
                       // Show current status if not pending
                       if (order.assignedRiderStatus != 'Assigned')
                         GestureDetector(
                           onTap: () {
                             print("Order status: ${order.status}");
-                            if (order.status == 'Accepted' && 
+                            if (order.status == 'Accepted' &&
                                 order.assignedRiderStatus == 'Accepted') {
                               // Pop current modal first
                               Navigator.of(context).pop();
-                              
+
                               // Show confirm modal after a brief delay
-                              Future.delayed(const Duration(milliseconds: 300), () {
-                                if (context.mounted) {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    backgroundColor: Colors.transparent,
-                                    isScrollControlled: true,
-                                    builder: (context) =>
-                                        ConfirmOrderModal(orderId: order.id),
-                                  );
-                                }
-                              });
+                              Future.delayed(
+                                const Duration(milliseconds: 300),
+                                () {
+                                  if (context.mounted) {
+                                    showModalBottomSheet(
+                                      context: context,
+                                      backgroundColor: Colors.transparent,
+                                      isScrollControlled: true,
+                                      builder: (context) =>
+                                          ConfirmOrderModal(orderId: order.id),
+                                    );
+                                  }
+                                },
+                              );
                             } else if (order.status == 'Rejected') {
                               Navigator.of(context).pop();
                               Navigator.pushReplacement(
@@ -1098,7 +1192,6 @@ class _OrderModalState extends State<OrderModal> {
         // Pop the current modal
         Navigator.of(context).pop(true);
 
-
         // Wait for modal to close, then show confirm modal
         // await Future.delayed(const Duration(milliseconds: 300));
 
@@ -1124,7 +1217,7 @@ class _OrderModalState extends State<OrderModal> {
         // );
       } else {
         if (!mounted) return;
-        
+
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
@@ -1139,7 +1232,7 @@ class _OrderModalState extends State<OrderModal> {
     } catch (e) {
       print('Error accepting order: $e');
       if (!mounted) return;
-      
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Error: ${e.toString()}'),
@@ -1172,12 +1265,12 @@ class _OrderModalState extends State<OrderModal> {
 
         // Close the modal
         Navigator.of(context).pop(false);
-        
+
         // Navigate to home after brief delay
         await Future.delayed(const Duration(milliseconds: 300));
-        
+
         if (!context.mounted) return;
-        
+
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => NavbarScreen()),
@@ -1192,7 +1285,7 @@ class _OrderModalState extends State<OrderModal> {
         );
       } else {
         if (!mounted) return;
-        
+
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
@@ -1207,7 +1300,7 @@ class _OrderModalState extends State<OrderModal> {
     } catch (e) {
       print('Error rejecting order: $e');
       if (!mounted) return;
-      
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Error: ${e.toString()}'),

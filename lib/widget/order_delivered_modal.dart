@@ -1311,7 +1311,7 @@
 // //                                   ), // space inside circle
 // //                                   decoration: BoxDecoration(
 // //                                     shape: BoxShape.circle,
-// //                                     color: Colors.blue, 
+// //                                     color: Colors.blue,
 // //                                     boxShadow: [
 // //                                       BoxShadow(
 // //                                         color: Colors.black26,
@@ -1392,7 +1392,7 @@
 // //                                             ),
 // //                                           ),
 // //                                         );
-                                        
+
 // //                                       },
 // //                                     ),
 // //                                   ),
@@ -1549,7 +1549,7 @@
 // //                                         const SizedBox(height: 10),
 // //                                         Center(
 // //                                           child: Image.asset(
-// //                                             "assets/QR1.jpg", 
+// //                                             "assets/QR1.jpg",
 // //                                             width: 150,
 // //                                             height: 150,
 // //                                           ),
@@ -1916,27 +1916,6 @@
 // //   }
 // // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // import 'package:flutter/material.dart';
 // import 'package:medical_delivery_app/utils/helper_function.dart';
 // import 'package:medical_delivery_app/view/chat/chat_screen.dart';
@@ -2066,10 +2045,8 @@
 //         headers: {'Content-Type': 'application/json'},
 //       );
 
-
 //       print('response status codeeeeeeeeeeeeeeeeeee${response.statusCode}');
 //             print('response bodyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy${response.body}');
-
 
 //       if (response.statusCode == 200) {
 //         final data = json.decode(response.body);
@@ -3034,28 +3011,6 @@
 //   }
 // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/utils/helper_function.dart';
 import 'package:medical_delivery_app/view/chat/chat_screen.dart';
@@ -3214,22 +3169,14 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
     }
   }
 
-
-
   Future<void> _makePhoneCall(String phoneNumber) async {
-    final Uri launchUri = Uri(
-      scheme: 'tel',
-      path: phoneNumber,
-    );
+    final Uri launchUri = Uri(scheme: 'tel', path: phoneNumber);
     if (await canLaunchUrl(launchUri)) {
       await launchUrl(launchUri);
     } else {
       throw 'Could not launch $launchUri';
     }
   }
-
-
-
 
   Future<void> _openGoogleMaps(location) async {
     try {
@@ -3368,7 +3315,8 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
       print("Order Id: ${widget.orderId}");
 
       // Get the total amount
-      double collectedAmount = currentOrder?['order']['totalAmount']?.toDouble() ?? 0.0;
+      double collectedAmount =
+          currentOrder?['order']['totalAmount']?.toDouble() ?? 0.0;
 
       // Determine payment method type
       String paymentMethodType;
@@ -3394,9 +3342,7 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
         Uri.parse(
           'http://31.97.206.144:7021/api/rider/deliver-order/$riderid/${widget.orderId}',
         ),
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: {'Content-Type': 'application/json'},
         body: json.encode(payload),
       );
 
@@ -3406,9 +3352,7 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
       if (response.statusCode == 200) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-            builder: (context) => NavbarScreen(),
-          ),
+          MaterialPageRoute(builder: (context) => NavbarScreen()),
         );
       } else {
         final responseData = json.decode(response.body);
@@ -3445,12 +3389,14 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: (){
-                Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (context) => const NavbarScreen()), // your first screen
-      (Route<dynamic> route) => false, // remove all previous routes
-    );
+          onPressed: () {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const NavbarScreen(),
+              ), // your first screen
+              (Route<dynamic> route) => false, // remove all previous routes
+            );
           },
         ),
         title: Container(
@@ -3483,24 +3429,31 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
               child: Column(
                 children: [
                   // Map area
-                  Container(
-                    height: 200,
-                    width: double.infinity,
-                    child: Image.asset(
-                      'assets/mapimage.png',
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          color: Colors.grey[300],
-                          child: const Center(
-                            child: Icon(
-                              Icons.map,
-                              size: 50,
-                              color: Colors.grey,
+                  GestureDetector(
+                    onTap: () {
+                      _openGoogleMaps(
+                        currentOrder?['order']['userId']['location'],
+                      );
+                    },
+                    child: Container(
+                      height: 200,
+                      width: double.infinity,
+                      child: Image.asset(
+                        'assets/mapimage.png',
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            color: Colors.grey[300],
+                            child: const Center(
+                              child: Icon(
+                                Icons.map,
+                                size: 50,
+                                color: Colors.grey,
+                              ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
                   ),
 
@@ -3577,17 +3530,18 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                               //     color: Colors.black,
                               //   ),
                               // ),
-
                               Text(
-        currentOrder != null && currentOrder!['order'] != null && currentOrder!['order']['userId'] != null
-            ? '${currentOrder!['order']['userId']['name'] ?? 'Customer Name'}'
-            : 'Loading...',
-        style: const TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: Colors.black,
-        ),
-      ),
+                                currentOrder != null &&
+                                        currentOrder!['order'] != null &&
+                                        currentOrder!['order']['userId'] != null
+                                    ? '${currentOrder!['order']['userId']['name'] ?? 'Customer Name'}'
+                                    : 'Loading...',
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black,
+                                ),
+                              ),
                               const SizedBox(height: 4),
                               Text(
                                 _buildFullAddress(),
@@ -3700,13 +3654,12 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                                           context,
                                           MaterialPageRoute(
                                             builder: (context) => ChatScreen(
-                                              userId: currentOrder!['order']
-                                                  ['userId']['_id'],
+                                              userId:
+                                                  currentOrder!['order']['userId']['_id'],
                                               chatPartnerName:
-                                                  currentOrder!['order']
-                                                      ['userId']['name'],
-                                              riderId: currentOrder!['order']
-                                                  ['assignedRider'],
+                                                  currentOrder!['order']['userId']['name'],
+                                              riderId:
+                                                  currentOrder!['order']['assignedRider'],
                                               currentUserType: 'rider',
                                             ),
                                           ),
@@ -3721,8 +3674,7 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                                       label: 'Map',
                                       onTap: () {
                                         _openGoogleMaps(
-                                          currentOrder?['order']['userId']
-                                              ['location'],
+                                          currentOrder?['order']['userId']['location'],
                                         );
                                       },
                                     ),
@@ -3751,7 +3703,8 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                                 width: 1,
                               ),
                             ),
-                            child: (currentOrder?['order']['paymentMethod'] ??
+                            child:
+                                (currentOrder?['order']['paymentMethod'] ??
                                             'Online')
                                         .toString()
                                         .toLowerCase() ==
@@ -3830,15 +3783,18 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                                           child: isLoadingUpiInfo
                                               ? const CircularProgressIndicator()
                                               : qrCodeUrl != null
-                                                  ? Column(
-                                                      children: [
-                                                        Image.network(
-                                                          qrCodeUrl!,
-                                                          width: 200,
-                                                          height: 200,
-                                                          loadingBuilder: (context,
-                                                              child,
-                                                              loadingProgress) {
+                                              ? Column(
+                                                  children: [
+                                                    Image.network(
+                                                      qrCodeUrl!,
+                                                      width: 200,
+                                                      height: 200,
+                                                      loadingBuilder:
+                                                          (
+                                                            context,
+                                                            child,
+                                                            loadingProgress,
+                                                          ) {
                                                             if (loadingProgress ==
                                                                 null) {
                                                               return child;
@@ -3847,87 +3803,82 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                                                               width: 200,
                                                               height: 200,
                                                               child: Center(
-                                                                child:
-                                                                    CircularProgressIndicator(
-                                                                  value: loadingProgress
+                                                                child: CircularProgressIndicator(
+                                                                  value:
+                                                                      loadingProgress
                                                                               .expectedTotalBytes !=
                                                                           null
-                                                                      ? loadingProgress
-                                                                              .cumulativeBytesLoaded /
-                                                                          loadingProgress
-                                                                              .expectedTotalBytes!
+                                                                      ? loadingProgress.cumulativeBytesLoaded /
+                                                                            loadingProgress.expectedTotalBytes!
                                                                       : null,
                                                                 ),
                                                               ),
                                                             );
                                                           },
-                                                          errorBuilder: (context,
-                                                              error,
-                                                              stackTrace) {
-                                                            print(
-                                                                'Error loading QR code: $error');
-                                                            return Container(
-                                                              width: 200,
-                                                              height: 200,
-                                                              color:
-                                                                  Colors.grey[300],
-                                                              child: const Center(
-                                                                child: Column(
-                                                                  mainAxisAlignment:
-                                                                      MainAxisAlignment
-                                                                          .center,
-                                                                  children: [
-                                                                    Icon(
-                                                                      Icons
-                                                                          .error_outline,
-                                                                      size: 40,
-                                                                      color: Colors
-                                                                          .red,
-                                                                    ),
-                                                                    SizedBox(
-                                                                        height:
-                                                                            8),
-                                                                    Text(
-                                                                      'Failed to load QR',
-                                                                      style:
-                                                                          TextStyle(
+                                                      errorBuilder: (context, error, stackTrace) {
+                                                        print(
+                                                          'Error loading QR code: $error',
+                                                        );
+                                                        return Container(
+                                                          width: 200,
+                                                          height: 200,
+                                                          color:
+                                                              Colors.grey[300],
+                                                          child: const Center(
+                                                            child: Column(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Icon(
+                                                                  Icons
+                                                                      .error_outline,
+                                                                  size: 40,
+                                                                  color: Colors
+                                                                      .red,
+                                                                ),
+                                                                SizedBox(
+                                                                  height: 8,
+                                                                ),
+                                                                Text(
+                                                                  'Failed to load QR',
+                                                                  style:
+                                                                      TextStyle(
                                                                         fontSize:
                                                                             12,
                                                                       ),
-                                                                    ),
-                                                                  ],
                                                                 ),
-                                                              ),
-                                                            );
-                                                          },
-                                                        ),
-                                                        if (upiId != null) ...[
-                                                          const SizedBox(
-                                                              height: 8),
-                                                          Text(
-                                                            'UPI ID: $upiId',
-                                                            style:
-                                                                const TextStyle(
-                                                              fontSize: 12,
-                                                              color: Colors.grey,
+                                                              ],
                                                             ),
                                                           ),
-                                                        ],
-                                                      ],
-                                                    )
-                                                  : Container(
-                                                      width: 200,
-                                                      height: 200,
-                                                      color: Colors.grey[300],
-                                                      child: const Center(
-                                                        child: Text(
-                                                          'No QR Code Available',
-                                                          style: TextStyle(
-                                                            fontSize: 14,
-                                                          ),
+                                                        );
+                                                      },
+                                                    ),
+                                                    if (upiId != null) ...[
+                                                      const SizedBox(height: 8),
+                                                      Text(
+                                                        'UPI ID: $upiId',
+                                                        style: const TextStyle(
+                                                          fontSize: 12,
+                                                          color: Colors.grey,
                                                         ),
                                                       ),
+                                                    ],
+                                                  ],
+                                                )
+                                              : Container(
+                                                  width: 200,
+                                                  height: 200,
+                                                  color: Colors.grey[300],
+                                                  child: const Center(
+                                                    child: Text(
+                                                      'No QR Code Available',
+                                                      style: TextStyle(
+                                                        fontSize: 14,
+                                                      ),
                                                     ),
+                                                  ),
+                                                ),
                                         ),
                                         const SizedBox(height: 8),
                                         const Center(
@@ -3974,46 +3925,136 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                         const SizedBox(height: 20),
 
                         // Order Delivered Button with Swipe Gesture
+                        // Container(
+                        //   width: double.infinity,
+                        //   margin: const EdgeInsets.all(20),
+                        //   child: Dismissible(
+                        //     key: const ValueKey("orderDeliveredSwipe"),
+                        //     direction: DismissDirection.startToEnd,
+                        //     confirmDismiss: (_) async {
+                        //       if (!isUpdatingStatus) {
+                        //         _handleOrderDelivered();
+                        //       }
+                        //       return false; // Prevent removal from tree
+                        //     },
+                        //     background: Container(
+                        //       decoration: BoxDecoration(
+                        //         color: const Color(0xFF5931DD),
+                        //         borderRadius: BorderRadius.circular(35),
+                        //       ),
+                        //       alignment: Alignment.centerLeft,
+                        //       padding: const EdgeInsets.only(left: 20),
+                        //       child: const Icon(
+                        //         Icons.keyboard_double_arrow_right,
+                        //         color: Colors.white,
+                        //         size: 28,
+                        //       ),
+                        //     ),
+                        //     child: Container(
+                        //       padding: const EdgeInsets.all(4),
+                        //       decoration: BoxDecoration(
+                        //         color: isUpdatingStatus
+                        //             ? Colors.grey
+                        //             : const Color(0xFF5931DD),
+                        //         borderRadius: BorderRadius.circular(35),
+                        //       ),
+                        //       child: Row(
+                        //         children: [
+                        //           Container(
+                        //             padding: const EdgeInsets.symmetric(
+                        //               horizontal: 20,
+                        //               vertical: 16,
+                        //             ),
+                        //             decoration: BoxDecoration(
+                        //               color: Colors.white,
+                        //               borderRadius: BorderRadius.circular(30),
+                        //             ),
+                        //             child: isUpdatingStatus
+                        //                 ? const SizedBox(
+                        //                     width: 20,
+                        //                     height: 20,
+                        //                     child: CircularProgressIndicator(
+                        //                       strokeWidth: 2,
+                        //                       valueColor:
+                        //                           AlwaysStoppedAnimation<Color>(
+                        //                             Colors.deepPurple,
+                        //                           ),
+                        //                     ),
+                        //                   )
+                        //                 : const Icon(
+                        //                     Icons.keyboard_double_arrow_right,
+                        //                     color: Colors.deepPurple,
+                        //                     size: 20,
+                        //                   ),
+                        //           ),
+                        //           Expanded(
+                        //             child: Center(
+                        //               child: Text(
+                        //                 isUpdatingStatus
+                        //                     ? 'Updating...'
+                        //                     : 'Order Delivered',
+                        //                 style: const TextStyle(
+                        //                   color: Colors.white,
+                        //                   fontSize: 16,
+                        //                   fontWeight: FontWeight.w600,
+                        //                 ),
+                        //               ),
+                        //             ),
+                        //           ),
+                        //         ],
+                        //       ),
+                        //     ),
+                        //   ),
+                        // ),
                         Container(
                           width: double.infinity,
                           margin: const EdgeInsets.all(20),
-                          child: Dismissible(
-                            key: const ValueKey("orderDeliveredSwipe"),
-                            direction: DismissDirection.startToEnd,
-                            confirmDismiss: (_) async {
-                              if (!isUpdatingStatus) {
-                                _handleOrderDelivered();
-                              }
-                              return false; // Prevent removal from tree
-                            },
-                            background: Container(
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF5931DD),
-                                borderRadius: BorderRadius.circular(35),
+                          child: Stack(
+                            children: [
+                              // Fixed background button
+                              Container(
+                                padding: const EdgeInsets.all(4),
+                                height: 60,
+                                decoration: BoxDecoration(
+                                  color: isUpdatingStatus
+                                      ? Colors.grey
+                                      : const Color(0xFF5931DD),
+                                  borderRadius: BorderRadius.circular(35),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    isUpdatingStatus
+                                        ? 'Updating...'
+                                        : 'Order Delivered',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
                               ),
-                              alignment: Alignment.centerLeft,
-                              padding: const EdgeInsets.only(left: 20),
-                              child: const Icon(
-                                Icons.keyboard_double_arrow_right,
-                                color: Colors.white,
-                                size: 28,
-                              ),
-                            ),
-                            child: Container(
-                              padding: const EdgeInsets.all(4),
-                              decoration: BoxDecoration(
-                                color: isUpdatingStatus
-                                    ? Colors.grey
-                                    : const Color(0xFF5931DD),
-                                borderRadius: BorderRadius.circular(35),
-                              ),
-                              child: Row(
-                                children: [
-                                  Container(
+                              // Dismissible white container only
+                              Dismissible(
+                                key: const ValueKey("orderDeliveredSwipe"),
+                                direction: DismissDirection.startToEnd,
+                                dismissThresholds: const {
+                                  DismissDirection.startToEnd: 0.9,
+                                },
+                                confirmDismiss: (_) async {
+                                  if (!isUpdatingStatus) {
+                                    _handleOrderDelivered();
+                                  }
+                                  return false;
+                                },
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 20,
                                       vertical: 16,
                                     ),
+                                    margin: const EdgeInsets.all(4),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(30),
@@ -4026,8 +4067,8 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                                               strokeWidth: 2,
                                               valueColor:
                                                   AlwaysStoppedAnimation<Color>(
-                                                Colors.deepPurple,
-                                              ),
+                                                    Colors.deepPurple,
+                                                  ),
                                             ),
                                           )
                                         : const Icon(
@@ -4036,23 +4077,9 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                                             size: 20,
                                           ),
                                   ),
-                                  Expanded(
-                                    child: Center(
-                                      child: Text(
-                                        isUpdatingStatus
-                                            ? 'Updating...'
-                                            : 'Order Delivered',
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
-                            ),
+                            ],
                           ),
                         ),
                       ],

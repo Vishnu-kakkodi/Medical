@@ -75,6 +75,7 @@ class LoginProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
+  
 
   void clearError() {
     _errorMessage = '';
