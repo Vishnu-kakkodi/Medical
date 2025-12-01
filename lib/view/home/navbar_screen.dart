@@ -19,10 +19,6 @@ class NavbarScreen extends StatelessWidget {
       HistoryScreen(),
       WalletScreen(),
       ProfileScreen()
-      // HomeScreen(),
-      // HistoryScreen(), // Changed from CategoryScreen to match your image
-      // CartScreen(),
-      // ProfileScreen(),
     ];
 
     return Scaffold(

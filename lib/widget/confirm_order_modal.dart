@@ -853,22 +853,6 @@
 //   }
 // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // import 'package:flutter/material.dart';
 // import 'package:medical_delivery_app/models/accepted_order_model.dart';
 // import 'package:medical_delivery_app/providers/new_order_provider.dart';
@@ -2104,23 +2088,6 @@
 //   }
 // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/models/accepted_order_model.dart';
 import 'package:medical_delivery_app/providers/new_order_provider.dart';
@@ -2210,9 +2177,7 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
       print('API URL: $baseUrl/acceptedorders/$riderid');
       final response = await http.get(
         Uri.parse('$baseUrl/acceptedorders/$riderid'),
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: {'Content-Type': 'application/json'},
       );
 
       print('Status Code: ${response.statusCode}');
@@ -2222,7 +2187,8 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
         final Map<String, dynamic> responseData = json.decode(response.body);
 
         if (responseData.containsKey('acceptedOrders')) {
-          final List<dynamic> acceptedOrdersList = responseData['acceptedOrders'];
+          final List<dynamic> acceptedOrdersList =
+              responseData['acceptedOrders'];
 
           final orderData = acceptedOrdersList.firstWhere(
             (order) => order['order']['_id'] == widget.orderId,
@@ -2290,8 +2256,10 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
     setState(() {
       _isUploadingImage = true;
     });
-
+     
+    
     try {
+
       final url = Uri.parse(
         'http://31.97.206.144:7021/api/rider/upload-medicine-proof/$riderid/${widget.orderId}',
       );
@@ -2323,7 +2291,9 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
         });
         _showSuccessSnackbar('Pickup image uploaded successfully!');
       } else {
-        throw Exception('Upload failed: ${response.statusCode} - $responseBody');
+        throw Exception(
+          'Upload failed: ${response.statusCode} - $responseBody',
+        );
       }
     } catch (e) {
       print('Error uploading image: $e');
@@ -2352,76 +2322,145 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
     );
   }
 
-  Future<void> _openGoogleMaps(dynamic location) async {
+  // Future<void> _openGoogleMaps(dynamic location) async {
+  //   try {
+  //     print('=== LOCATION DEBUG INFO ===');
+  //     print('Location type: ${location.runtimeType}');
+  //     print('Location: $location');
+
+  //     // Try to get coordinates - handle both 'coordinates' and 'cordinates'
+  //     List<dynamic>? coords;
+
+  //     if (location != null) {
+  //       if (location.coordinates != null) {
+  //         coords = location.coordinates;
+  //       } else if (location.cordinates != null) {
+  //         coords = location.cordinates;
+  //       }
+  //     }
+
+  //     print('Coordinates: $coords');
+  //     print('===========================');
+
+  //     if (coords != null && coords.length >= 2) {
+  //       final double latitude = coords[1].toDouble();
+  //       final double longitude = coords[0].toDouble();
+
+  //       print('Lat: $latitude, Lng: $longitude');
+
+  //       final String googleMapsUrl =
+  //           'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude';
+
+  //       final String googleMapsAppUrl = 'google.navigation:q=$latitude,$longitude';
+
+  //       bool launched = false;
+
+  //       try {
+  //         if (await canLaunchUrl(Uri.parse(googleMapsAppUrl))) {
+  //           launched = await launchUrl(
+  //             Uri.parse(googleMapsAppUrl),
+  //             mode: LaunchMode.externalApplication,
+  //           );
+  //         }
+  //       } catch (e) {
+  //         print('Could not launch Google Maps app: $e');
+  //       }
+
+  //       if (!launched) {
+  //         try {
+  //           if (await canLaunchUrl(Uri.parse(googleMapsUrl))) {
+  //             launched = await launchUrl(
+  //               Uri.parse(googleMapsUrl),
+  //               mode: LaunchMode.externalApplication,
+  //             );
+  //           }
+  //         } catch (e) {
+  //           print('Could not launch Google Maps web: $e');
+  //         }
+  //       }
+
+  //       if (!launched) {
+  //         _showErrorSnackbar(
+  //           'Could not open Google Maps. Please check if you have Google Maps installed.',
+  //         );
+  //       }
+  //     } else {
+  //       print('Invalid coordinates: $coords');
+  //       _showErrorSnackbar('Location coordinates are not available.');
+  //     }
+  //   } catch (e) {
+  //     print('Failed to open Google Maps: $e');
+  //     _showErrorSnackbar('Failed to open Google Maps: $e');
+  //   }
+  // }
+
+  Future<void> _openGoogleMaps(double latitude, double longitude) async {
     try {
-      print('=== LOCATION DEBUG INFO ===');
-      print('Location type: ${location.runtimeType}');
-      print('Location: $location');
-
-      // Try to get coordinates - handle both 'coordinates' and 'cordinates'
-      List<dynamic>? coords;
-      
-      if (location != null) {
-        if (location.coordinates != null) {
-          coords = location.coordinates;
-        } else if (location.cordinates != null) {
-          coords = location.cordinates;
-        }
-      }
-
-      print('Coordinates: $coords');
+      print('=== OPENING GOOGLE MAPS ===');
+      print('Latitude: $latitude');
+      print('Longitude: $longitude');
       print('===========================');
 
-      if (coords != null && coords.length >= 2) {
-        final double latitude = coords[1].toDouble();
-        final double longitude = coords[0].toDouble();
+      final String googleMapsUrl =
+          'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude';
 
-        print('Lat: $latitude, Lng: $longitude');
+      final String googleMapsAppUrl =
+          'google.navigation:q=$latitude,$longitude';
 
-        final String googleMapsUrl =
-            'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude';
+      bool launched = false;
 
-        final String googleMapsAppUrl = 'google.navigation:q=$latitude,$longitude';
+      // Try to launch Google Maps app first
+      try {
+        if (await canLaunchUrl(Uri.parse(googleMapsAppUrl))) {
+          launched = await launchUrl(
+            Uri.parse(googleMapsAppUrl),
+            mode: LaunchMode.externalApplication,
+          );
+        }
+      } catch (e) {
+        print('Could not launch Google Maps app: $e');
+      }
 
-        bool launched = false;
-
+      // If app launch failed, try web URL
+      if (!launched) {
         try {
-          if (await canLaunchUrl(Uri.parse(googleMapsAppUrl))) {
+          if (await canLaunchUrl(Uri.parse(googleMapsUrl))) {
             launched = await launchUrl(
-              Uri.parse(googleMapsAppUrl),
+              Uri.parse(googleMapsUrl),
               mode: LaunchMode.externalApplication,
             );
           }
         } catch (e) {
-          print('Could not launch Google Maps app: $e');
+          print('Could not launch Google Maps web: $e');
         }
+      }
 
-        if (!launched) {
-          try {
-            if (await canLaunchUrl(Uri.parse(googleMapsUrl))) {
-              launched = await launchUrl(
-                Uri.parse(googleMapsUrl),
-                mode: LaunchMode.externalApplication,
-              );
-            }
-          } catch (e) {
-            print('Could not launch Google Maps web: $e');
-          }
-        }
-
-        if (!launched) {
-          _showErrorSnackbar(
-            'Could not open Google Maps. Please check if you have Google Maps installed.',
-          );
-        }
-      } else {
-        print('Invalid coordinates: $coords');
-        _showErrorSnackbar('Location coordinates are not available.');
+      if (!launched) {
+        _showErrorSnackbar(
+          'Could not open Google Maps. Please check if you have Google Maps installed.',
+        );
       }
     } catch (e) {
       print('Failed to open Google Maps: $e');
       _showErrorSnackbar('Failed to open Google Maps: $e');
     }
+  }
+
+  Map<String, double>? _getPharmacyCoordinates() {
+    if (currentOrder == null || currentOrder!.order.orderItems.isEmpty) {
+      return null;
+    }
+
+    // Get the first item with a valid medicineId and pharmacy
+    for (var item in currentOrder!.order.orderItems) {
+      if (item.medicineId != null && item.medicineId!.pharmacyId != null) {
+        final pharmacy = item.medicineId!.pharmacyId;
+
+        return {'latitude': pharmacy.latitude, 'longitude': pharmacy.longitude};
+      }
+    }
+
+    return null;
   }
 
   void _showErrorSnackbar(String message) {
@@ -2540,22 +2579,103 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
     }
 
     if (currentOrder == null) {
-      return Scaffold(
-        body: const Center(
-          child: CircularProgressIndicator(),
-        ),
-      );
+      return Scaffold(body: const Center(child: CircularProgressIndicator()));
     }
 
     final order = currentOrder!;
+
+    String _getPharmacyName() {
+      if (currentOrder == null || currentOrder!.order.orderItems.isEmpty) {
+        return 'Not Available';
+      }
+
+      // Get the first item with a valid medicineId and pharmacy
+      for (var item in currentOrder!.order.orderItems) {
+        if (item.medicineId != null && item.medicineId!.pharmacyId != null) {
+          return item.medicineId!.pharmacyId.name;
+        }
+      }
+
+      return 'Not Available';
+    }
+
+    String _getPharmacyAddress() {
+      if (currentOrder == null || currentOrder!.order.orderItems.isEmpty) {
+        return 'Not Available';
+      }
+
+      // Get the first item with a valid medicineId and pharmacy
+      for (var item in currentOrder!.order.orderItems) {
+        if (item.medicineId != null && item.medicineId!.pharmacyId != null) {
+          final pharmacy = item.medicineId!.pharmacyId;
+          return '${pharmacy.address}';
+        }
+      }
+
+      return 'Not Available';
+    }
+
+    String _getPharmacyDescription() {
+      if (currentOrder == null || currentOrder!.order.orderItems.isEmpty) {
+        return 'Not Available';
+      }
+
+      // Get the first item with a valid medicineId and pharmacy
+      for (var item in currentOrder!.order.orderItems) {
+        if (item.medicineId != null && item.medicineId!.pharmacyId != null) {
+          final pharmacy = item.medicineId!;
+          return '${pharmacy.description}';
+        }
+      }
+
+      return 'Not Available';
+    }
+
+    String _getPharmacyContact() {
+      if (currentOrder == null || currentOrder!.order.orderItems.isEmpty) {
+        return 'Not Available';
+      }
+
+      // Get the first item with a valid medicineId and pharmacy
+      for (var item in currentOrder!.order.orderItems) {
+        if (item.medicineId != null && item.medicineId!.pharmacyId != null) {
+          final pharmacy = item.medicineId!.pharmacyId;
+          return '${pharmacy.vendorPhone}';
+        }
+      }
+
+      return 'Not Available';
+    }
 
     return Scaffold(
       body: Stack(
         children: [
           GestureDetector(
             onTap: () {
-              _openGoogleMaps(currentOrder?.order.userId.location);
+              final pharmacyCoords = _getPharmacyCoordinates();
+              if (pharmacyCoords != null) {
+                // Navigate to pharmacy location
+                _openGoogleMaps(
+                  pharmacyCoords['latitude']!,
+                  pharmacyCoords['longitude']!,
+                );
+              } else {
+                // Fallback to user location if pharmacy not available
+                final userLocation = currentOrder?.order.userId.location;
+                if (userLocation != null &&
+                    userLocation.coordinates.length >= 2) {
+                  _openGoogleMaps(
+                    userLocation.coordinates[1], // latitude
+                    userLocation.coordinates[0], // longitude
+                  );
+                } else {
+                  _showErrorSnackbar('Location not available');
+                }
+              }
             },
+            // onTap: () {
+            //   _openGoogleMaps(currentOrder?.order.userId.location);
+            // },
             child: Container(
               width: double.infinity,
               height: double.infinity,
@@ -2601,9 +2721,7 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
               onTap: () {
                 Navigator.pushAndRemoveUntil(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const NavbarScreen(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const NavbarScreen()),
                   (Route<dynamic> route) => false,
                 );
               },
@@ -2683,25 +2801,35 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Customer: ${order.order.userId.name}',
+                                'Pharmacy Name: ${_getPharmacyName()}',
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                               Text(
-                                'Phone: ${order.order.userId.mobile}',
+                                'address: ${_getPharmacyAddress()}',
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: Colors.grey[600],
+                                  fontWeight: FontWeight.w600,
+                                  color: const Color.fromARGB(255, 27, 27, 27),
                                 ),
                               ),
                               Text(
-                                'Total: ₹${_calculateTotalFromItems().toStringAsFixed(2)}',
+                                'Description: ${_getPharmacyDescription()}',
                                 style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF5931DD),
+                                  color: Color.fromARGB(255, 27, 27, 28),
+                                ),
+                              ),
+
+                              Text(
+                                'Contact: ${_getPharmacyContact().isNotEmpty ? _getPharmacyContact() : 'N/A'}',
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color.fromARGB(255, 27, 27, 28),
                                 ),
                               ),
                             ],
@@ -2753,7 +2881,7 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                               itemCount: order.order.orderItems.length,
                               itemBuilder: (context, index) {
                                 final item = order.order.orderItems[index];
-                                
+
                                 // ✅ FIX: Skip coupon items (items without medicineId)
                                 if (item.medicineId == null) {
                                   return const SizedBox.shrink();
@@ -2776,17 +2904,27 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                                         width: 50,
                                         height: 50,
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
                                         ),
                                         child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(8),
-                                          child: item.medicineId!.images.isNotEmpty
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                          child:
+                                              item.medicineId!.images.isNotEmpty
                                               ? Image.network(
                                                   item.medicineId!.images.first,
                                                   fit: BoxFit.cover,
-                                                  errorBuilder: (context, error, stackTrace) {
-                                                    return _buildErrorImage();
-                                                  },
+                                                  errorBuilder:
+                                                      (
+                                                        context,
+                                                        error,
+                                                        stackTrace,
+                                                      ) {
+                                                        return _buildErrorImage();
+                                                      },
                                                 )
                                               : _buildErrorImage(),
                                         ),
@@ -2795,7 +2933,8 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
 
                                       Expanded(
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               item.medicineId!.name,
@@ -2896,7 +3035,8 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                       children: [
                         Expanded(
                           child: GestureDetector(
-                            onTap: _isUploadingImage || _imageUploadedSuccessfully
+                            onTap:
+                                _isUploadingImage || _imageUploadedSuccessfully
                                 ? null
                                 : _pickImage,
                             child: Container(
@@ -3014,7 +3154,9 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
                             ),
                             child: Center(
                               child: Text(
-                                isUpdatingStatus ? 'Updating...' : 'Order Pickup',
+                                isUpdatingStatus
+                                    ? 'Updating...'
+                                    : 'Order Pickup',
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,

@@ -606,9 +606,11 @@
 //   }
 // }
 
+
+
+
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/models/order_model.dart';
-import 'package:medical_delivery_app/providers/accept_pickup_provider.dart';
 import 'package:medical_delivery_app/view/home/navbar_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:medical_delivery_app/providers/new_order_provider.dart';
@@ -640,11 +642,10 @@ class _OrderModalState extends State<OrderModal> {
       builder: (context, provider, child) {
         final order = provider.getOrderById(widget.orderId);
 
-final NewOrderItem? newOrderItem = provider.newOrders.firstWhere(
-  (item) => item.order.id == widget.orderId,
-  orElse: () => null as NewOrderItem, // safe cast for nullability
-);
-
+        final NewOrderItem? newOrderItem = provider.newOrders.firstWhere(
+          (item) => item.order.id == widget.orderId,
+          orElse: () => null as NewOrderItem, // safe cast for nullability
+        );
 
         if (order == null || newOrderItem == null) {
           return Container(
@@ -777,6 +778,15 @@ final NewOrderItem? newOrderItem = provider.newOrders.firstWhere(
                       const SizedBox(height: 8),
 
 
+                       Text(
+                        '₹${newOrderItem.estimatedEarning}',
+                        style: const TextStyle(
+                          fontSize: 36,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
+
                       // Text(
                       //   '₹${newOrderItem.billingDetails.deliveryCharge}',
                       //   style: const TextStyle(
@@ -785,15 +795,13 @@ final NewOrderItem? newOrderItem = provider.newOrders.firstWhere(
                       //   ),
                       // ),
 
-
-                      Text(
-                        '₹${order.totalAmount.toStringAsFixed(0)}',
-                        style: const TextStyle(
-                          fontSize: 36,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
+                      // Text(
+                      //   '₹${order.totalAmount.toStringAsFixed(0)}',
+                      //   style: const TextStyle(
+                      //     fontSize: 36,
+                      //     fontWeight: FontWeight.bold,
+                      //   ),
+                      // ),
                       const Divider(),
                       const SizedBox(height: 20),
 

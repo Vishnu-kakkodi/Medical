@@ -3542,6 +3542,19 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
                                   color: Colors.black,
                                 ),
                               ),
+
+                              Text(
+                                currentOrder != null &&
+                                        currentOrder!['order'] != null &&
+                                        currentOrder!['order']['userId'] != null
+                                    ? '${currentOrder!['order']['userId']['mobile'] ?? 'Customer Name'}'
+                                    : 'Loading...',
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black,
+                                ),
+                              ),
                               const SizedBox(height: 4),
                               Text(
                                 _buildFullAddress(),

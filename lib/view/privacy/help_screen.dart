@@ -169,6 +169,11 @@ class _HelpScreenState extends State<HelpScreen> {
         Uri.parse('http://31.97.206.144:7021/api/admin/allfaq'),
       );
 
+
+      print('response status code for allfaqs ${response.statusCode}');
+      print('response bodyyyyyyyyyyy for faqs ${response.body}');
+
+
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         setState(() {

@@ -1357,6 +1357,7 @@ class Pharmacy {
   final String name;
   final double latitude;
   final double longitude;
+  final String?vendorPhone;
   final String? address; // ✅ Make nullable as it might not always be present
 
   Pharmacy({
@@ -1365,6 +1366,7 @@ class Pharmacy {
     required this.latitude,
     required this.longitude,
     this.address,
+    this.vendorPhone,
   });
 
   factory Pharmacy.fromJson(Map<String, dynamic> json) {
@@ -1374,6 +1376,7 @@ class Pharmacy {
       latitude: (json['latitude'] ?? 0).toDouble(),
       longitude: (json['longitude'] ?? 0).toDouble(),
       address: json['address'],
+      vendorPhone: json['vendorPhone']
     );
   }
 
@@ -1384,6 +1387,7 @@ class Pharmacy {
       'latitude': latitude,
       'longitude': longitude,
       if (address != null) 'address': address,
+      'vendorPhone':vendorPhone
     };
   }
 }
