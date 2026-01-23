@@ -3,8 +3,7 @@ import 'package:medical_delivery_app/providers/create_query_provider.dart';
 import 'package:provider/provider.dart';
 
 class QueryScreen extends StatelessWidget {
-  final String riderId; // Pass this from your app
-  
+  final String riderId; 
   const QueryScreen({
     super.key,
     required this.riderId,

@@ -2560,18 +2560,23 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.error_outline, size: 64, color: Colors.grey),
+              // Icon(Icons.error_outline, size: 64, color: Colors.grey),
               SizedBox(height: 16),
-              Text(
-                errorMessage!,
+              // Text(
+              //   errorMessage!,
+              //   style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+              //   textAlign: TextAlign.center,
+              // ),
+               Text(
+                'No order found for this rider',
                 style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: _refreshOrderDetails,
-                child: Text('Retry'),
-              ),
+              // ElevatedButton(
+              //   onPressed: _refreshOrderDetails,
+              //   child: Text('Retry'),
+              // ),
             ],
           ),
         ),

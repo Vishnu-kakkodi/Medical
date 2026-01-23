@@ -3700,214 +3700,228 @@ class _OrderDeliveredModalState extends State<OrderDeliveredModal> {
 
                         const SizedBox(height: 20),
 
-                        // Payment status
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 12,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF0F9F0),
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: const Color(0xFFE0F2E0),
-                                width: 1,
+                        if ((currentOrder?['order']['paymentMethod'] ??
+                                    'Online')
+                                .toString()
+                                .toLowerCase() !=
+                            'online')
+                          // Payment status
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 12,
                               ),
-                            ),
-                            child:
-                                (currentOrder?['order']['paymentMethod'] ??
-                                            'Online')
-                                        .toString()
-                                        .toLowerCase() ==
-                                    'online'
-                                ? Row(
-                                    children: [
-                                      Container(
-                                        width: 20,
-                                        height: 20,
-                                        decoration: const BoxDecoration(
-                                          color: Colors.green,
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: const Icon(
-                                          Icons.check,
-                                          color: Colors.white,
-                                          size: 14,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 12),
-                                      const Text(
-                                        'Bill Paid Through Online',
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                          color: Colors.black,
-                                        ),
-                                      ),
-                                    ],
-                                  )
-                                : Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      const Text(
-                                        "Choose Payment Method:",
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      Row(
-                                        children: [
-                                          Radio<String>(
-                                            value: "Cash",
-                                            groupValue: selectedPaymentOption,
-                                            onChanged: (value) {
-                                              setState(
-                                                () => selectedPaymentOption =
-                                                    value,
-                                              );
-                                            },
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF0F9F0),
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(
+                                  color: const Color(0xFFE0F2E0),
+                                  width: 1,
+                                ),
+                              ),
+                              child:
+                                  (currentOrder?['order']['paymentMethod'] ??
+                                              'Online')
+                                          .toString()
+                                          .toLowerCase() ==
+                                      'online'
+                                  ? Row(
+                                      children: [
+                                        Container(
+                                          width: 20,
+                                          height: 20,
+                                          decoration: const BoxDecoration(
+                                            color: Colors.green,
+                                            shape: BoxShape.circle,
                                           ),
-                                          const Text("Cash"),
-                                          Radio<String>(
-                                            value: "Online",
-                                            groupValue: selectedPaymentOption,
-                                            onChanged: (value) async {
-                                              setState(
-                                                () => selectedPaymentOption =
-                                                    value,
-                                              );
-                                              // Load UPI info when Online is selected
-                                              if (value == "Online") {
-                                                await _loadUpiInfo();
-                                              }
-                                            },
+                                          child: const Icon(
+                                            Icons.check,
+                                            color: Colors.white,
+                                            size: 14,
                                           ),
-                                          const Text("Online"),
-                                        ],
-                                      ),
-                                      if (selectedPaymentOption ==
-                                          "Online") ...[
-                                        const SizedBox(height: 10),
-                                        Center(
-                                          child: isLoadingUpiInfo
-                                              ? const CircularProgressIndicator()
-                                              : qrCodeUrl != null
-                                              ? Column(
-                                                  children: [
-                                                    Image.network(
-                                                      qrCodeUrl!,
-                                                      width: 200,
-                                                      height: 200,
-                                                      loadingBuilder:
-                                                          (
-                                                            context,
-                                                            child,
-                                                            loadingProgress,
-                                                          ) {
-                                                            if (loadingProgress ==
-                                                                null) {
-                                                              return child;
-                                                            }
-                                                            return SizedBox(
-                                                              width: 200,
-                                                              height: 200,
-                                                              child: Center(
-                                                                child: CircularProgressIndicator(
-                                                                  value:
-                                                                      loadingProgress
-                                                                              .expectedTotalBytes !=
-                                                                          null
-                                                                      ? loadingProgress.cumulativeBytesLoaded /
-                                                                            loadingProgress.expectedTotalBytes!
-                                                                      : null,
-                                                                ),
-                                                              ),
-                                                            );
-                                                          },
-                                                      errorBuilder: (context, error, stackTrace) {
-                                                        print(
-                                                          'Error loading QR code: $error',
-                                                        );
-                                                        return Container(
-                                                          width: 200,
-                                                          height: 200,
-                                                          color:
-                                                              Colors.grey[300],
-                                                          child: const Center(
-                                                            child: Column(
-                                                              mainAxisAlignment:
-                                                                  MainAxisAlignment
-                                                                      .center,
-                                                              children: [
-                                                                Icon(
-                                                                  Icons
-                                                                      .error_outline,
-                                                                  size: 40,
-                                                                  color: Colors
-                                                                      .red,
-                                                                ),
-                                                                SizedBox(
-                                                                  height: 8,
-                                                                ),
-                                                                Text(
-                                                                  'Failed to load QR',
-                                                                  style:
-                                                                      TextStyle(
-                                                                        fontSize:
-                                                                            12,
-                                                                      ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        );
-                                                      },
-                                                    ),
-                                                    if (upiId != null) ...[
-                                                      const SizedBox(height: 8),
-                                                      Text(
-                                                        'UPI ID: $upiId',
-                                                        style: const TextStyle(
-                                                          fontSize: 12,
-                                                          color: Colors.grey,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ],
-                                                )
-                                              : Container(
-                                                  width: 200,
-                                                  height: 200,
-                                                  color: Colors.grey[300],
-                                                  child: const Center(
-                                                    child: Text(
-                                                      'No QR Code Available',
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
                                         ),
-                                        const SizedBox(height: 8),
-                                        const Center(
-                                          child: Text(
-                                            "Scan to Pay",
-                                            style: TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w500,
-                                            ),
+                                        const SizedBox(width: 12),
+                                        const Text(
+                                          'Bill Paid Through Online',
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500,
+                                            color: Colors.black,
                                           ),
                                         ),
                                       ],
-                                    ],
-                                  ),
+                                    )
+                                  : Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        const Text(
+                                          "Choose Payment Method:",
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                        Row(
+                                          children: [
+                                            Radio<String>(
+                                              value: "Cash",
+                                              groupValue: selectedPaymentOption,
+                                              onChanged: (value) {
+                                                setState(
+                                                  () => selectedPaymentOption =
+                                                      value,
+                                                );
+                                              },
+                                            ),
+                                            const Text("Cash"),
+                                            Radio<String>(
+                                              value: "Online",
+                                              groupValue: selectedPaymentOption,
+                                              onChanged: (value) async {
+                                                setState(
+                                                  () => selectedPaymentOption =
+                                                      value,
+                                                );
+                                                // Load UPI info when Online is selected
+                                                if (value == "Online") {
+                                                  await _loadUpiInfo();
+                                                }
+                                              },
+                                            ),
+                                            const Text("Online"),
+                                          ],
+                                        ),
+                                        if (selectedPaymentOption ==
+                                            "Online") ...[
+                                          const SizedBox(height: 10),
+                                          Center(
+                                            child: isLoadingUpiInfo
+                                                ? const CircularProgressIndicator()
+                                                : qrCodeUrl != null
+                                                ? Column(
+                                                    children: [
+                                                      Image.network(
+                                                        qrCodeUrl!,
+                                                        width: 200,
+                                                        height: 200,
+                                                        loadingBuilder:
+                                                            (
+                                                              context,
+                                                              child,
+                                                              loadingProgress,
+                                                            ) {
+                                                              if (loadingProgress ==
+                                                                  null) {
+                                                                return child;
+                                                              }
+                                                              return SizedBox(
+                                                                width: 200,
+                                                                height: 200,
+                                                                child: Center(
+                                                                  child: CircularProgressIndicator(
+                                                                    value:
+                                                                        loadingProgress.expectedTotalBytes !=
+                                                                            null
+                                                                        ? loadingProgress.cumulativeBytesLoaded /
+                                                                              loadingProgress.expectedTotalBytes!
+                                                                        : null,
+                                                                  ),
+                                                                ),
+                                                              );
+                                                            },
+                                                        errorBuilder:
+                                                            (
+                                                              context,
+                                                              error,
+                                                              stackTrace,
+                                                            ) {
+                                                              print(
+                                                                'Error loading QR code: $error',
+                                                              );
+                                                              return Container(
+                                                                width: 200,
+                                                                height: 200,
+                                                                color: Colors
+                                                                    .grey[300],
+                                                                child: const Center(
+                                                                  child: Column(
+                                                                    mainAxisAlignment:
+                                                                        MainAxisAlignment
+                                                                            .center,
+                                                                    children: [
+                                                                      Icon(
+                                                                        Icons
+                                                                            .error_outline,
+                                                                        size:
+                                                                            40,
+                                                                        color: Colors
+                                                                            .red,
+                                                                      ),
+                                                                      SizedBox(
+                                                                        height:
+                                                                            8,
+                                                                      ),
+                                                                      Text(
+                                                                        'Failed to load QR',
+                                                                        style: TextStyle(
+                                                                          fontSize:
+                                                                              12,
+                                                                        ),
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                              );
+                                                            },
+                                                      ),
+                                                      if (upiId != null) ...[
+                                                        const SizedBox(
+                                                          height: 8,
+                                                        ),
+                                                        Text(
+                                                          'UPI ID: $upiId',
+                                                          style:
+                                                              const TextStyle(
+                                                                fontSize: 12,
+                                                                color:
+                                                                    Colors.grey,
+                                                              ),
+                                                        ),
+                                                      ],
+                                                    ],
+                                                  )
+                                                : Container(
+                                                    width: 200,
+                                                    height: 200,
+                                                    color: Colors.grey[300],
+                                                    child: const Center(
+                                                      child: Text(
+                                                        'No QR Code Available',
+                                                        style: TextStyle(
+                                                          fontSize: 14,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          const Center(
+                                            child: Text(
+                                              "Scan to Pay",
+                                              style: TextStyle(
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ],
+                                    ),
+                            ),
                           ),
-                        ),
 
                         const SizedBox(height: 20),
 

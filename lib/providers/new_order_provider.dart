@@ -405,7 +405,7 @@ class NewOrderProvider extends ChangeNotifier {
             assignedRider: currentOrderItem.order.assignedRider,
             assignedRiderStatus: currentOrderItem.order.assignedRiderStatus,
             createdAt: currentOrderItem.order.createdAt,
-            updatedAt: DateTime.now(), // Updated timestamp
+            updatedAt: DateTime.now(), orderId: currentOrderItem.order.orderId, pharmacyResponses: [], // Updated timestamp
           );
 
           // Create updated NewOrderItem

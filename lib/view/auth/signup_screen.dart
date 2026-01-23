@@ -15,7 +15,7 @@
 // //   final _emailController = TextEditingController();
 // //   final _phoneController = TextEditingController();
 // //   final _passwordController=TextEditingController();
-  
+
 // //   File? _drivingLicenseImage;
 // //   final ImagePicker _picker = ImagePicker();
 // //   bool _isLoading = false;
@@ -36,7 +36,7 @@
 // //         maxHeight: 1800,
 // //         imageQuality: 85,
 // //       );
-      
+
 // //       if (image != null) {
 // //         setState(() {
 // //           _drivingLicenseImage = File(image.path);
@@ -120,7 +120,6 @@
 // //     return null;
 // //   }
 
-
 // //   String? _validatePassword(String? value) {
 // //   if (value == null || value.trim().isEmpty) {
 // //     return 'Password is required';
@@ -136,7 +135,6 @@
 // //   return null;
 // // }
 
-
 // //   @override
 // //   Widget build(BuildContext context) {
 // //     return Scaffold(
@@ -146,7 +144,7 @@
 // //         backgroundColor: Colors.transparent,
 // //         elevation: 0,
 // //         foregroundColor: Colors.black87,
-        
+
 // //         centerTitle: true,
 // //       ),
 // //       body: SafeArea(
@@ -365,8 +363,8 @@
 // //               color: Colors.white,
 // //               borderRadius: BorderRadius.circular(12),
 // //               border: Border.all(
-// //                 color: _drivingLicenseImage == null 
-// //                     ? Colors.grey[300]! 
+// //                 color: _drivingLicenseImage == null
+// //                     ? Colors.grey[300]!
 // //                     : Colors.blue[600]!,
 // //                 width: _drivingLicenseImage == null ? 1 : 2,
 // //               ),
@@ -476,22 +474,6 @@
 // //   }
 // // }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // import 'package:flutter/material.dart';
 // import 'package:image_picker/image_picker.dart';
 // import 'package:medical_delivery_app/providers/signup_provider.dart';
@@ -512,7 +494,7 @@
 //   final _emailController = TextEditingController();
 //   final _phoneController = TextEditingController();
 //   final _passwordController = TextEditingController();
-  
+
 //   File? _drivingLicenseImage;
 //   File? _profileImage;
 //   final ImagePicker _picker = ImagePicker();
@@ -544,7 +526,7 @@
 //         maxHeight: 1800,
 //         imageQuality: 85,
 //       );
-      
+
 //       if (image != null) {
 //         setState(() {
 //           _drivingLicenseImage = File(image.path);
@@ -559,7 +541,7 @@
 
 //   void _showSnackBar(String message, {bool isError = false}) {
 //     if (!mounted) return;
-    
+
 //     ScaffoldMessenger.of(context).showSnackBar(
 //       SnackBar(
 //         content: Text(message),
@@ -571,14 +553,12 @@
 //     );
 //   }
 
-
-
 // // Replace your _handleSignup method with this fixed version:
 
 // Future<void> _handleSignup() async {
 //   // Clear any existing error
 //   context.read<SignupProvider>().clearError();
-  
+
 //   if (!_formKey.currentState!.validate()) {
 //     return;
 //   }
@@ -589,10 +569,10 @@
 //   }
 
 //   final signupProvider = context.read<SignupProvider>();
-  
+
 //   try {
 //     print('Starting signup process...');
-    
+
 //     final success = await signupProvider.signupRider(
 //       name: _nameController.text,
 //       email: _emailController.text,
@@ -614,17 +594,17 @@
 //     if (success) {
 //       print('Signup successful, showing success message');
 //       _showSnackBar('Account created successfully!');
-      
+
 //       // Wait for SnackBar to show
 //       await Future.delayed(const Duration(milliseconds: 800));
-      
+
 //       if (!mounted) {
 //         print('Widget unmounted after delay');
 //         return;
 //       }
-      
+
 //       print('Navigating to NavbarScreen');
-      
+
 //       // Navigate with replacement
 //       Navigator.pushAndRemoveUntil(
 //         context,
@@ -634,7 +614,7 @@
 //         ),
 //         (Route<dynamic> route) => false,
 //       );
-      
+
 //       print('Navigation completed');
 //     } else {
 //       print('Signup failed');
@@ -642,7 +622,7 @@
 //       String errorMsg = signupProvider.errorMessage ?? 'Signup failed. Please try again.';
 //       _showSnackBar(errorMsg, isError: true);
 //     }
-    
+
 //   } catch (e) {
 //     print('Exception during signup: $e');
 //     if (mounted) {
@@ -714,7 +694,7 @@
 //           builder: (context, signupProvider, child) {
 //             // Show error message if any
 //             WidgetsBinding.instance.addPostFrameCallback((_) {
-//               if (signupProvider.state == SignupState.error && 
+//               if (signupProvider.state == SignupState.error &&
 //                   signupProvider.errorMessage != null) {
 //                 _showSnackBar(signupProvider.errorMessage!, isError: true);
 //               }
@@ -953,8 +933,8 @@
 //               color: Colors.white,
 //               borderRadius: BorderRadius.circular(12),
 //               border: Border.all(
-//                 color: _drivingLicenseImage == null 
-//                     ? Colors.grey[300]! 
+//                 color: _drivingLicenseImage == null
+//                     ? Colors.grey[300]!
 //                     : Colors.blue[600]!,
 //                 width: _drivingLicenseImage == null ? 1 : 2,
 //               ),
@@ -1064,12 +1044,8 @@
 //   }
 // }
 
-
-
-
-
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:medical_delivery_app/providers/signup_provider.dart';
 import 'package:medical_delivery_app/view/auth/splash_screen.dart';
@@ -1089,7 +1065,7 @@ class _SignupScreenState extends State<SignupScreen> {
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
-  
+
   File? _drivingLicenseImage;
   File? _profileImage;
   final ImagePicker _picker = ImagePicker();
@@ -1120,7 +1096,7 @@ class _SignupScreenState extends State<SignupScreen> {
         maxHeight: 1800,
         imageQuality: 85,
       );
-      
+
       if (image != null) {
         setState(() {
           if (isProfile) {
@@ -1138,7 +1114,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
   void _showSnackBar(String message, {bool isError = false}) {
     if (!mounted) return;
-    
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
@@ -1152,7 +1128,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
   Future<void> _handleSignup() async {
     context.read<SignupProvider>().clearError();
-    
+
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -1168,10 +1144,10 @@ class _SignupScreenState extends State<SignupScreen> {
     }
 
     final signupProvider = context.read<SignupProvider>();
-    
+
     try {
       print('Starting signup process...');
-      
+
       final success = await signupProvider.signupRider(
         name: _nameController.text,
         email: _emailController.text,
@@ -1188,23 +1164,21 @@ class _SignupScreenState extends State<SignupScreen> {
       if (success) {
         print('Signup successful, showing success message');
         _showSnackBar('Account created successfully!');
-        
+
         await Future.delayed(const Duration(milliseconds: 800));
-        
+
         if (!mounted) return;
-        
+
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(
-            builder: (context) => const SplashScreen(),
-          ),
+          MaterialPageRoute(builder: (context) => const SplashScreen()),
           (Route<dynamic> route) => false,
         );
       } else {
-        String errorMsg = signupProvider.errorMessage ?? 'Signup failed. Please try again.';
+        String errorMsg =
+            signupProvider.errorMessage ?? 'Signup failed. Please try again.';
         _showSnackBar(errorMsg, isError: true);
       }
-      
     } catch (e) {
       print('Exception during signup: $e');
       if (mounted) {
@@ -1239,6 +1213,9 @@ class _SignupScreenState extends State<SignupScreen> {
     final provider = context.read<SignupProvider>();
     if (value == null || value.trim().isEmpty) {
       return 'Phone number is required';
+    }
+    if (value.length != 10) {
+      return 'Phone number must be exactly 10 digits';
     }
     if (!provider.isValidPhone(value)) {
       return 'Enter a valid phone number';
@@ -1275,7 +1252,7 @@ class _SignupScreenState extends State<SignupScreen> {
         child: Consumer<SignupProvider>(
           builder: (context, signupProvider, child) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (signupProvider.state == SignupState.error && 
+              if (signupProvider.state == SignupState.error &&
                   signupProvider.errorMessage != null) {
                 _showSnackBar(signupProvider.errorMessage!, isError: true);
               }
@@ -1291,18 +1268,19 @@ class _SignupScreenState extends State<SignupScreen> {
                     const SizedBox(height: 20),
                     Text(
                       'Join Us Today',
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black87,
-                      ),
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
+                          ),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'Create your account to get started',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Colors.grey[600],
-                      ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyLarge?.copyWith(color: Colors.grey[600]),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 40),
@@ -1343,6 +1321,12 @@ class _SignupScreenState extends State<SignupScreen> {
                       validator: _validatePhone,
                       keyboardType: TextInputType.phone,
                       textInputAction: TextInputAction.next,
+                      maxLength: 10, // Add this
+                      inputFormatters: [
+                        // Add this
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(10),
+                      ],
                     ),
                     const SizedBox(height: 20),
 
@@ -1363,7 +1347,9 @@ class _SignupScreenState extends State<SignupScreen> {
                           });
                         },
                         icon: Icon(
-                          _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                          _obscurePassword
+                              ? Icons.visibility_off
+                              : Icons.visibility,
                           color: Colors.grey[600],
                         ),
                       ),
@@ -1376,7 +1362,9 @@ class _SignupScreenState extends State<SignupScreen> {
 
                     // Sign Up Button
                     ElevatedButton(
-                      onPressed: signupProvider.isLoading ? null : _handleSignup,
+                      onPressed: signupProvider.isLoading
+                          ? null
+                          : _handleSignup,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.blue[600],
                         foregroundColor: Colors.white,
@@ -1392,7 +1380,9 @@ class _SignupScreenState extends State<SignupScreen> {
                               width: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  Colors.white,
+                                ),
                               ),
                             )
                           : const Text(
@@ -1414,6 +1404,67 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
+  // Widget _buildTextField({
+  //   required TextEditingController controller,
+  //   required String label,
+  //   required String hint,
+  //   required IconData icon,
+  //   required String? Function(String?) validator,
+  //   TextInputType? keyboardType,
+  //   TextInputAction? textInputAction,
+  //   bool obscureText = false,
+  //   Widget? suffixIcon,
+  // }) {
+  //   return Column(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       Text(
+  //         label,
+  //         style: const TextStyle(
+  //           fontSize: 16,
+  //           fontWeight: FontWeight.w500,
+  //           color: Colors.black87,
+  //         ),
+  //       ),
+  //       const SizedBox(height: 8),
+  //       TextFormField(
+  //         controller: controller,
+  //         validator: validator,
+  //         keyboardType: keyboardType,
+  //         textInputAction: textInputAction,
+  //         obscureText: obscureText,
+  //         decoration: InputDecoration(
+  //           hintText: hint,
+  //           prefixIcon: Icon(icon, color: Colors.grey[600]),
+  //           suffixIcon: suffixIcon,
+  //           filled: true,
+  //           fillColor: Colors.white,
+  //           border: OutlineInputBorder(
+  //             borderRadius: BorderRadius.circular(12),
+  //             borderSide: BorderSide(color: Colors.grey[300]!),
+  //           ),
+  //           enabledBorder: OutlineInputBorder(
+  //             borderRadius: BorderRadius.circular(12),
+  //             borderSide: BorderSide(color: Colors.grey[300]!),
+  //           ),
+  //           focusedBorder: OutlineInputBorder(
+  //             borderRadius: BorderRadius.circular(12),
+  //             borderSide: BorderSide(color: Colors.blue[600]!, width: 2),
+  //           ),
+  //           errorBorder: OutlineInputBorder(
+  //             borderRadius: BorderRadius.circular(12),
+  //             borderSide: const BorderSide(color: Colors.red, width: 2),
+  //           ),
+  //           contentPadding: const EdgeInsets.symmetric(
+  //             horizontal: 16,
+  //             vertical: 16,
+  //           ),
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
+
   Widget _buildTextField({
     required TextEditingController controller,
     required String label,
@@ -1424,6 +1475,8 @@ class _SignupScreenState extends State<SignupScreen> {
     TextInputAction? textInputAction,
     bool obscureText = false,
     Widget? suffixIcon,
+    int? maxLength, // Add this parameter
+    List<TextInputFormatter>? inputFormatters, // Add this parameter
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1443,10 +1496,15 @@ class _SignupScreenState extends State<SignupScreen> {
           keyboardType: keyboardType,
           textInputAction: textInputAction,
           obscureText: obscureText,
+          maxLength: maxLength, // Add this
+          inputFormatters: inputFormatters, // Add this
           decoration: InputDecoration(
             hintText: hint,
             prefixIcon: Icon(icon, color: Colors.grey[600]),
             suffixIcon: suffixIcon,
+            counterText: maxLength != null
+                ? ''
+                : null, // Add this to hide counter
             filled: true,
             fillColor: Colors.white,
             border: OutlineInputBorder(
@@ -1498,8 +1556,8 @@ class _SignupScreenState extends State<SignupScreen> {
                   color: Colors.white,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: _profileImage == null 
-                        ? Colors.grey[300]! 
+                    color: _profileImage == null
+                        ? Colors.grey[300]!
                         : Colors.blue[600]!,
                     width: 3,
                   ),
@@ -1550,13 +1608,10 @@ class _SignupScreenState extends State<SignupScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          _profileImage == null 
-              ? 'Tap to add profile picture' 
+          _profileImage == null
+              ? 'Tap to add profile picture'
               : 'Tap to change picture',
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey[600],
-          ),
+          style: TextStyle(fontSize: 12, color: Colors.grey[600]),
         ),
         if (_profileImage != null) ...[
           const SizedBox(height: 4),
@@ -1602,8 +1657,8 @@ class _SignupScreenState extends State<SignupScreen> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: _drivingLicenseImage == null 
-                    ? Colors.grey[300]! 
+                color: _drivingLicenseImage == null
+                    ? Colors.grey[300]!
                     : Colors.blue[600]!,
                 width: _drivingLicenseImage == null ? 1 : 2,
               ),
@@ -1629,10 +1684,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       const SizedBox(height: 4),
                       Text(
                         'Tap to select from gallery',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey[500],
-                        ),
+                        style: TextStyle(fontSize: 14, color: Colors.grey[500]),
                       ),
                     ],
                   )

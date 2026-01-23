@@ -20,8 +20,6 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
-
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -266,49 +264,60 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           //   _stopAlertSound();
           // });
 
-
           final latestOrder = orderProvider.pendingOrders.first;
 
-showModalBottomSheet<bool>(
-  context: context,
-  isScrollControlled: true,
-  backgroundColor: Colors.transparent,
-  isDismissible: false,
-  enableDrag: false,
-  builder: (context) => OrderModal(orderId: latestOrder.order.id),
-).then((result) async {
-  _stopAlertSound();
-  _hasShownModal = false;
+          showModalBottomSheet<bool>(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            isDismissible: false,
+            enableDrag: false,
+            builder: (context) => OrderModal(orderId: latestOrder.order.id),
+          ).then((result) async {
+            _stopAlertSound();
+            _hasShownModal = false;
 
-  if (result == true) {
-    _previousPendingOrdersCount--;
-    
-    // Refresh dashboard data
-    await Future.wait([
-      Provider.of<DashboardProvider>(context, listen: false).refreshDashboard(),
-      Provider.of<NewOrderProvider>(context, listen: false).refreshOrders(),
-    ]);
-    
-    // Show the confirm order modal
-    if (mounted) {
-      showModalBottomSheet(
-        context: context,
-        backgroundColor: Colors.transparent,
-        isScrollControlled: true,
-        isDismissible: false,
-        enableDrag: false,
-        builder: (context) => ConfirmOrderModal(orderId: latestOrder.order.id),
-      );
-    }
-  } else{
-        // Refresh dashboard data
-    await Future.wait([
-      Provider.of<DashboardProvider>(context, listen: false).refreshDashboard(),
-      Provider.of<NewOrderProvider>(context, listen: false).refreshOrders(),
-    ]);
-  }
-});
+            if (result == true) {
+              _previousPendingOrdersCount--;
 
+              // Refresh dashboard data
+              await Future.wait([
+                Provider.of<DashboardProvider>(
+                  context,
+                  listen: false,
+                ).refreshDashboard(),
+                Provider.of<NewOrderProvider>(
+                  context,
+                  listen: false,
+                ).refreshOrders(),
+              ]);
+
+              // Show the confirm order modal
+              if (mounted) {
+                showModalBottomSheet(
+                  context: context,
+                  backgroundColor: Colors.transparent,
+                  isScrollControlled: true,
+                  isDismissible: false,
+                  enableDrag: false,
+                  builder: (context) =>
+                      ConfirmOrderModal(orderId: latestOrder.order.id),
+                );
+              }
+            } else {
+              // Refresh dashboard data
+              await Future.wait([
+                Provider.of<DashboardProvider>(
+                  context,
+                  listen: false,
+                ).refreshDashboard(),
+                Provider.of<NewOrderProvider>(
+                  context,
+                  listen: false,
+                ).refreshOrders(),
+              ]);
+            }
+          });
         });
       }
     } else {
@@ -348,204 +357,229 @@ showModalBottomSheet<bool>(
   //   }
   // }
 
-//   void _handleOrderButtonTap(
-//   BuildContext context,
-//   NewOrderProvider orderProvider,
-// ) {
-//   print('Pending orders count: ${orderProvider.pendingOrders.length}');
+  //   void _handleOrderButtonTap(
+  //   BuildContext context,
+  //   NewOrderProvider orderProvider,
+  // ) {
+  //   print('Pending orders count: ${orderProvider.pendingOrders.length}');
 
-//   if (orderProvider.pendingOrders.isNotEmpty) {
-//     final latestOrder = orderProvider.pendingOrders.first;
-    
-//     // Stop sound when manually opening
-//     _stopAlertSound();
+  //   if (orderProvider.pendingOrders.isNotEmpty) {
+  //     final latestOrder = orderProvider.pendingOrders.first;
 
-// showModalBottomSheet<bool>(
-//   context: context,
-//   isScrollControlled: true,
-//   backgroundColor: Colors.transparent,
-//   isDismissible: false,
-//   enableDrag: false,
-//   builder: (context) => OrderModal(orderId: latestOrder.order.id),
-// ).then((result) async {
-//   _stopAlertSound();
-//   _hasShownModal = false;
+  //     // Stop sound when manually opening
+  //     _stopAlertSound();
 
-//   if (result == true) {
-//     _previousPendingOrdersCount--;
-    
-//     // Refresh dashboard data
-//     await Future.wait([
-//       Provider.of<DashboardProvider>(context, listen: false).refreshDashboard(),
-//       Provider.of<NewOrderProvider>(context, listen: false).refreshOrders(),
-//     ]);
-    
-//     // Show the confirm order modal
-//     if (mounted) {
-//       showModalBottomSheet(
-//         context: context,
-//         backgroundColor: Colors.transparent,
-//         isScrollControlled: true,
-//         isDismissible: false,
-//         enableDrag: false,
-//         builder: (context) => ConfirmOrderModal(orderId: latestOrder.order.id),
-//       );
-//     }
-//   } 
-// });
-//   }
-// }
+  // showModalBottomSheet<bool>(
+  //   context: context,
+  //   isScrollControlled: true,
+  //   backgroundColor: Colors.transparent,
+  //   isDismissible: false,
+  //   enableDrag: false,
+  //   builder: (context) => OrderModal(orderId: latestOrder.order.id),
+  // ).then((result) async {
+  //   _stopAlertSound();
+  //   _hasShownModal = false;
 
+  //   if (result == true) {
+  //     _previousPendingOrdersCount--;
 
-Future<void> _handleOrderButtonTap(
-  BuildContext context,
-  NewOrderProvider orderProvider,
-) async {
-  // If there are pending orders, handle them normally
-  if (orderProvider.pendingOrders.isNotEmpty) {
-    final latestOrder = orderProvider.pendingOrders.first;
-    
-    // Stop sound when manually opening
-    _stopAlertSound();
+  //     // Refresh dashboard data
+  //     await Future.wait([
+  //       Provider.of<DashboardProvider>(context, listen: false).refreshDashboard(),
+  //       Provider.of<NewOrderProvider>(context, listen: false).refreshOrders(),
+  //     ]);
 
-showModalBottomSheet<bool>(
-  context: context,
-  isScrollControlled: true,
-  backgroundColor: Colors.transparent,
-  isDismissible: false,
-  enableDrag: false,
-  builder: (context) => OrderModal(orderId: latestOrder.order.id),
-).then((result) async {
-  _stopAlertSound();
-  _hasShownModal = false;
+  //     // Show the confirm order modal
+  //     if (mounted) {
+  //       showModalBottomSheet(
+  //         context: context,
+  //         backgroundColor: Colors.transparent,
+  //         isScrollControlled: true,
+  //         isDismissible: false,
+  //         enableDrag: false,
+  //         builder: (context) => ConfirmOrderModal(orderId: latestOrder.order.id),
+  //       );
+  //     }
+  //   }
+  // });
+  //   }
+  // }
 
-  if (result == true) {
-    _previousPendingOrdersCount--;
-    
-    // Refresh dashboard data
-    await Future.wait([
-      Provider.of<DashboardProvider>(context, listen: false).refreshDashboard(),
-      Provider.of<NewOrderProvider>(context, listen: false).refreshOrders(),
-    ]);
-    
-    // Show the confirm order modal
-    if (mounted) {
-      showModalBottomSheet(
+  Future<void> _handleOrderButtonTap(
+    BuildContext context,
+    NewOrderProvider orderProvider,
+  ) async {
+    // If there are pending orders, handle them normally
+    if (orderProvider.pendingOrders.isNotEmpty) {
+      final latestOrder = orderProvider.pendingOrders.first;
+
+      // Stop sound when manually opening
+      _stopAlertSound();
+
+      showModalBottomSheet<bool>(
         context: context,
-        backgroundColor: Colors.transparent,
         isScrollControlled: true,
+        backgroundColor: Colors.transparent,
         isDismissible: false,
         enableDrag: false,
-        builder: (context) => ConfirmOrderModal(orderId: latestOrder.order.id),
+        builder: (context) => OrderModal(orderId: latestOrder.order.id),
+      ).then((result) async {
+        _stopAlertSound();
+        _hasShownModal = false;
+
+        if (result == true) {
+          _previousPendingOrdersCount--;
+
+          // Refresh dashboard data
+          await Future.wait([
+            Provider.of<DashboardProvider>(
+              context,
+              listen: false,
+            ).refreshDashboard(),
+            Provider.of<NewOrderProvider>(
+              context,
+              listen: false,
+            ).refreshOrders(),
+          ]);
+
+          // Show the confirm order modal
+          if (mounted) {
+            showModalBottomSheet(
+              context: context,
+              backgroundColor: Colors.transparent,
+              isScrollControlled: true,
+              isDismissible: false,
+              enableDrag: false,
+              builder: (context) =>
+                  ConfirmOrderModal(orderId: latestOrder.order.id),
+            );
+          }
+        } else {
+          // Refresh dashboard data
+          await Future.wait([
+            Provider.of<DashboardProvider>(
+              context,
+              listen: false,
+            ).refreshDashboard(),
+            Provider.of<NewOrderProvider>(
+              context,
+              listen: false,
+            ).refreshOrders(),
+          ]);
+          Navigator.pop(context);
+        }
+      });
+    }
+
+    // Show loading indicator
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const Center(child: CircularProgressIndicator()),
+    );
+
+    try {
+      // Get rider ID (adjust based on your provider structure)
+      final riderId = ProfileProvider().rider?.id ?? '68db5ca9449eb73e2d2cc7d0';
+
+      // Step 1: Call accepted orders API
+      final acceptedResponse = await http.get(
+        Uri.parse(
+          'http://31.97.206.144:7021/api/rider/acceptedorders/$riderId',
+        ),
+      );
+
+      print(
+        'Response status code for accepted orders ${acceptedResponse.statusCode}',
+      );
+      print(
+        'Response bodyyyyyyyyyyyyyyyyy for accepted orders ${acceptedResponse.body}',
+      );
+
+      if (acceptedResponse.statusCode == 200) {
+        final acceptedData = json.decode(acceptedResponse.body);
+
+        // Check if there's an accepted order
+        if (acceptedData['acceptedOrder'] != null) {
+          final orderId = acceptedData['acceptedOrder']['order']['_id'];
+
+          // Close loading dialog
+          Navigator.pop(context);
+
+          // Navigate to accepted order modal
+          showModalBottomSheet(
+            context: context,
+            backgroundColor: Colors.transparent,
+            isScrollControlled: true,
+            isDismissible: false,
+            enableDrag: false,
+            builder: (context) => ConfirmOrderModal(orderId: orderId),
+          );
+          return;
+        }
+      }
+
+      // Step 2: If no accepted order, call picked up orders API
+      final pickedUpResponse = await http.get(
+        Uri.parse(
+          'http://31.97.206.144:7021/api/rider/pickeduporders/$riderId',
+        ),
+      );
+
+
+            print(
+        'Response status code for pickedup orders ${pickedUpResponse.statusCode}',
+      );
+      print(
+        'Response bodyyyyyyyyyyyyyyyyy for pickedup orders ${pickedUpResponse.body}',
+      );
+
+      if (pickedUpResponse.statusCode == 200) {
+        final pickedUpData = json.decode(pickedUpResponse.body);
+
+        // Check if there are picked up orders
+        if (pickedUpData['pickedUpOrders'] != null &&
+            (pickedUpData['pickedUpOrders'] as List).isNotEmpty) {
+          final firstPickedUpOrder = pickedUpData['pickedUpOrders'][0];
+          final orderId = firstPickedUpOrder['order']['_id'];
+
+          // Close loading dialog
+          Navigator.pop(context);
+
+          // Navigate to picked up order modal
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => OrderDeliveredModal(orderId: orderId),
+            ),
+          );
+          return;
+        }
+      }
+
+      // Close loading dialog
+      Navigator.pop(context);
+
+      // No orders found
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No active orders found'),
+          backgroundColor: Colors.orange,
+        ),
+      );
+    } catch (e) {
+      // Close loading dialog
+      Navigator.pop(context);
+
+      // Show error message
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Error loading orders: ${e.toString()}'),
+          backgroundColor: Colors.red,
+        ),
       );
     }
-  } else{
-        // Refresh dashboard data
-    await Future.wait([
-      Provider.of<DashboardProvider>(context, listen: false).refreshDashboard(),
-      Provider.of<NewOrderProvider>(context, listen: false).refreshOrders(),
-    ]);
-    Navigator.pop(context);
   }
-});
-  }
-
-  // Show loading indicator
-  showDialog(
-    context: context,
-    barrierDismissible: false,
-    builder: (context) => const Center(
-      child: CircularProgressIndicator(),
-    ),
-  );
-
-  try {
-    // Get rider ID (adjust based on your provider structure)
-    final riderId = ProfileProvider().rider?.id ?? '68db5ca9449eb73e2d2cc7d0';
-
-    // Step 1: Call accepted orders API
-    final acceptedResponse = await http.get(
-      Uri.parse('http://31.97.206.144:7021/api/rider/acceptedorders/$riderId'),
-    );
-
-    if (acceptedResponse.statusCode == 200) {
-      final acceptedData = json.decode(acceptedResponse.body);
-      
-      // Check if there's an accepted order
-      if (acceptedData['acceptedOrder'] != null) {
-        final orderId = acceptedData['acceptedOrder']['order']['_id'];
-        
-        // Close loading dialog
-        Navigator.pop(context);
-        
-        // Navigate to accepted order modal
-         showModalBottomSheet(
-          context: context,
-          backgroundColor: Colors.transparent,
-          isScrollControlled: true,
-          isDismissible: false,
-          enableDrag: false,
-          builder: (context) => ConfirmOrderModal(orderId: orderId),
-        );
-        return;
-      }
-    }
-
-    // Step 2: If no accepted order, call picked up orders API
-    final pickedUpResponse = await http.get(
-      Uri.parse('http://31.97.206.144:7021/api/rider/pickeduporders/$riderId'),
-    );
-
-    if (pickedUpResponse.statusCode == 200) {
-      final pickedUpData = json.decode(pickedUpResponse.body);
-      
-      // Check if there are picked up orders
-      if (pickedUpData['pickedUpOrders'] != null && 
-          (pickedUpData['pickedUpOrders'] as List).isNotEmpty) {
-        final firstPickedUpOrder = pickedUpData['pickedUpOrders'][0];
-        final orderId = firstPickedUpOrder['order']['_id'];
-        
-        // Close loading dialog
-        Navigator.pop(context);
-        
-        // Navigate to picked up order modal
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => OrderDeliveredModal(
-              orderId: orderId,
-            ),
-          ),
-        );
-        return;
-      }
-    }
-
-    // Close loading dialog
-    Navigator.pop(context);
-    
-    // No orders found
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('No active orders found'),
-        backgroundColor: Colors.orange,
-      ),
-    );
-    
-  } catch (e) {
-    // Close loading dialog
-    Navigator.pop(context);
-    
-    // Show error message
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Error loading orders: ${e.toString()}'),
-        backgroundColor: Colors.red,
-      ),
-    );
-  }
-}
-
 
   void _showError(String message) {
     if (!mounted) return;
@@ -693,7 +727,10 @@ showModalBottomSheet<bool>(
           builder: (context, profileProvider, child) {
             return GestureDetector(
               onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context)=>ProfileScreen()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => ProfileScreen()),
+                );
               },
               child: Container(
                 margin: const EdgeInsets.all(8),
@@ -889,374 +926,361 @@ showModalBottomSheet<bool>(
         ],
       ),
       body: Consumer3<DashboardProvider, NewOrderProvider, ProfileProvider>(
-        builder:
-            (
-              context,
-              dashboardProvider,
-              orderProvider,
-              profileProvider,
-              child,
-            ) {
-              if (_isInitialized) {
-                final currentCount = orderProvider.pendingOrders.length;
-                if (currentCount != _previousPendingOrdersCount ||
-                    (currentCount > 0 && !_hasShownModal)) {
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    _checkAndShowPendingOrderModal();
-                  });
-                }
-              }
-              // Listen for changes in pending orders and automatically check
-              // WidgetsBinding.instance.addPostFrameCallback((_) {
-              //   if (_isInitialized) {
-              //     _checkAndShowPendingOrderModal();
-              //   }
-              // });
+        builder: (context, dashboardProvider, orderProvider, profileProvider, child) {
+          if (_isInitialized) {
+            final currentCount = orderProvider.pendingOrders.length;
+            if (currentCount != _previousPendingOrdersCount ||
+                (currentCount > 0 && !_hasShownModal)) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                _checkAndShowPendingOrderModal();
+              });
+            }
+          }
+          // Listen for changes in pending orders and automatically check
+          // WidgetsBinding.instance.addPostFrameCallback((_) {
+          //   if (_isInitialized) {
+          //     _checkAndShowPendingOrderModal();
+          //   }
+          // });
 
-              if (dashboardProvider.isLoading && !dashboardProvider.hasData) {
-                return const Center(child: CircularProgressIndicator());
-              }
+          if (dashboardProvider.isLoading && !dashboardProvider.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
 
-              return RefreshIndicator(
-                onRefresh: () async {
-                  await Future.wait([
-                    dashboardProvider.refreshDashboard(),
-                    orderProvider.refreshOrders(),
-                    profileProvider.initializeProfile(),
-                  ]);
-                  // After refresh, check for new orders
-                  _checkAndShowPendingOrderModal();
-                },
-                child: SingleChildScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
+          return RefreshIndicator(
+            onRefresh: () async {
+              await Future.wait([
+                dashboardProvider.refreshDashboard(),
+                orderProvider.refreshOrders(),
+                profileProvider.initializeProfile(),
+              ]);
+              // After refresh, check for new orders
+              _checkAndShowPendingOrderModal();
+            },
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  if (dashboardProvider.errorMessage != null)
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      margin: const EdgeInsets.only(bottom: 16),
+                      decoration: BoxDecoration(
+                        color: Colors.red[50],
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.red[200]!),
+                      ),
+                      child: Text(
+                        dashboardProvider.errorMessage!,
+                        style: TextStyle(color: Colors.red[700]),
+                      ),
+                    ),
+
+                  Row(
                     children: [
-                      if (dashboardProvider.errorMessage != null)
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(12),
-                          margin: const EdgeInsets.only(bottom: 16),
-                          decoration: BoxDecoration(
-                            color: Colors.red[50],
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: Colors.red[200]!),
-                          ),
-                          child: Text(
-                            dashboardProvider.errorMessage!,
-                            style: TextStyle(color: Colors.red[700]),
-                          ),
-                        ),
-
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _buildStatCardWithNavigation(
-                              title: 'Today Orders',
-                              value: dashboardProvider.todayOrders.toString(),
-                              color: Colors.white,
-                              textColor: Colors.black,
-                              navigationFilter: OrderStatusType.all,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _buildStatCardWithNavigation(
-                              title: 'Pending',
-                              value: orderProvider.pendingOrders.length
-                                  .toString(),
-                              color: Colors.orange[50]!,
-                              textColor: Colors.orange,
-                              navigationFilter: OrderStatusType.pending,
-                              specificOrderId:
-                                  orderProvider.pendingOrders.isNotEmpty
-                                  ? orderProvider.pendingOrders.first.order.id
-                                  : null,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _buildStatCardWithNavigation(
-                              title: 'Cancelled',
-                              value: dashboardProvider.cancelledOrders
-                                  .toString(),
-                              color: Colors.red[50]!,
-                              textColor: Colors.red,
-                              navigationFilter: OrderStatusType.cancelled,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _buildStatCardWithNavigation(
-                              title: 'Completed',
-                              value: dashboardProvider.completedOrders
-                                  .toString(),
-                              color: Colors.green[50]!,
-                              textColor: Colors.green,
-                              // navigationFilter: OrderStatusType.delivered,
-                              navigationFilter: OrderStatusType.completed,
-
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-
-                      // Container(
-                      //   width: double.infinity,
-                      //   padding: const EdgeInsets.all(16),
-                      //   decoration: BoxDecoration(
-                      //     border: Border.all(),
-                      //     color: const Color(0xFFF6FAFD),
-                      //     borderRadius: BorderRadius.circular(12),
-                      //     boxShadow: [
-                      //       BoxShadow(
-                      //         color: Colors.grey.withOpacity(0.1),
-                      //         spreadRadius: 1,
-                      //         blurRadius: 3,
-                      //         offset: const Offset(0, 1),
-                      //       ),
-                      //     ],
-                      //   ),
-                      //   child: Row(
-                      //     children: [
-                      //       Expanded(
-                      //         child: Column(
-                      //           crossAxisAlignment: CrossAxisAlignment.start,
-                      //           children: [
-                      //             Text(
-                      //               orderProvider.pendingOrders.isNotEmpty
-                      //                   ? 'New Order Available!'
-                      //                   : 'Update Order Details!',
-                      //               style: const TextStyle(
-                      //                 color: Colors.black,
-                      //                 fontSize: 16,
-                      //                 fontWeight: FontWeight.w700,
-                      //               ),
-                      //             ),
-                      //             const SizedBox(height: 4),
-                      //             Text(
-                      //               profileProvider.rider?.name ?? riderName,
-                      //               style: const TextStyle(
-                      //                 color: Colors.black,
-                      //                 fontSize: 14,
-                      //                 fontWeight: FontWeight.w500,
-                      //               ),
-                      //             ),
-                      //             const SizedBox(height: 2),
-                      //             Text(
-                      //               orderProvider.pendingOrders.isNotEmpty
-                      //                   ? 'Order: #${orderProvider.pendingOrders.first.order.id.substring(0, 8)}'
-                      //                   : 'No pending orders',
-                      //               style: const TextStyle(
-                      //                 color: Colors.grey,
-                      //                 fontSize: 13,
-                      //               ),
-                      //             ),
-                      //           ],
-                      //         ),
-                      //       ),
-                      //       GestureDetector(
-                      //         onTap: () =>
-                      //             _handleOrderButtonTap(context, orderProvider),
-                      //         child: Container(
-                      //           padding: const EdgeInsets.all(16),
-                      //           decoration: BoxDecoration(
-                      //             color: orderProvider.pendingOrders.isNotEmpty
-                      //                 ? const Color(0xFF5A35EB)
-                      //                 : Colors.grey,
-                      //             shape: BoxShape.circle,
-                      //           ),
-                      //           child: const Icon(
-                      //             Icons.double_arrow_rounded,
-                      //             color: Colors.white,
-                      //             size: 22,
-                      //           ),
-                      //         ),
-                      //       ),
-                      //     ],
-                      //   ),
-                      // ),
-
-                      Container(
-  width: double.infinity,
-  padding: const EdgeInsets.all(16),
-  decoration: BoxDecoration(
-    border: Border.all(),
-    color: const Color(0xFFF6FAFD),
-    borderRadius: BorderRadius.circular(12),
-    boxShadow: [
-      BoxShadow(
-        color: Colors.grey.withOpacity(0.1),
-        spreadRadius: 1,
-        blurRadius: 3,
-        offset: const Offset(0, 1),
-      ),
-    ],
-  ),
-  child: Row(
-    children: [
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              orderProvider.pendingOrders.isNotEmpty
-                  ? 'New Order Available!'
-                  : 'Update Order Details!',
-              style: const TextStyle(
-                color: Colors.black,
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              profileProvider.rider?.name ?? riderName,
-              style: const TextStyle(
-                color: Colors.black,
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              orderProvider.pendingOrders.isNotEmpty
-                  ? 'Order: #${orderProvider.pendingOrders.first.order.id.substring(0, 8)}'
-                  : 'Tap to check active orders',
-              style: const TextStyle(
-                color: Colors.grey,
-                fontSize: 13,
-              ),
-            ),
-          ],
-        ),
-      ),
-      GestureDetector(
-        onTap: () => _handleOrderButtonTap(context, orderProvider),
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: orderProvider.pendingOrders.isNotEmpty
-                ? const Color(0xFF5A35EB)
-                : const Color(0xFF5A35EB), // Always enabled now
-            shape: BoxShape.circle,
-          ),
-          child: const Icon(
-            Icons.double_arrow_rounded,
-            color: Colors.white,
-            size: 22,
-          ),
-        ),
-      ),
-    ],
-  ),
-),
-
-                      const SizedBox(height: 20),
-
-                      Container(
-                        width: double.infinity,
-                        height: 400,
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
+                      Expanded(
+                        child: _buildStatCardWithNavigation(
+                          title: 'Today Orders',
+                          value: dashboardProvider.todayOrders.toString(),
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.1),
-                              spreadRadius: 1,
-                              blurRadius: 3,
-                              offset: const Offset(0, 1),
-                            ),
-                          ],
+                          textColor: Colors.black,
+                          navigationFilter: OrderStatusType.all,
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                const Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Your Earnings',
-                                      style: TextStyle(
-                                        color: Colors.black,
-                                        fontSize: 17,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _buildStatCardWithNavigation(
+                          title: 'Pending',
+                          value: orderProvider.pendingOrders.length.toString(),
+                          color: Colors.orange[50]!,
+                          textColor: Colors.orange,
+                          navigationFilter: OrderStatusType.pending,
+                          specificOrderId:
+                              orderProvider.pendingOrders.isNotEmpty
+                              ? orderProvider.pendingOrders.first.order.id
+                              : null,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _buildStatCardWithNavigation(
+                          title: 'Cancelled',
+                          value: dashboardProvider.cancelledOrders.toString(),
+                          color: Colors.red[50]!,
+                          textColor: Colors.red,
+                          navigationFilter: OrderStatusType.cancelled,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _buildStatCardWithNavigation(
+                          title: 'Completed',
+                          value: dashboardProvider.completedOrders.toString(),
+                          color: Colors.green[50]!,
+                          textColor: Colors.green,
+                          // navigationFilter: OrderStatusType.delivered,
+                          navigationFilter: OrderStatusType.completed,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+
+                  // Container(
+                  //   width: double.infinity,
+                  //   padding: const EdgeInsets.all(16),
+                  //   decoration: BoxDecoration(
+                  //     border: Border.all(),
+                  //     color: const Color(0xFFF6FAFD),
+                  //     borderRadius: BorderRadius.circular(12),
+                  //     boxShadow: [
+                  //       BoxShadow(
+                  //         color: Colors.grey.withOpacity(0.1),
+                  //         spreadRadius: 1,
+                  //         blurRadius: 3,
+                  //         offset: const Offset(0, 1),
+                  //       ),
+                  //     ],
+                  //   ),
+                  //   child: Row(
+                  //     children: [
+                  //       Expanded(
+                  //         child: Column(
+                  //           crossAxisAlignment: CrossAxisAlignment.start,
+                  //           children: [
+                  //             Text(
+                  //               orderProvider.pendingOrders.isNotEmpty
+                  //                   ? 'New Order Available!'
+                  //                   : 'Update Order Details!',
+                  //               style: const TextStyle(
+                  //                 color: Colors.black,
+                  //                 fontSize: 16,
+                  //                 fontWeight: FontWeight.w700,
+                  //               ),
+                  //             ),
+                  //             const SizedBox(height: 4),
+                  //             Text(
+                  //               profileProvider.rider?.name ?? riderName,
+                  //               style: const TextStyle(
+                  //                 color: Colors.black,
+                  //                 fontSize: 14,
+                  //                 fontWeight: FontWeight.w500,
+                  //               ),
+                  //             ),
+                  //             const SizedBox(height: 2),
+                  //             Text(
+                  //               orderProvider.pendingOrders.isNotEmpty
+                  //                   ? 'Order: #${orderProvider.pendingOrders.first.order.id.substring(0, 8)}'
+                  //                   : 'No pending orders',
+                  //               style: const TextStyle(
+                  //                 color: Colors.grey,
+                  //                 fontSize: 13,
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       ),
+                  //       GestureDetector(
+                  //         onTap: () =>
+                  //             _handleOrderButtonTap(context, orderProvider),
+                  //         child: Container(
+                  //           padding: const EdgeInsets.all(16),
+                  //           decoration: BoxDecoration(
+                  //             color: orderProvider.pendingOrders.isNotEmpty
+                  //                 ? const Color(0xFF5A35EB)
+                  //                 : Colors.grey,
+                  //             shape: BoxShape.circle,
+                  //           ),
+                  //           child: const Icon(
+                  //             Icons.double_arrow_rounded,
+                  //             color: Colors.white,
+                  //             size: 22,
+                  //           ),
+                  //         ),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      border: Border.all(),
+                      color: const Color(0xFFF6FAFD),
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.1),
+                          spreadRadius: 1,
+                          blurRadius: 3,
+                          offset: const Offset(0, 1),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                orderProvider.pendingOrders.isNotEmpty
+                                    ? 'New Order Available!'
+                                    : 'Update Order Details!',
+                                style: const TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
                                 ),
-                                Builder(
-                                  builder: (BuildContext context) {
-                                    return GestureDetector(
-                                      onTap: () {
-                                        _showFilterDropdown(
-                                          context,
-                                          dashboardProvider,
-                                        );
-                                      },
-                                      child: Container(
-                                        width: 94,
-                                        height: 30,
-                                        decoration: BoxDecoration(
-                                          border: Border.all(),
-                                          borderRadius: BorderRadius.circular(
-                                            16,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.all(
-                                                5.0,
-                                              ),
-                                              child: Text(
-                                                dashboardProvider
-                                                        .filterUsed
-                                                        .isNotEmpty
-                                                    ? _formatFilterText(
-                                                        dashboardProvider
-                                                            .filterUsed,
-                                                      )
-                                                    : 'This Week',
-                                                style: const TextStyle(
-                                                  color: Colors.black,
-                                                  fontSize: 12,
-                                                ),
-                                              ),
-                                            ),
-                                            const Icon(
-                                              Icons.keyboard_arrow_down,
-                                              color: Colors.black,
-                                              size: 16,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                profileProvider.rider?.name ?? riderName,
+                                style: const TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                orderProvider.pendingOrders.isNotEmpty
+                                    ? 'Order: #${orderProvider.pendingOrders.first.order.id.substring(0, 8)}'
+                                    : 'Tap to check active orders',
+                                style: const TextStyle(
+                                  color: Colors.grey,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () =>
+                              _handleOrderButtonTap(context, orderProvider),
+                          child: Container(
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: orderProvider.pendingOrders.isNotEmpty
+                                  ? const Color(0xFF5A35EB)
+                                  : const Color(
+                                      0xFF5A35EB,
+                                    ), // Always enabled now
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.double_arrow_rounded,
+                              color: Colors.white,
+                              size: 22,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  Container(
+                    width: double.infinity,
+                    height: 400,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.1),
+                          spreadRadius: 1,
+                          blurRadius: 3,
+                          offset: const Offset(0, 1),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Your Earnings',
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 20),
-                            const Expanded(child: CustomLineChart()),
+                            Builder(
+                              builder: (BuildContext context) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    _showFilterDropdown(
+                                      context,
+                                      dashboardProvider,
+                                    );
+                                  },
+                                  child: Container(
+                                    width: 94,
+                                    height: 30,
+                                    decoration: BoxDecoration(
+                                      border: Border.all(),
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.all(5.0),
+                                          child: Text(
+                                            dashboardProvider
+                                                    .filterUsed
+                                                    .isNotEmpty
+                                                ? _formatFilterText(
+                                                    dashboardProvider
+                                                        .filterUsed,
+                                                  )
+                                                : 'This Week',
+                                            style: const TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ),
+                                        const Icon(
+                                          Icons.keyboard_arrow_down,
+                                          color: Colors.black,
+                                          size: 16,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
                           ],
                         ),
-                      ),
-                      const SizedBox(height: 20),
-                    ],
+                        const SizedBox(height: 20),
+                        const Expanded(child: CustomLineChart()),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            },
+                  const SizedBox(height: 20),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

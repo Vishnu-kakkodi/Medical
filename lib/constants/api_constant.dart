@@ -22,24 +22,19 @@ class ApiConstant {
   static const String singlestatusApi =
       'api/rider/orders/:riderId?status=Pending';
   static const String chartapi = 'api/rider/earnings-graph';
-  static const String createQuery='api/rider/createQuery';
-
-
+  static const String createQuery = 'api/rider/createQuery';
 
   // static String addUserLocation() => '$baseUrl/users/add-location';
 
-
-  static const String updatelocationApi='api/rider/update-location';
+  static const String updatelocationApi = 'api/rider/update-location';
 
   static String getDashboardUrl(String riderId) {
     return '$baseUrl$dashboardEndpoint/$riderId';
   }
 
-
-    static String getuserlocation(String riderId) {
+  static String getuserlocation(String riderId) {
     return '$baseUrl$updatelocationApi/$riderId';
   }
-
 
   static String getNewOrder(String riderId) {
     return '$baseUrl$neworderapi/$riderId';

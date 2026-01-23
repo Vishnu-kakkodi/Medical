@@ -116,7 +116,7 @@ class OrderDeliveredProvider extends ChangeNotifier {
             assignedRider: _currentOrder!.assignedRider,
             assignedRiderStatus: _currentOrder!.assignedRiderStatus,
             createdAt: _currentOrder!.createdAt,
-            updatedAt: DateTime.now(), // Updated timestamp
+            updatedAt: DateTime.now(), orderId: currentOrder!.orderId, pharmacyResponses: [], // Updated timestamp
           );
         }
         

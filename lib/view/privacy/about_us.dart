@@ -106,7 +106,7 @@ class AboutUs extends StatelessWidget {
                   children: const [
                     Icon(Icons.email, color: Colors.blue, size: 20),
                     SizedBox(width: 6),
-                    Text("support@medicalapp.com"),
+                    Text("simcurarx@gmail.com"),
                   ],
                 ),
                 const SizedBox(height: 6),
@@ -115,7 +115,7 @@ class AboutUs extends StatelessWidget {
                   children: const [
                     Icon(Icons.phone, color: Colors.blue, size: 20),
                     SizedBox(width: 6),
-                    Text("+91 9876543210"),
+                    Text(" +91-8309056333"),
                   ],
                 ),
               ],

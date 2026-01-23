@@ -2460,6 +2460,52 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           ),
 
                           // Earned Amount Box
+                          // Container(
+                          //   padding: const EdgeInsets.symmetric(
+                          //     horizontal: 12,
+                          //     vertical: 4,
+                          //   ),
+                          //   decoration: BoxDecoration(
+                          //     color: Colors.grey.shade200,
+                          //     borderRadius: BorderRadius.circular(9),
+                          //   ),
+                          //   child: Text(
+                          //     order.billingDetails!.deliveryCharge,
+                          //     style: const TextStyle(
+                          //       fontSize: 14,
+                          //       fontWeight: FontWeight.w500,
+                          //       color: Colors.black87,
+                          //     ),
+                          //   ),
+
+                          //   // child: Text(
+                          //   //   order.deliveryCharge.toString(),
+                          //   //   style: const TextStyle(
+                          //   //     fontSize: 14,
+                          //   //     fontWeight: FontWeight.w500,
+                          //   //     color: Colors.black87,
+                          //   //   ),
+                          //   // ),
+
+                          //   // child: Text(
+                          //   //   order.billingDetails?.totalPaid ??
+                          //   //       order.totalAmount.toString(),
+                          //   //   style: const TextStyle(
+                          //   //     fontSize: 14,
+                          //   //     fontWeight: FontWeight.w500,
+                          //   //     color: Colors.black87,
+                          //   //   ),
+                          //   // ),
+
+                          //   // child: Text(
+                          //   //   provider.formatCurrency(order.totalAmount),
+                          //   //   style: const TextStyle(
+                          //   //     fontSize: 14,
+                          //   //     fontWeight: FontWeight.w500,
+                          //   //     color: Colors.black87,
+                          //   //   ),
+                          //   // ),
+                          // ),
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,
@@ -2470,41 +2516,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               borderRadius: BorderRadius.circular(9),
                             ),
                             child: Text(
-                              order.billingDetails!.deliveryCharge,
+                              order.deliveryCharge.toString(),
+                                  // Fallback calculation
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                                 color: Colors.black87,
                               ),
                             ),
-
-                            // child: Text(
-                            //   order.deliveryCharge.toString(),
-                            //   style: const TextStyle(
-                            //     fontSize: 14,
-                            //     fontWeight: FontWeight.w500,
-                            //     color: Colors.black87,
-                            //   ),
-                            // ),
-
-                            // child: Text(
-                            //   order.billingDetails?.totalPaid ??
-                            //       order.totalAmount.toString(),
-                            //   style: const TextStyle(
-                            //     fontSize: 14,
-                            //     fontWeight: FontWeight.w500,
-                            //     color: Colors.black87,
-                            //   ),
-                            // ),
-
-                            // child: Text(
-                            //   provider.formatCurrency(order.totalAmount),
-                            //   style: const TextStyle(
-                            //     fontSize: 14,
-                            //     fontWeight: FontWeight.w500,
-                            //     color: Colors.black87,
-                            //   ),
-                            // ),
                           ),
                         ],
                       ),
@@ -2705,9 +2724,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
     final platformFee = provider.formatCurrency(
       order.totalAmount * 0.05,
     ); // 5% platform fee
-    final deliveryCharge = provider.formatCurrency(
-      order.totalAmount * 0.10,
-    ); // 10% delivery
+    final deliveryCharge =order.deliveryCharge.toString();
+     // 10% delivery
     final totalPaid = provider.formatCurrency(order.totalAmount);
 
     return Column(

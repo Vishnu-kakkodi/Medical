@@ -144,9 +144,9 @@ class HelpScreen extends StatefulWidget {
 
 class _HelpScreenState extends State<HelpScreen> {
   // Support number & email
-  final String supportNumber = "tel:+919876543210";
+  final String supportNumber = "tel:+918309056333";
   final String supportEmail =
-      "mailto:support@medicalapp.com?subject=App Support&body=Hello, I need help with...";
+      "mailto:simcurarx@gmail.com?subject=App Support&body=Hello, I need help with...";
 
   List<dynamic> faqs = [];
   bool isLoading = true;

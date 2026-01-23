@@ -2744,10 +2744,11 @@ class _WithdrawlScreenState extends State<WithdrawlScreen> {
     );
 
     if (success && mounted) {
+      await walletProvider.refreshWalletData();
       // Show success dialog and navigate back
       _showWithdrawalSuccessDialog(amount, selectedAccount.bankName);
       // Refresh wallet data
-      walletProvider.refreshWalletData();
+      // walletProvider.refreshWalletData();
       // Clear the form
       _amountController.clear();
       setState(() {
@@ -2783,7 +2784,7 @@ class _WithdrawlScreenState extends State<WithdrawlScreen> {
           TextButton(
             onPressed: () {
               Navigator.of(context).pop(); // Close dialog
-              Navigator.of(context).pop(); // Go back to wallet screen
+                Navigator.of(context).pop(true); // 👈 RETURN RESULT
             },
             child: const Text('OK'),
           ),
@@ -3346,33 +3347,24 @@ class _WithdrawlScreenState extends State<WithdrawlScreen> {
 
                 // Show withdrawal error from provider if any
                 if (withdrawProvider.hasError)
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 20),
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.red[50],
-                      border: Border.all(color: Colors.red[200]!),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.error, color: Colors.red[700], size: 16),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            withdrawProvider.errorMessage!,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.red[700],
-                            ),
+                  Row(
+                    children: [
+                      // Icon(Icons.error, color: Colors.red[700], size: 16),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Insufficient Wallet balance',
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: Colors.red[700],
                           ),
                         ),
-                        IconButton(
-                          onPressed: () => withdrawProvider.clearError(),
-                          icon: Icon(Icons.close, size: 16, color: Colors.red[700]),
-                        ),
-                      ],
-                    ),
+                      ),
+                      IconButton(
+                        onPressed: () => withdrawProvider.clearError(),
+                        icon: Icon(Icons.close, size: 16, color: Colors.red[700]),
+                      ),
+                    ],
                   ),
 
                 // Show success message from provider if any
