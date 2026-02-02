@@ -15,6 +15,7 @@ import 'package:medical_delivery_app/providers/notification_provider.dart';
 import 'package:medical_delivery_app/providers/order_delivered_provider.dart';
 import 'package:medical_delivery_app/providers/profile_provider.dart';
 import 'package:medical_delivery_app/providers/signup_provider.dart';
+import 'package:medical_delivery_app/providers/static_order_provider.dart';
 import 'package:medical_delivery_app/providers/status_provider.dart';
 import 'package:medical_delivery_app/providers/users_location_provider.dart';
 import 'package:medical_delivery_app/providers/wallet_provider.dart';
@@ -62,6 +63,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => LocationProvider()),
         ChangeNotifierProvider(create: (context) => CreateQueryProvider()),
         ChangeNotifierProvider(create: (context) => ChatProvider()),
+            ChangeNotifierProvider(create: (_) => StaticOrderProvider()), // 👈 NEW
+
       ],
       child: MaterialApp(
         navigatorKey: navigatorKey,

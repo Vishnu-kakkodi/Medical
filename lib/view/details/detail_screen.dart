@@ -701,6 +701,7 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:medical_delivery_app/models/order_model.dart';
 import 'package:medical_delivery_app/providers/new_order_provider.dart';
 import 'package:medical_delivery_app/providers/status_provider.dart';
 import 'package:medical_delivery_app/utils/helper_function.dart';
@@ -828,7 +829,7 @@ class _DetailScreenState extends State<DetailScreen>
 
     switch (order.assignedRiderStatus.toLowerCase()) {
       case 'assigned':
-        _navigateToOrderModal(order.id);
+        // _navigateToOrderModal(order.id);
         break;
       case 'picked':
       case 'pickedup':
@@ -878,16 +879,19 @@ class _DetailScreenState extends State<DetailScreen>
     }
   }
 
-  void _navigateToOrderModal(String orderId) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      isDismissible: false, // Prevent dismissing by tapping outside
-      enableDrag: false, // Prevent dismissing by dragging
-      builder: (context) => OrderModal(orderId: orderId),
-    );
-  }
+void _navigateToOrderModal(NewOrderItem orderItem) {
+  showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    isDismissible: false,
+    enableDrag: false,
+    builder: (context) => OrderModal(
+      orderItem: orderItem, // ✅ PASS FULL OBJECT
+    ),
+  );
+}
+
 
   @override
   void dispose() {
