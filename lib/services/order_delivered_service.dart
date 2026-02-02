@@ -61,6 +61,7 @@ class OrderDeliveredService {
   static Future<Map<String, dynamic>> updateOrderStatus({
     required String orderId,
     required String newStatus,
+    String? pharmacyId,
   }) async {
     try {
       // Get rider data from shared preferences
@@ -78,6 +79,7 @@ class OrderDeliveredService {
       final UpdateOrderRequest request = UpdateOrderRequest(
         orderId: orderId,
         newStatus: newStatus,
+        pharmacyId: pharmacyId!
       );
 
       final response = await http.put(

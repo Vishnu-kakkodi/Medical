@@ -48,7 +48,7 @@
 // // Get pending orders with multiple possible status values
 // List<Order> get pendingOrders {
 //   const pendingStatuses = ['Pending', 'pending', 'PENDING', 'Assigned', 'New'];
-//   return _newOrders.where((order) => 
+//   return _newOrders.where((order) =>
 //     pendingStatuses.contains(order.status)
 //   ).toList();
 // }
@@ -82,10 +82,10 @@
 
 //       // Fetch new orders
 //       final response = await NewOrderService.getNewOrders(rider.id);
-      
+
 //       if (response != null) {
 //         _newOrders = response.newOrders;
-        
+
 //         if (_newOrders.isEmpty) {
 //           _setNewOrderState(NewOrderState.empty);
 //         } else {
@@ -126,7 +126,7 @@
 
 //       if (response != null) {
 //         _updateMessage = response.message;
-        
+
 //         // Update local order status
 //         final orderIndex = _newOrders.indexWhere((order) => order.id == orderId);
 //         if (orderIndex != -1) {
@@ -151,7 +151,7 @@
 //             pickupTime: _newOrders[orderIndex].pickupTime,
 //             dropTime: _newOrders[orderIndex].dropTime,
 //           );
-          
+
 //           _newOrders[orderIndex] = updatedOrder;
 //         }
 
@@ -197,7 +197,7 @@
 //   // Remove order from list (useful when order is completed)
 //   // void removeOrder(String orderId) {
 //   //   _newOrders.removeWhere((order) => order.id == orderId);
-    
+
 //   //   if (_newOrders.isEmpty) {
 //   //     _setNewOrderState(NewOrderState.empty);
 //   //   } else {
@@ -242,37 +242,15 @@
 //   }
 // }
 
-
-
-
-
-
-
-
-
-
-
-
 // providers/new_order_provider.dart
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/models/order_model.dart';
 import 'package:medical_delivery_app/services/new_order_service.dart';
 import 'package:medical_delivery_app/utils/helper_function.dart';
 
-enum NewOrderState {
-  initial,
-  loading,
-  loaded,
-  error,
-  empty,
-}
+enum NewOrderState { initial, loading, loaded, error, empty }
 
-enum UpdateOrderState {
-  initial,
-  loading,
-  success,
-  error,
-}
+enum UpdateOrderState { initial, loading, success, error }
 
 class NewOrderProvider extends ChangeNotifier {
   // State management
@@ -283,7 +261,6 @@ class NewOrderProvider extends ChangeNotifier {
   List<NewOrderItem> _newOrders = [];
   String _errorMessage = '';
   String _updateMessage = '';
-  
 
   // Getters
   NewOrderState get newOrderState => _newOrderState;
@@ -296,15 +273,24 @@ class NewOrderProvider extends ChangeNotifier {
 
   // Get orders by status
   List<NewOrderItem> getOrdersByStatus(String status) {
-    return _newOrders.where((orderItem) => orderItem.order.status == status).toList();
+    return _newOrders
+        .where((orderItem) => orderItem.order.status == status)
+        .toList();
   }
 
   // Get pending orders with multiple possible status values
   List<NewOrderItem> get pendingOrders {
-    const pendingStatuses = ['Pending', 'pending', 'PENDING', 'Assigned', 'New', 'Accepted'];
-    return _newOrders.where((orderItem) => 
-      pendingStatuses.contains(orderItem.order.status)
-    ).toList();
+    const pendingStatuses = [
+      'Pending',
+      'pending',
+      'PENDING',
+      'Assigned',
+      'New',
+      'Accepted',
+    ];
+    return _newOrders
+        .where((orderItem) => pendingStatuses.contains(orderItem.order.status))
+        .toList();
   }
 
   // Get picked up orders
@@ -337,10 +323,10 @@ class NewOrderProvider extends ChangeNotifier {
 
       // Fetch new orders
       final response = await NewOrderService.getNewOrders(rider.id);
-      
+
       if (response != null) {
         _newOrders = response.newOrders;
-        
+
         if (_newOrders.isEmpty) {
           _setNewOrderState(NewOrderState.empty);
         } else {
@@ -359,7 +345,11 @@ class NewOrderProvider extends ChangeNotifier {
   }
 
   // Update order status
-  Future<bool> updateOrderStatus(String orderId, String newStatus) async {
+  Future<bool> updateOrderStatus(
+    String orderId,
+    String newStatus,
+    String pharmacyId,
+  ) async {
     try {
       _setUpdateOrderState(UpdateOrderState.loading);
       _updateMessage = '';
@@ -377,17 +367,19 @@ class NewOrderProvider extends ChangeNotifier {
         rider.id,
         orderId,
         newStatus,
+        pharmacyId,
       );
-                            print("444444444444444444444444444444444");
-
+      print("444444444444444444444444444444444");
 
       if (response != null) {
-                              print("333333333333333333333333333");
+        print("333333333333333333333333333");
 
         _updateMessage = response.message;
-        
+
         // Update local order status
-        final orderIndex = _newOrders.indexWhere((orderItem) => orderItem.order.id == orderId);
+        final orderIndex = _newOrders.indexWhere(
+          (orderItem) => orderItem.order.id == orderId,
+        );
         if (orderIndex != -1) {
           // Create a new order object with updated status
           final currentOrderItem = _newOrders[orderIndex];
@@ -405,7 +397,9 @@ class NewOrderProvider extends ChangeNotifier {
             assignedRider: currentOrderItem.order.assignedRider,
             assignedRiderStatus: currentOrderItem.order.assignedRiderStatus,
             createdAt: currentOrderItem.order.createdAt,
-            updatedAt: DateTime.now(), orderId: currentOrderItem.order.orderId, pharmacyResponses: [], // Updated timestamp
+            updatedAt: DateTime.now(),
+            orderId: currentOrderItem.order.orderId,
+            pharmacyResponses: [], // Updated timestamp
           );
 
           // Create updated NewOrderItem
@@ -418,15 +412,15 @@ class NewOrderProvider extends ChangeNotifier {
             estimatedEarning: currentOrderItem.estimatedEarning,
             billingDetails: currentOrderItem.billingDetails,
           );
-          
+
           _newOrders[orderIndex] = updatedOrderItem;
         }
 
         _setUpdateOrderState(UpdateOrderState.success);
-                      print("222222222222222222222222222222222222");
+        print("222222222222222222222222222222222222");
 
         notifyListeners(); // Notify to update UI
-              print("1111111111111111111111111");
+        print("1111111111111111111111111");
 
         return true;
       } else {
@@ -460,7 +454,9 @@ class NewOrderProvider extends ChangeNotifier {
   // Get order by ID - returns the NewOrderItem
   NewOrderItem? getOrderItemById(String orderId) {
     try {
-      return _newOrders.firstWhere((orderItem) => orderItem.order.id == orderId);
+      return _newOrders.firstWhere(
+        (orderItem) => orderItem.order.id == orderId,
+      );
     } catch (e) {
       return null;
     }
@@ -469,7 +465,9 @@ class NewOrderProvider extends ChangeNotifier {
   // Get order by ID - returns just the Order
   Order? getOrderById(String orderId) {
     try {
-      final orderItem = _newOrders.firstWhere((orderItem) => orderItem.order.id == orderId);
+      final orderItem = _newOrders.firstWhere(
+        (orderItem) => orderItem.order.id == orderId,
+      );
       return orderItem.order;
     } catch (e) {
       return null;
@@ -479,7 +477,7 @@ class NewOrderProvider extends ChangeNotifier {
   // Remove order from list (useful when order is completed)
   // void removeOrder(String orderId) {
   //   _newOrders.removeWhere((orderItem) => orderItem.order.id == orderId);
-    
+
   //   if (_newOrders.isEmpty) {
   //     _setNewOrderState(NewOrderState.empty);
   //   } else {
@@ -528,7 +526,10 @@ class NewOrderProvider extends ChangeNotifier {
   double get totalEstimatedEarnings {
     return _newOrders.fold(0.0, (total, orderItem) {
       // Extract numeric value from earning string (e.g., "₹50.00" -> 50.0)
-      final earningStr = orderItem.estimatedEarning.replaceAll(RegExp(r'[^\d.]'), '');
+      final earningStr = orderItem.estimatedEarning.replaceAll(
+        RegExp(r'[^\d.]'),
+        '',
+      );
       final earning = double.tryParse(earningStr) ?? 0.0;
       return total + earning;
     });
@@ -550,10 +551,7 @@ class NewOrderProvider extends ChangeNotifier {
   Map<String, String> getOrderTimes(String orderId) {
     final orderItem = getOrderItemById(orderId);
     if (orderItem != null) {
-      return {
-        'pickup': orderItem.pickupTime,
-        'drop': orderItem.dropTime,
-      };
+      return {'pickup': orderItem.pickupTime, 'drop': orderItem.dropTime};
     }
     return {'pickup': '', 'drop': ''};
   }

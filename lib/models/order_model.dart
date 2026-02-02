@@ -2067,19 +2067,73 @@ class StatusTimeline {
 //                 UPDATE ORDER REQUEST / RESPONSE
 // ==============================================================
 
+// class UpdateOrderRequest {
+//   final String orderId;
+//   final String newStatus;
+
+//   UpdateOrderRequest({
+//     required this.orderId,
+//     required this.newStatus,
+//   });
+
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'orderId': orderId,
+//       'newStatus': newStatus,
+//     };
+//   }
+// }
+
+// class UpdateOrderResponse {
+//   final String message;
+
+//   UpdateOrderResponse({required this.message});
+
+//   factory UpdateOrderResponse.fromJson(Map<String, dynamic> json) {
+//     return UpdateOrderResponse(
+//       message: parseString(json['message']),
+//     );
+//   }
+
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'message': message,
+//     };
+//   }
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ==============================================================
+//                 UPDATE ORDER REQUEST / RESPONSE
+// ==============================================================
+
 class UpdateOrderRequest {
   final String orderId;
   final String newStatus;
+  final String pharmacyId; // Added pharmacy ID field
 
   UpdateOrderRequest({
     required this.orderId,
     required this.newStatus,
+    required this.pharmacyId, // Added to constructor
   });
 
   Map<String, dynamic> toJson() {
     return {
       'orderId': orderId,
       'newStatus': newStatus,
+      'pharmacyId': pharmacyId, // Added to JSON serialization
     };
   }
 }

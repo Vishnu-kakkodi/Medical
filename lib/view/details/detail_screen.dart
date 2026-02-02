@@ -1266,6 +1266,10 @@ class _DetailScreenState extends State<DetailScreen>
                             context,
                             provider,
                             order!.id,
+                            order!.pharmacyResponses.first.id
+                            
+
+                            
                           ),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
@@ -1351,13 +1355,14 @@ class _DetailScreenState extends State<DetailScreen>
     BuildContext context,
     NewOrderProvider provider,
     String orderId,
+    String pharmacyId,
   ) async {
     setState(() {
       _isRejecting = true;
     });
 
     try {
-      final success = await provider.updateOrderStatus(orderId, 'Rejected');
+      final success = await provider.updateOrderStatus(orderId, 'Rejected',pharmacyId);
 
       if (success) {
         if (mounted) {

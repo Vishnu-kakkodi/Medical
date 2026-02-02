@@ -2088,6 +2088,9 @@
 //   }
 // }
 
+
+
+
 import 'package:flutter/material.dart';
 import 'package:medical_delivery_app/models/accepted_order_model.dart';
 import 'package:medical_delivery_app/providers/new_order_provider.dart';
@@ -2475,57 +2478,136 @@ class _ConfirmOrderModalState extends State<ConfirmOrderModal> {
     );
   }
 
+  // Future<void> _handleOrderPickup() async {
+  //   if (currentOrder == null) return;
+
+  //   setState(() {
+  //     isUpdatingStatus = true;
+  //   });
+
+  //   final provider = Provider.of<NewOrderProvider>(context, listen: false);
+
+  //   try {
+  //     final success = await provider.updateOrderStatus(
+  //       currentOrder!.order.id,
+  //       'PickedUp',
+       
+        
+
+  //     );
+
+  //     if (success) {
+  //       if (mounted) {
+  //         Navigator.pushReplacement(
+  //           context,
+  //           MaterialPageRoute(
+  //             builder: (context) =>
+  //                 OrderDeliveredModal(orderId: currentOrder!.order.id),
+  //           ),
+  //         );
+  //       }
+  //     } else {
+  //       if (mounted) {
+  //         ScaffoldMessenger.of(context).showSnackBar(
+  //           SnackBar(
+  //             content: Text(
+  //               'Failed to update order status: ${provider.errorMessage}',
+  //             ),
+  //             backgroundColor: Colors.red,
+  //           ),
+  //         );
+  //       }
+  //     }
+  //   } catch (e) {
+  //     if (mounted) {
+  //       ScaffoldMessenger.of(context).showSnackBar(
+  //         SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+  //       );
+  //     }
+  //   } finally {
+  //     if (mounted) {
+  //       setState(() {
+  //         isUpdatingStatus = false;
+  //       });
+  //     }
+  //   }
+  // }
+
+
+
   Future<void> _handleOrderPickup() async {
-    if (currentOrder == null) return;
+  if (currentOrder == null) return;
 
-    setState(() {
-      isUpdatingStatus = true;
-    });
+  setState(() {
+    isUpdatingStatus = true;
+  });
 
-    final provider = Provider.of<NewOrderProvider>(context, listen: false);
+  final provider = Provider.of<NewOrderProvider>(context, listen: false);
 
-    try {
-      final success = await provider.updateOrderStatus(
-        currentOrder!.order.id,
-        'PickedUp',
-      );
+  try {
+    // Extract pharmacy ID from the first order item's medicine
+    // Filter out coupon items (where medicineId is null)
+    final orderItemsWithMedicine = currentOrder!.order.orderItems
+        .where((item) => item.medicineId != null)
+        .toList();
 
-      if (success) {
-        if (mounted) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) =>
-                  OrderDeliveredModal(orderId: currentOrder!.order.id),
-            ),
-          );
-        }
-      } else {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                'Failed to update order status: ${provider.errorMessage}',
-              ),
-              backgroundColor: Colors.red,
-            ),
-          );
-        }
-      }
-    } catch (e) {
+    if (orderItemsWithMedicine.isEmpty) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+          const SnackBar(
+            content: Text('No valid pharmacy found for this order'),
+            backgroundColor: Colors.red,
+          ),
         );
       }
-    } finally {
+      return;
+    }
+
+    // Get pharmacy ID from the first medicine item
+    final pharmacyId = orderItemsWithMedicine.first.medicineId!.pharmacyId;
+
+    final success = await provider.updateOrderStatus(
+      currentOrder!.order.id,
+      'PickedUp',
+      pharmacyId.toString(),
+    );
+
+    if (success) {
       if (mounted) {
-        setState(() {
-          isUpdatingStatus = false;
-        });
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                OrderDeliveredModal(orderId: currentOrder!.order.id),
+          ),
+        );
+      }
+    } else {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Failed to update order status: ${provider.errorMessage}',
+            ),
+            backgroundColor: Colors.red,
+          ),
+        );
       }
     }
+  } catch (e) {
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+      );
+    }
+  } finally {
+    if (mounted) {
+      setState(() {
+        isUpdatingStatus = false;
+      });
+    }
   }
+}
 
   double _calculateTotalFromItems() {
     if (currentOrder == null) return 0.0;
